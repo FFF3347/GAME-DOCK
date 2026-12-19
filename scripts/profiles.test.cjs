@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const m=require('../assets/profiles-model.js');
+const mem=new Map(),storage={getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v)};
+const id='squadron-mission-mars';
+mem.set('game-dock-v1',JSON.stringify({favorites:[id],recent:[id],family:true}));
+mem.set('game-dock-services-v1',JSON.stringify({launches:{[id]:{count:5,last:'2026-12-19T15:00:00Z'}},records:{[id]:100},notes:{[id]:'Test'}}));
+let d=m.read(storage);assert.equal(d.active,'player-1');assert.equal(d.profiles[0].name,'Joueur 1');assert.equal(d.profiles[0].services.records[id],100);assert.deepEqual(d.profiles[0].preferences.favorites,[id]);assert(d.profiles[0].preferences.family);
+d.profiles.push(m.profile('player-2','Joueur 2','🌙','retro'));d.active='player-2';assert.deepEqual(d.profiles[1].services.records,{});assert.deepEqual(d.profiles[1].preferences.favorites,[]);
+assert(m.save(storage,d));assert.deepEqual(m.read(storage),d);assert(mem.has('game-dock-v1'));assert(mem.has('game-dock-services-v1'));
+const backup={platform:'GAME-DOCK',version:'1.4',snapshot:d};assert.deepEqual(m.decodeBackup(JSON.parse(JSON.stringify(backup))),d);
+assert.equal(m.decodeBackup({platform:'GAME-DOCK',version:'1.3',preferences:{favorites:[id]},services:{launches:{},records:{[id]:45},notes:{}}}).profiles[0].services.records[id],45);
+for(const invalid of [{},{platform:'GAME-DOCK',version:'9'},{...backup,snapshot:{...d,active:'unknown'}},{...backup,snapshot:{...d,profiles:[d.profiles[0],d.profiles[0]]}},{...backup,snapshot:{...d,profiles:[{...d.profiles[0],name:'x'.repeat(25)}]}},{...backup,snapshot:{...d,profiles:[{...d.profiles[0],services:{launches:{},notes:{},records:{[id]:-1}}}]}},{platform:'GAME-DOCK',version:'1.3',preferences:{favorites:'invalid'},services:{launches:{},records:{},notes:{}}}])assert.throws(()=>m.decodeBackup(invalid));
+assert.equal(m.save({setItem(){throw Error()}},d),false);assert.equal(m.read({getItem(){throw Error()}}).profiles.length,1);
+console.log('PASS profile migration, isolation, validation, backup, legacy restore and storage failure');

@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.3
+# GAME-DOCK — V1.4
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux sont des copies exactes des fichiers HTML récupérés le 19 décembre 2026.
@@ -48,3 +48,11 @@ Les favoris et jeux récents sont conservés dans le navigateur, sans synchronis
 - STUDIO : versions, dépôts source, statistiques locales et export JSON des données utilisateur.
 - Stockage local navigateur uniquement ; pas de compte, serveur, synchronisation ou collecte distante. Les compteurs démarrent en V1.3.
 - Les trois jeux et licences sont inchangés. Pour reproduire les tests : `node scripts/services.test.cjs` puis le workflow QA Chromium.
+
+## V1.4 — EXPERIENCE
+- Application web installable (manifest, icônes 192/512 et maskable, mode standalone). Le service worker prépare automatiquement le portail et les jeux lorsque le navigateur le permet. Sur iOS : Safari > Partager > Sur l’écran d’accueil.
+- Jusqu’à 12 profils locaux : nom, avatar, thème Orbital/Aurora/Retro/Solar, favoris, historique, notes LAB, records ARENA, mode famille et TV distincts.
+- Les données V1.3 sont migrées vers Joueur 1 au premier lancement. Les anciennes clés locales restent intactes.
+- Export JSON complet et restauration V1.3/V1.4 : aperçu et remplacement explicite, validation du format et des valeurs. Le fichier ne contient pas les sauvegardes internes des jeux.
+- Le stockage est propre au navigateur/appareil (pas de compte, ni synchronisation en ligne, ni contrôle parental).
+- Les fichiers de jeu et licences sont inchangés. Validation automatique : scripts/services.test.cjs, scripts/profiles.test.cjs, scripts/smoke.cjs.

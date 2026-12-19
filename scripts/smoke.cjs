@@ -11,7 +11,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(await page.locator('.game').count(),3);
   assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
   assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);
-  assert.match(await page.locator('footer').innerText(),/V1\.3/);
+  assert.match(await page.locator('footer').innerText(),/V1\.4/);
   await page.locator('[data-fav]').first().click();await page.locator('[data-view=favorites]').click();assert.equal(await page.locator('.game').count(),1);
   await page.locator('[data-view=all]').click();await page.locator('#search').fill('asteroid');assert.equal(await page.locator('.game').count(),1);await page.locator('#search').fill('');
   await page.locator('[data-detail]').first().click();assert.equal(await page.locator('#details').evaluate(e=>e.open),true);await page.locator('#detailclose').click();
@@ -42,6 +42,34 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   await page.setViewportSize({width:390,height:844});for(const name of ['lab','kids','arena','offline','studio','play']){await go(name);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' mobile overflow')}
   assert.deepEqual(errors,[]);console.log('PASS all six services, persistence, offline cache, downloads, export and mobile layouts');
   await page.close();
+  // Fresh browser with a pre-existing V1.3 profile, to verify non-destructive migration.
+  const migration=await browser.newPage({viewport:{width:1280,height:720}});
+  const profileErrors=[];migration.on('pageerror',e=>profileErrors.push(e.message));
+  await migration.addInitScript(()=>{if(window.top!==window||localStorage.getItem('game-dock-profiles-v1'))return;localStorage.setItem('game-dock-v1',JSON.stringify({favorites:['squadron-mission-mars'],recent:['squadron-mission-mars'],family:true,tv:false}));localStorage.setItem('game-dock-services-v1',JSON.stringify({launches:{'squadron-mission-mars':{count:5,last:'2026-12-19T15:00:00Z'}},records:{'squadron-mission-mars':900},notes:{'squadron-mission-mars':'Ancien carnet'}}))});
+  await migration.goto(base);await migration.locator('.game').first().waitFor();
+  const manifest=await migration.request.get(base+'/manifest.webmanifest');assert(manifest.ok());const manifestData=await manifest.json();assert.equal(manifestData.display,'standalone');assert.equal(manifestData.start_url,'./');for(const icon of manifestData.icons){const r=await migration.request.get(base+'/'+icon.src);assert(r.ok())}
+  await migration.locator('#install-button').click();assert(await migration.locator('#install-dialog').evaluate(e=>e.open));assert((await migration.locator('#install-help').innerText()).length>10);await migration.locator('#install-close').click();
+  await migration.locator('[data-view=favorites]').click();assert.equal(await migration.locator('.game').count(),1);
+  await migration.locator('#profile-button').click();assert.equal(await migration.locator('#profile-name').inputValue(),'Joueur 1');
+  await migration.locator('#profile-name').fill('Pilote A');await migration.locator('#profile-form button[type=submit]').click();
+  await migration.locator('#new-profile').click();await migration.locator('#profile-name').fill('Pilote B');await migration.locator('#profile-avatar').selectOption('🌙');await migration.locator('#profile-theme').selectOption('retro');await migration.locator('#profile-form button[type=submit]').click();
+  assert.equal(await migration.locator('body').getAttribute('data-theme'),'retro');assert.match(await migration.locator('#profile-button').innerText(),/Pilote B/);
+  const selectedB=await migration.locator('#profile-select').inputValue();assert.notEqual(selectedB,'player-1');
+  await migration.locator('#profile-close').click();await migration.locator('[data-view=favorites]').click();assert.equal(await migration.locator('.game').count(),0);
+  await migration.locator('button[data-service=arena]').click();assert.equal(await migration.locator('.record').first().innerText(),'—');
+  await migration.locator('#record-squadron-mission-mars').fill('123');await migration.locator('[data-record=squadron-mission-mars] button[type=submit]').click();assert.match(await migration.locator('.record').first().innerText(),/123/);
+  await migration.locator('#profile-button').click();await migration.locator('#profile-select').selectOption('player-1');assert.equal(await migration.locator('body').getAttribute('data-theme'),'orbital');await migration.locator('#profile-close').click();assert.match(await migration.locator('.record').first().innerText(),/900/);
+  await migration.locator('button[data-service=lab]').click();assert.equal(await migration.locator('#note-squadron-mission-mars').inputValue(),'Ancien carnet');
+  await migration.locator('#profile-button').click();const downloaded=migration.waitForEvent('download');await migration.locator('#backup-download').click();const backup=await fs.readFile(await (await downloaded).path());const parsed=JSON.parse(backup);assert.equal(parsed.version,'1.4');assert.equal(parsed.snapshot.profiles.length,2);
+  await migration.locator('#profile-name').fill('Modifié');await migration.locator('#profile-form button[type=submit]').click();
+  await migration.locator('#restore-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});await migration.waitForFunction(()=>document.querySelector('#restore-preview').textContent.includes('refusée'));assert(await migration.locator('#restore-confirm').isHidden());assert.equal(await migration.locator('#profile-name').inputValue(),'Modifié');
+  await migration.locator('#restore-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:backup});await migration.locator('#restore-confirm').waitFor();assert.equal(await migration.locator('#profile-name').inputValue(),'Modifié');await migration.locator('#restore-confirm').click();assert.equal(await migration.locator('#profile-name').inputValue(),'Pilote A');
+  await migration.locator('#profile-select').selectOption(selectedB);await migration.locator('#profile-close').click();await migration.reload();assert.equal(await migration.locator('body').getAttribute('data-theme'),'retro');assert.match(await migration.locator('#profile-button').innerText(),/Pilote B/);
+  await migration.locator('button[data-service=arena]').click();assert.match(await migration.locator('.record').first().innerText(),/123/);
+  await migration.setViewportSize({width:390,height:844});await migration.locator('#profile-button').click();assert.equal(await migration.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.equal(await migration.locator('#profile-dialog').evaluate(e=>e.scrollWidth>e.clientWidth),false);await migration.locator('#profile-close').click();
+  assert(await migration.evaluate(()=>!!localStorage.getItem('game-dock-v1')&&!!localStorage.getItem('game-dock-services-v1')));
+  assert.deepEqual(profileErrors,[]);console.log('PASS manifest, profile migration and isolation, customization, backup preview/restore, mobile dialog');
+  await migration.close();
   await fs.mkdir('assets/captures',{recursive:true});
   for(const [id,webgl] of [['squadron-mission-mars','webgl'],['lowlight-worlds','webgl2'],['lowlight-asteroid-belt-3d','webgl2']]){
     const game=await browser.newPage({viewport:{width:640,height:360}});const err=[];game.on('pageerror',e=>err.push(e.message));

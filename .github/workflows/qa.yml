@@ -1,7 +1,7 @@
 name: GAME-DOCK smoke and captures
 on:
   push:
-    branches: [main, qa/v1.3]
+    branches: [main, qa/v1.4]
     paths:
       - index.html
       - brand.html
@@ -12,6 +12,8 @@ on:
       - data/games.js
       - scripts/**
       - assets/services*.js
+      - assets/profiles*.js
+      - manifest.webmanifest
       - sw.js
       - games/**
       - .github/workflows/qa.yml
@@ -28,6 +30,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/services.test.cjs
+      - run: node scripts/profiles.test.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: |
