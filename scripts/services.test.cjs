@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const m=require('../assets/services-model.js');
+const storage={v:null,getItem(){return this.v},setItem(k,v){this.v=v}};
+const ids=['a','b','c'];
+let d=m.read(storage);assert.deepEqual(m.stats(d,ids),{total:0,unique:0,records:0});
+m.launch(d,'a');m.launch(d,'a');m.launch(d,'b');
+assert.deepEqual(m.stats(d,ids),{total:3,unique:2,records:0});
+assert.equal(m.record(d,'a','42'),true);assert.equal(m.record(d,'a','12'),true);assert.equal(d.records.a,42);
+for(const value of ['-2','4.5','1e4','abc','1234567890123',''])assert.equal(m.record(d,'a',value),false);
+assert(m.record(d,'b','0'));assert(m.note(d,'a','   observation  '));assert.equal(d.notes.a,'observation');
+assert(m.save(storage,d));assert.deepEqual(m.read(storage),d);assert(m.note(d,'a',''));assert.equal(d.notes.a,undefined);
+assert.equal(m.note(d,'a','x'.repeat(1001)),false);
+storage.v='{broken';assert.deepEqual(m.read(storage),m.empty());assert.equal(m.save({setItem(){throw Error()}},d),false);
+console.log('PASS service model validation, personal stats and persistence');
