@@ -16,9 +16,9 @@ Ouvrir index.html ou, depuis la racine du dossier, lancer `python3 -m http.serve
 ## Versions importées
 | Jeu | Dépôt source | Blob Git index.html |
 |---|---|---|
-| LOWLIGHT Worlds 2.0 | FFF3347/lowlight-worlds | 89ed7aec63d92f6c3e62ad30686372899dee5692 |
+| LOWLIGHT Worlds 2.0.1 | FFF3347/lowlight-worlds | 7b8b9931049775df79aeda76d9ce256acf0cbb98 |
 | Asteroid Belt 3D | FFF3347/LOWLIGHT-ASTEROID-BELT-3D | 3ecdabb718fbc5685a76d44f9e3b5c09770f923b |
-| SQUADRON 1.6 (README) | FFF3347/SQUADRON-Mission-Mars | 9a263f6b1416215d85bf60e42fd6e7dfb7df89dd |
+| SQUADRON 1.6.1 | FFF3347/SQUADRON-Mission-Mars | 6ece968a0bffc6f558cf2c27010a020515709e44 |
 
 Les fiches indiquent Bêta/Laboratoire car la validation visuelle n'a pas été achevée. La fiche SQUADRON dispose d’une capture réelle du lancement ; les autres visuels restent des compositions abstraites. Mode famille : filtre informatif, non contrôle parental.
 
@@ -63,3 +63,5 @@ Les favoris et jeux récents sont conservés dans le navigateur, sans synchronis
 - Affichage sur écran tactile ou étroit ; commandes simultanées par pointeurs indépendants, retour au neutre au relâchement/annulation.
 - Clavier et manette physique inchangés quand le joystick n’est pas utilisé. Les moteurs, niveaux et musiques restent inchangés.
 - Les deux versions sont distribuées sous leur licence d’origine ; ASTEROID BELT est inchangé. Le cache PWA est renouvelé pour servir les nouveaux fichiers.
+
+Versions sources validées : SQUADRON [5467d0c](https://github.com/FFF3347/SQUADRON-Mission-Mars/commit/5467d0c71877bae7996b287169b92dd174117a3a), LOWLIGHT Worlds [d95f8ff](https://github.com/FFF3347/lowlight-worlds/commit/d95f8ff71c9bf5b0660d7d05086745789c3d39c5).
