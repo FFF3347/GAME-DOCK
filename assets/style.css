@@ -22,3 +22,16 @@ body.tv main{max-width:1600px}body.tv{font-size:18px}body.tv .cards{grid-templat
 :focus-visible,.pad-focus{outline:3px solid #8cf7ee!important;outline-offset:4px;box-shadow:0 0 10px #8cf7ee66}
 @media(max-width:680px){header{position:relative}.systembar button{margin-left:0}.featured{min-height:320px}.feature-content{padding:25px}.featured:before{background:linear-gradient(0deg,#090e18f8,#090e1890 65%,transparent),var(--cover) center/cover no-repeat}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* V1.2 — Orbital identity */
+:root{--accent:#00e5e5}
+.brand img{width:216px;height:48px;display:block;object-fit:contain}
+.intro h1{font-size:clamp(34px,4.7vw,59px)}.intro h1 span{color:var(--accent)}
+.player-stage{position:relative;display:flex;flex:1;min-height:0}
+#loading{position:absolute;inset:0;z-index:1;display:grid;align-content:center;justify-items:center;gap:24px;background:#080e18;pointer-events:none}
+#loading[hidden]{display:none}
+#loading img{animation:orbital-pulse 1.25s ease-in-out infinite alternate}
+@keyframes orbital-pulse{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#loading img{animation:none}}
+@media(max-width:680px){.brand img{width:180px;height:40px}.family{margin-left:auto}}
+.brand-page{max-width:1000px}.brand-page h1{margin-top:24px}.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0}.brand-tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.brand-tile img{width:100%;height:160px;object-fit:contain;display:block;margin-bottom:20px}.brand-tile a{display:inline-block}.swatch{display:flex;align-items:center;gap:14px;margin:10px 0}.swatch i{width:40px;height:40px;border:1px solid var(--line);border-radius:8px}.brand-page p{color:var(--muted)}.brand-page li{margin:8px 0}

@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - index.html
+      - brand.html
+      - assets/brand/**
+      - assets/captures/**
       - assets/app.js
       - assets/style.css
       - data/games.js

@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.0
+# GAME-DOCK — V1.2
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux sont des copies exactes des fichiers HTML récupérés le 19 décembre 2026.
@@ -20,7 +20,7 @@ Ouvrir index.html ou, depuis la racine du dossier, lancer `python3 -m http.serve
 | Asteroid Belt 3D | FFF3347/LOWLIGHT-ASTEROID-BELT-3D | 3ecdabb718fbc5685a76d44f9e3b5c09770f923b |
 | SQUADRON 1.6 (README) | FFF3347/SQUADRON-Mission-Mars | 9a263f6b1416215d85bf60e42fd6e7dfb7df89dd |
 
-Les fiches indiquent Bêta/Laboratoire car la validation visuelle n'a pas été achevée. Les visuels actuels sont des compositions abstraites, non des captures des jeux. Mode famille : filtre informatif, non contrôle parental.
+Les fiches indiquent Bêta/Laboratoire car la validation visuelle n'a pas été achevée. La fiche SQUADRON dispose d’une capture réelle du lancement ; les autres visuels restent des compositions abstraites. Mode famille : filtre informatif, non contrôle parental.
 
 ## Maintenance
 Modifier data/games.js pour le catalogue. Copier uniquement les versions de jeu validées et leur licence dans games/<identifiant>/.
@@ -32,3 +32,8 @@ Les favoris et jeux récents sont conservés dans le navigateur, sans synchronis
 - Les contrôles dans chaque jeu restent indépendants.
 - Le workflow QA lance Chromium avec WebGL logiciel, vérifie le portail et produit des captures en artefact ; publier les images validées dans assets/captures/<id>.jpg et ajouter les identifiants dans window.CAPTURES (data/games.js) pour les afficher dans le catalogue.
 - Une reprise de partie signifie uniquement relancer le dernier jeu, pas restaurer sa progression.
+
+## V1.2 — Orbital
+- Logo vectoriel, slogan officiel, favicon, icône iOS, image de partage et écran de chargement du portail.
+- Kit de marque dans assets/brand/ et page brand.html. Les pistes de sous-marques ne constituent pas des services déjà lancés.
+- Les trois fichiers HTML des jeux et leurs licences restent inchangés.

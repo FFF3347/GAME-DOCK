@@ -4,4 +4,4 @@ window.GAMES = [
 {id:"lowlight-asteroid-belt-3d",title:"ASTEROID BELT",subtitle:"3D",version:"Prototype",category:"Pilotage",desc:"Explore six secteurs et navigue au milieu des astéroïdes avec une bande-son générative.",status:"lab",family:true,webgl:2,features:["6 secteurs","4 modes","Musique générative"],controls:"Clavier · autres commandes à tester",repo:"LOWLIGHT-ASTEROID-BELT-3D",color:"#aa9cf5"}
 ];
 
-window.CAPTURES = []; // IDs des captures réelles validées, à ajouter après QA.
+window.CAPTURES = ["squadron-mission-mars"]; // IDs des captures réelles validées, à ajouter après QA.
