@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.4
+# GAME-DOCK — V1.4.1
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux sont des copies exactes des fichiers HTML récupérés le 19 décembre 2026.
@@ -56,3 +56,10 @@ Les favoris et jeux récents sont conservés dans le navigateur, sans synchronis
 - Export JSON complet et restauration V1.3/V1.4 : aperçu et remplacement explicite, validation du format et des valeurs. Le fichier ne contient pas les sauvegardes internes des jeux.
 - Le stockage est propre au navigateur/appareil (pas de compte, ni synchronisation en ligne, ni contrôle parental).
 - Les fichiers de jeu et licences sont inchangés. Validation automatique : scripts/services.test.cjs, scripts/profiles.test.cjs, scripts/smoke.cjs.
+
+
+## V1.4.1 — ORBITAL TOUCH
+- Joystick analogique issu d’ASTEROID BELT : SQUADRON 1.6.1 (tir, boost et pause) et LOWLIGHT Worlds 2.0.1 (boost et pause), pour les 13 mondes.
+- Affichage sur écran tactile ou étroit ; commandes simultanées par pointeurs indépendants, retour au neutre au relâchement/annulation.
+- Clavier et manette physique inchangés quand le joystick n’est pas utilisé. Les moteurs, niveaux et musiques restent inchangés.
+- Les deux versions sont distribuées sous leur licence d’origine ; ASTEROID BELT est inchangé. Le cache PWA est renouvelé pour servir les nouveaux fichiers.
