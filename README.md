@@ -25,3 +25,10 @@ Les fiches indiquent Bêta/Laboratoire car la validation visuelle n'a pas été 
 ## Maintenance
 Modifier data/games.js pour le catalogue. Copier uniquement les versions de jeu validées et leur licence dans games/<identifiant>/.
 Les favoris et jeux récents sont conservés dans le navigateur, sans synchronisation.
+
+## V1.1 Premium
+- Interface remaniée, mode TV, détails et retour au dernier jeu utilisé.
+- Diagnostic WebGL, indicateur de manette standard, navigation directionnelle au clavier ou à la manette (A : valider, B : retour dans le catalogue).
+- Les contrôles dans chaque jeu restent indépendants.
+- Le workflow QA lance Chromium avec WebGL logiciel, vérifie le portail et produit des captures en artefact ; publier les images validées dans assets/captures/<id>.jpg et ajouter les identifiants dans window.CAPTURES (data/games.js) pour les afficher dans le catalogue.
+- Une reprise de partie signifie uniquement relancer le dernier jeu, pas restaurer sa progression.
