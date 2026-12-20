@@ -38,7 +38,7 @@ shutil.copyfile(license_source, game_dir / "LICENSE")
 files = sorted(
     path.relative_to(root).as_posix()
     for path in game_dir.rglob("*")
-    if path.is_file() and path.name != "precache-manifest.json"
+    if path.is_file() and path.name not in ("precache-manifest.json", "index.html", "LICENSE")
 )
 (game_dir / "precache-manifest.json").write_text(
     json.dumps(files, ensure_ascii=False, separators=(",", ":")) + "\n",
