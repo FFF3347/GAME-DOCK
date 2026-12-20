@@ -19,15 +19,37 @@ source_index = source / "index.html"
 source_map = source / "data/pau-map.json"
 assert source_index.is_file() and source_map.is_file(), "PAU source is missing index.html or data/pau-map.json"
 source_html = source_index.read_text(encoding="utf-8")
-assert source_html.count("const EMBEDDED_MAP=null; // BUILD_PAU_SNAPSHOT") == 1, "Unexpected PAU source build marker"
 map_text = source_map.read_text(encoding="utf-8")
 map_data = json.loads(map_text)
 assert map_data.get("name") == "Pau, France" and map_data.get("license") == "ODbL 1.0", "Unexpected OSM map metadata"
 assert len(map_data.get("data", {}).get("elements", [])) > 500, "OSM snapshot is incomplete"
+# Validate that the source game's embedded offline map is the same snapshot as its data file.
+prefix = "const EMBEDDED_MAP="
+assert source_html.count(prefix) == 1, "Unexpected PAU embedded map declaration"
+pos = source_html.index(prefix) + len(prefix)
+while source_html[pos].isspace(): pos += 1
+assert source_html[pos] == "{", "PAU source does not contain a standalone embedded map"
+start, depth, in_string, escaped = pos, 0, False, False
+for i in range(pos, len(source_html)):
+    ch = source_html[i]
+    if in_string:
+        if escaped: escaped = False
+        elif ch == "\\": escaped = True
+        elif ch == '"': in_string = False
+    else:
+        if ch == '"': in_string = True
+        elif ch == "{": depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                embedded = json.loads(source_html[start:i + 1])
+                break
+else:
+    raise AssertionError("Could not parse PAU embedded map")
+assert embedded == map_data, "Embedded game map differs from data/pau-map.json"
 
 shutil.copyfile(source_index, game_dir / "index.html")
 shutil.copyfile(source_map, game_dir / "pau-map.json")
-subprocess.run([sys.executable, str(root / "scripts/embed-pau.py")], cwd=root, check=True)
 
 # Every imported source revision gets a fresh portal/cache revision so the offline
 # Service Worker cannot keep serving the previous game build.
