@@ -37,25 +37,12 @@ jobs:
           ref: main
           path: _sources/lowlight-asteroid-belt-3d
           persist-credentials: false
-      - name: Detect private SQUADRON source credential
-        id: private
-        env:
-          SQUADRON_SOURCE_TOKEN: ${{ secrets.SQUADRON_SOURCE_TOKEN }}
-        run: |
-          if [ -n "$SQUADRON_SOURCE_TOKEN" ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::SQUADRON source is private. Add the SQUADRON_SOURCE_TOKEN repository secret to enable its automatic synchronization."
-          fi
-      - name: Checkout private SQUADRON source
-        if: steps.private.outputs.available == 'true'
+      - name: Checkout public SQUADRON source
         uses: actions/checkout@v4
         with:
           repository: FFF3347/SQUADRON-Mission-Mars
           ref: main
           path: _sources/squadron-mission-mars
-          token: ${{ secrets.SQUADRON_SOURCE_TOKEN }}
           persist-credentials: false
       - name: Import changed source revisions
         id: import
@@ -70,16 +57,11 @@ jobs:
           node scripts/services.test.cjs
           node scripts/profiles.test.cjs
           node scripts/touch.test.cjs
-          for game in lowlight-worlds lowlight-asteroid-belt-3d; do
+          for game in squadron-mission-mars lowlight-worlds lowlight-asteroid-belt-3d; do
             test -s "games/$game/index.html"
             test -s "games/$game/LICENSE"
             test -s "games/$game/source-commit.txt"
           done
-          if [ "${{ steps.private.outputs.available }}" = "true" ]; then
-            test -s games/squadron-mission-mars/index.html
-            test -s games/squadron-mission-mars/LICENSE
-            test -s games/squadron-mission-mars/source-commit.txt
-          fi
       - name: Commit and publish synchronized games
         if: steps.import.outputs.changed == 'true'
         run: |
@@ -92,10 +74,3 @@ jobs:
           fi
           git commit -m "sync: refresh LOWLIGHT and SQUADRON game distributions"
           git push origin HEAD:main
-      - name: Report private source status
-        if: always() && steps.private.outputs.available != 'true'
-        run: |
-          {
-            echo "### SQUADRON synchronization pending"
-            echo "The SQUADRON-Mission-Mars repository is private. Add the repository Actions secret SQUADRON_SOURCE_TOKEN with Contents read access to that repository. The two public LOWLIGHT repositories are synchronized independently."
-          } >> "$GITHUB_STEP_SUMMARY"
