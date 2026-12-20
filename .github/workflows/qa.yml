@@ -1,7 +1,7 @@
 name: GAME-DOCK smoke and captures
 on:
   push:
-    branches: [main, qa/v1.4.1, feat/tailfin-play-auto-sync]
+    branches: [main, qa/v1.4.1]
     paths:
       - index.html
       - brand.html
