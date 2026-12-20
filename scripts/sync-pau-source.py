@@ -17,12 +17,20 @@ if marker_file.exists() and marker_file.read_text().strip() == source_sha:
 
 source_index = source / "index.html"
 source_map = source / "data/pau-map.json"
-assert source_index.is_file() and source_map.is_file(), "PAU source is missing index.html or data/pau-map.json"
+source_roads = source / "data/pau-touyas-osm.json"
+source_buildings = source / "data/pau-buildings-osm.json"
+assert all(path.is_file() for path in (source_index, source_map, source_roads, source_buildings)), "PAU source is missing index.html or a required OSM data file"
 source_html = source_index.read_text(encoding="utf-8")
 map_text = source_map.read_text(encoding="utf-8")
 map_data = json.loads(map_text)
+roads_data = json.loads(source_roads.read_text(encoding="utf-8"))
+buildings_data = json.loads(source_buildings.read_text(encoding="utf-8"))
 assert map_data.get("name") == "Pau, France" and map_data.get("license") == "ODbL 1.0", "Unexpected OSM map metadata"
 assert len(map_data.get("data", {}).get("elements", [])) > 500, "OSM snapshot is incomplete"
+assert "ODbL" in roads_data.get("copyright", "") and len(roads_data.get("elements", [])) > 1000, "PAU road network snapshot is incomplete or missing its ODbL attribution"
+building_elements = buildings_data.get("elements", [])
+assert "ODbL" in buildings_data.get("copyright", "") and len(building_elements) > 1000, "PAU buildings snapshot is incomplete or missing its ODbL attribution"
+assert sum(1 for item in building_elements if item.get("tags", {}).get("building") and len(item.get("geometry", [])) >= 4) > 200, "PAU buildings snapshot contains too few building footprints"
 # Validate that the source game's embedded offline map is the same snapshot as its data file.
 prefix = "const EMBEDDED_MAP="
 assert source_html.count(prefix) == 1, "Unexpected PAU embedded map declaration"
@@ -49,8 +57,13 @@ else:
 assert embedded == map_data, "Embedded game map differs from data/pau-map.json"
 
 shutil.copyfile(source_index, game_dir / "index.html")
-# The OSM snapshot is embedded in the standalone HTML. Keep the source JSON only
-# for import-time validation; do not duplicate 1.7 MB in the public distribution.
+# The small bootstrap snapshot is embedded in HTML. The expanded local road and
+# building datasets are fetched at runtime and must ship with the standalone game.
+data_dir = game_dir / "data"
+data_dir.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source_roads, data_dir / "pau-touyas-osm.json")
+shutil.copyfile(source_buildings, data_dir / "pau-buildings-osm.json")
+# Keep the bootstrap source JSON only for import-time validation.
 redundant_map = game_dir / "pau-map.json"
 if redundant_map.exists():
     redundant_map.unlink()
@@ -78,6 +91,17 @@ sw = sw.replace(f"game-dock-v{old_version}", f"game-dock-v{new_version}")
 sw = sw.replace(old_marker, new_marker)
 sw = sw.replace(f"?v={old_version}b", f"?v={new_version}b")
 sw = sw.replace(f"?v={old_version}", f"?v={new_version}")
+# These two datasets are fetched by the game during startup. Precache them so
+# the real Pau map and its buildings also work after GAME-DOCK is taken offline.
+required_pau_assets = (
+    "games/pau-overdrive/data/pau-touyas-osm.json",
+    "games/pau-overdrive/data/pau-buildings-osm.json",
+)
+files_anchor = "...['squadron-mission-mars','lowlight-worlds','lowlight-asteroid-belt-3d','pau-overdrive','tailfin'].flatMap(id=>['games/'+id+'/index.html','games/'+id+'/LICENSE'])"
+if not all(asset in sw for asset in required_pau_assets):
+    assert sw.count(files_anchor) == 1, "Cannot find GAME-DOCK Service Worker game asset list"
+    sw = sw.replace(files_anchor, files_anchor + "," + ",".join(repr(asset) for asset in required_pau_assets), 1)
+assert all(asset in sw for asset in required_pau_assets), "PAU OSM datasets are missing from the offline cache list"
 sw_path.write_text(sw, encoding="utf-8")
 
 services_path = root / "assets/services.js"
