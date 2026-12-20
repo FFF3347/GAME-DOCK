@@ -59,3 +59,16 @@ body[data-service=discover]{--service-accent:#83e0bf}
 .external-card .row{margin-top:auto;padding-top:12px}
 .external-notice{border-left:2px solid var(--service-accent);padding-left:12px;font-size:13px}
 @media(max-width:680px){header .service-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.service-nav button{letter-spacing:0;font-size:11px}}
+
+
+/* V1.6.3 — Seasonal Christmas atmosphere (automatically expires 2027-01-07) */
+body.christmas-theme{--accent:#8de5e2}
+body.christmas-theme header{border-bottom-color:#b83a45;box-shadow:0 2px 18px #b83a4526}
+body.christmas-theme header:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#c83b45 0 25%,#e4c56a 25% 50%,#3d9b70 50% 75%,#c83b45 75%);background-size:160px 2px;pointer-events:none}
+.holiday-banner{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:9px;min-height:34px;padding:7px 12px;text-align:center;background:linear-gradient(90deg,#152c2c,#263d38 50%,#152c2c);border-bottom:1px solid #b89a5c;color:#f8e9c5;font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.holiday-banner .holiday-star{color:#e8c878}
+#holiday-snow{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;contain:strict}
+.holiday-flake{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--opacity);filter:drop-shadow(0 0 3px #dff8ff);animation:holiday-fall var(--duration) linear var(--delay) infinite}
+@keyframes holiday-fall{0%{transform:translate3d(0,-3vh,0)}50%{transform:translate3d(var(--drift),50vh,0)}100%{transform:translate3d(calc(var(--drift) * -.55),106vh,0)}}
+@media(max-width:680px){.holiday-banner{font-size:10px;letter-spacing:.07em;min-height:30px}.holiday-flake:nth-child(3n){display:none}}
+@media(prefers-reduced-motion:reduce){#holiday-snow{display:none!important}.holiday-banner{background:#1b302c}}
