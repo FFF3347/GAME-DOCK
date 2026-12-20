@@ -1,5 +1,6 @@
 name: Sync PAU OVERDRIVE source
 # Source repository is checked out on main for every scheduled or manually triggered import.
+# Touching this workflow after a source release forces an immediate portal refresh.
 on:
   push:
     branches: [main]
