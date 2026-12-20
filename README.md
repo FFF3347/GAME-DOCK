@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.16
+# GAME-DOCK — V1.6.17
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
