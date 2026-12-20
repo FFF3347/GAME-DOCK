@@ -41,7 +41,7 @@ jobs:
         if: steps.import.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+FFF3347@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html sw.js assets/services.js README.md games/pau-overdrive/
           git commit -m "sync: import PAU OVERDRIVE source $(cat games/pau-overdrive/source-commit.txt | cut -c1-7)"
           git push origin HEAD:main
