@@ -43,6 +43,13 @@ for promo_name in ("tailfin-flight.jpg", "tailfin-promo.jpg", "showcase.jpg"):
         promo_file.unlink()
 assert not atlas_dir.exists(), "Unreviewed TAILFIN atlas images must not be redistributed"
 assert not any(game_dir.rglob("tailfin-flight.jpg")), "TAILFIN promotional image must not be redistributed"
+# Remove social metadata that would otherwise point to the excluded promotional image.
+html_path = game_dir / "index.html"
+html = html_path.read_text(encoding="utf-8")
+html = re.sub(r'\\s*<meta\\s+property="og:image(?::(?:alt|width|height))?"[^>]*?/?>\\s*', "\\n", html)
+html = re.sub(r'<meta name="twitter:card" content="summary_large_image"\\s*/?>', '<meta name="twitter:card" content="summary">', html)
+assert "og:image" not in html, "TAILFIN promotional image metadata must be removed"
+html_path.write_text(html, encoding="utf-8")
 (game_dir / "source-commit.txt").write_text(source_sha + "\n", encoding="utf-8")
 
 files = sorted(
