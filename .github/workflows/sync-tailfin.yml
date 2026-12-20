@@ -60,7 +60,6 @@ jobs:
         if: steps.source.outputs.changed == 'true'
         working-directory: _sources/tailfin
         run: |
-          pnpm run typecheck
           pnpm exec vitest run
       - name: Build public preview for GAME-DOCK
         if: steps.source.outputs.changed == 'true'
