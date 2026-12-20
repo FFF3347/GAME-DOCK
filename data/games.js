@@ -5,3 +5,9 @@ window.GAMES = [
 ];
 
 window.CAPTURES = ["squadron-mission-mars"]; // IDs des captures réelles validées, à ajouter après QA.
+
+// External projects: links only. They are never loaded into the player or game cache.
+window.EXTERNAL_GAMES = [
+ {id:"rolling-start",title:"Rolling Start",author:"takJohn",category:"Course arcade",description:"Courses automobiles 3D, dépassements à l’aspiration, drifts et circuits en miroir.",features:["3 circuits","Clavier","Manette","Tactile"],license:"MIT",repo:"https://github.com/takJohn/rolling-start",play:"https://takjohn.github.io/rolling-start/"},
+ {id:"tailfin",title:"Tailfin",author:"Felix Yang",category:"Simulation de vol",description:"Survole la Terre, explore des centaines de destinations, change la météo et prends des photos aériennes.",features:["WebGPU","Clavier","Manette","PC/Mac"],license:"MIT",repo:"https://github.com/felixpy/tailfin",setup:"https://github.com/felixpy/tailfin#manual-setup",notice:"Installation locale nécessaire (Git, Node.js, pnpm et navigateur WebGPU). Cartes en ligne ; l’auteur déconseille un hébergement public avec les réglages par défaut."}
+];

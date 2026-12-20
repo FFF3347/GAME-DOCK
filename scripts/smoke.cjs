@@ -11,7 +11,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(await page.locator('.game').count(),3);
   assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
   assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);
-  assert.match(await page.locator('footer').innerText(),/V1\.4\.1/);
+  assert.match(await page.locator('footer').innerText(),/V1\.5\.0/);
   await page.locator('[data-fav]').first().click();await page.locator('[data-view=favorites]').click();assert.equal(await page.locator('.game').count(),1);
   await page.locator('[data-view=all]').click();await page.locator('#search').fill('asteroid');assert.equal(await page.locator('.game').count(),1);await page.locator('#search').fill('');
   await page.locator('[data-detail]').first().click();assert.equal(await page.locator('#details').evaluate(e=>e.open),true);await page.locator('#detailclose').click();
@@ -22,6 +22,13 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.deepEqual(errors,[]);console.log('PASS portal controls and mobile overflow');
   await page.setViewportSize({width:1280,height:720});
   const go=async name=>{await page.locator('button[data-service='+name+']').click();assert.equal(await page.locator('body').getAttribute('data-service'),name)};
+  await go('discover');assert.equal(await page.locator('[data-external]').count(),2);
+  assert.equal(await page.locator('[data-external=rolling-start] a.primary').getAttribute('href'),'https://takjohn.github.io/rolling-start/');
+  assert.equal(await page.locator('[data-external=tailfin] a.primary').getAttribute('href'),'https://github.com/felixpy/tailfin#manual-setup');
+  assert.match(await page.locator('[data-external=tailfin]').innerText(),/Installation locale/);
+  assert.equal(await page.locator('#service-content [data-play]').count(),0);
+  assert.equal(await page.locator('#service-content a[target="_blank"][rel="noopener noreferrer"]').count(),4);
+  await page.reload();assert.equal(await page.locator('body').getAttribute('data-service'),'discover');
   await go('lab');assert.equal(await page.locator('[data-note]').count(),3);
   await page.locator('#note-squadron-mission-mars').fill('<test> & observation');await page.locator('[data-note=squadron-mission-mars] button[type=submit]').click();assert.match(await page.locator('#note-status-squadron-mission-mars').innerText(),/Note enregistrée/);
   await go('kids');assert.equal(await page.locator('#service-content [data-play]').count(),3);assert.match(await page.locator('.service-notice').innerText(),/accompagnement/);
@@ -35,12 +42,13 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   await page.locator('#prepare-offline').click();await page.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('Portail préparé'),{},{timeout:35000});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await page.context().setOffline(true);await page.reload();await page.locator('#service-title').waitFor();assert.match(await page.locator('#service-title').innerText(),/sans réseau/);
+  await go('discover');assert.equal(await page.locator('[data-external]').count(),2);
   await go('lab');assert.equal(await page.locator('#note-squadron-mission-mars').inputValue(),'<test> & observation');
   await go('arena');assert.match(await page.locator('.record').first().innerText(),/750/);
   await go('kids');await page.locator('#service-content [data-play]').first().click();await page.frameLocator('#frame').locator('#menu').waitFor();await page.locator('#close').click();
   await page.context().setOffline(false);
-  await page.setViewportSize({width:390,height:844});for(const name of ['lab','kids','arena','offline','studio','play']){await go(name);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' mobile overflow')}
-  assert.deepEqual(errors,[]);console.log('PASS all six services, persistence, offline cache, downloads, export and mobile layouts');
+  await page.setViewportSize({width:390,height:844});for(const name of ['discover','lab','kids','arena','offline','studio','play']){await go(name);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' mobile overflow')}
+  assert.deepEqual(errors,[]);console.log('PASS all seven services, persistence, offline cache, downloads, export and mobile layouts');
   await page.close();
   // Fresh browser with a pre-existing V1.3 profile, to verify non-destructive migration.
   const migration=await browser.newPage({viewport:{width:1280,height:720}});

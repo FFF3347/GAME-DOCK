@@ -49,3 +49,13 @@ body[data-theme=aurora]{--accent:#8af2b9;--panel:#102821;--line:#285347;backgrou
 body[data-theme=aurora][data-service=play],body[data-theme=retro][data-service=play],body[data-theme=solar][data-service=play]{--service-accent:var(--accent)}
 .settings-dialog{margin:auto;max-width:min(620px,96vw);width:100%;height:auto;max-height:92dvh;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:auto;color:var(--fg)}.settings-dialog[open]{display:block}.settings-body{padding:24px}.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.settings-heading h2{margin:0;font-size:26px}.settings-heading button{flex-shrink:0}.settings-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.settings-fields label:first-child{grid-column:span 2}.settings-fields label,.restore-label{display:grid;gap:5px;font-size:13px;font-weight:650}.settings-fields input,.settings-fields select{width:100%}.profile-select-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.profile-select-row select{flex:1;min-width:110px}.profile-select-row label{font-size:13px}.settings-dialog hr{border:0;border-top:1px solid var(--line);margin:18px 0}.restore-label{margin-top:16px}.settings-body input[type=file]{width:100%;margin-top:5px}.install-icon{display:block;margin:20px auto}.settings-body .hint{font-size:13px}.settings-dialog .form-status{color:var(--accent);margin-top:12px}
 @media(max-width:680px){header .account-tools{margin-left:auto;justify-content:flex-end;flex-wrap:wrap}.account-tools button{font-size:11px;padding:6px 8px}header .brand img{width:154px;height:auto}.account-tools #profile-button{max-width:125px}.settings-body{padding:16px}.settings-heading h2{font-size:22px}.settings-heading button{padding:8px}.profile-select-row label{width:100%}.settings-fields{grid-template-columns:1fr 1fr}.settings-body .row{gap:6px}}
+
+/* EXPLORE — external projects */
+body[data-service=discover]{--service-accent:#83e0bf}
+.external-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.external-card .tile-body{display:flex;flex-direction:column;align-items:flex-start;height:100%;gap:10px;padding:24px}
+.external-card h2{font-size:clamp(25px,3vw,34px);margin:0}
+.external-card p{margin:0}.external-card .external-credit{font-size:13px;color:var(--muted)}
+.external-card .row{margin-top:auto;padding-top:12px}
+.external-notice{border-left:2px solid var(--service-accent);padding-left:12px;font-size:13px}
+@media(max-width:680px){header .service-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.service-nav button{letter-spacing:0;font-size:11px}}

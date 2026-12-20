@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.4.1
+# GAME-DOCK — V1.5.0
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux sont des copies exactes des fichiers HTML récupérés le 19 décembre 2026.
@@ -65,3 +65,9 @@ Les favoris et jeux récents sont conservés dans le navigateur, sans synchronis
 - Les deux versions sont distribuées sous leur licence d’origine ; ASTEROID BELT est inchangé. Le cache PWA est renouvelé pour servir les nouveaux fichiers.
 
 Versions sources validées : SQUADRON [5467d0c](https://github.com/FFF3347/SQUADRON-Mission-Mars/commit/5467d0c71877bae7996b287169b92dd174117a3a), LOWLIGHT Worlds [d95f8ff](https://github.com/FFF3347/lowlight-worlds/commit/d95f8ff71c9bf5b0660d7d05086745789c3d39c5).
+
+## V1.5 — EXPLORE
+- Septième espace : productions externes, séparées des trois jeux distribués.
+- Rolling Start (takJohn) : lien vers le jeu officiel en ligne et dépôt.
+- Tailfin (Felix Yang) : lien vers le dépôt et le guide local. Pas de publication publique ni de copie des assets ; les fournisseurs cartographiques ont des limites d’usage.
+- Catalogue externe modifiable dans `window.EXTERNAL_GAMES` de `data/games.js`. Les liens externes s’ouvrent dans un nouvel onglet isolé et ne sont ni intégrés au lecteur ni mis en cache. Les profils et les trois jeux locaux sont inchangés.
