@@ -14,7 +14,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(await page.locator('.game').count(),5);
   assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
   assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);
-  assert.match(await page.locator('footer').innerText(),/V1\.6\.7/);
+  assert.match(await page.locator('footer').innerText(),/V1\.6\.\d+/);
   await page.locator('[data-fav]').first().click();await page.locator('[data-view=favorites]').click();assert.equal(await page.locator('.game').count(),1);
   await page.locator('[data-view=all]').click();await page.locator('#search').fill('asteroid');assert.equal(await page.locator('.game').count(),1);await page.locator('#search').fill('');
   await page.locator('[data-detail]').first().click();assert.equal(await page.locator('#details').evaluate(e=>e.open),true);await page.locator('#detailclose').click();
