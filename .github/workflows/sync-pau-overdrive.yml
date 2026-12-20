@@ -1,5 +1,10 @@
 name: Sync PAU OVERDRIVE source
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-pau-overdrive.yml'
+      - 'scripts/sync-pau-source.py'
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
