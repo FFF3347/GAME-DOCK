@@ -23,7 +23,7 @@ Chaque distribution doit conserver :
 | `squadron-mission-mars` | `FFF3347/SQUADRON-Mission-Mars` | Copie de `index.html` et `LICENSE` |
 | `lowlight-worlds` | `FFF3347/lowlight-worlds` | Copie de `index.html` et `LICENSE` |
 | `lowlight-asteroid-belt-3d` | `FFF3347/LOWLIGHT-ASTEROID-BELT-3D` | Copie de `index.html` et `LICENSE` |
-| `pau-overdrive` | `FFF3347/PAU-OVERDRIVE` | Import et reconstruction de la distribution autonome et de la carte |
+| `pau-overdrive` | `FFF3347/PAU-OVERDRIVE` | Import et reconstruction de la distribution autonome (carte OSM intégrée au HTML) |
 | `tailfin` | `FFF3347/tailfin` | Installation/build Vite public preview, filtrage des éléments non redistribués, précache |
 
 Tous les dépôts sont actuellement publics. Aucun secret GitHub n'est requis pour les synchronisations décrites ici.
@@ -104,7 +104,7 @@ Le workflow QA installe Playwright et Chromium, démarre un serveur HTTP local e
 Les principaux postes de poids repérés dans le dépôt sont :
 - modèles 3D GLB de TAILFIN (dont AN-225 et C-17) ;
 - textures WebP, moteurs JavaScript vendor et décodeurs Draco de TAILFIN ;
-- distribution autonome et données cartographiques de PAU OVERDRIVE.
+- distribution autonome et données cartographiques de PAU OVERDRIVE sont intégrées au HTML autonome ; le fichier source JSON sert au contrôle de cohérence lors de l'import, sans être dupliqué dans la distribution.
 
 Ces fichiers sont des ressources de runtime, parfois générées ou synchronisées depuis les dépôts sources. Les supprimer, les recomprimer avec perte ou les minifier à l'aveugle risquerait de casser les jeux ou de rendre les imports non reproductibles.
 
