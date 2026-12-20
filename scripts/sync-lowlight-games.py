@@ -42,7 +42,7 @@ for game_id, destination in GAMES.items():
     target.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(index_source, target / "index.html")
     shutil.copyfile(license_source, target / "LICENSE")
-    marker.write_text(sha + "\\n", encoding="utf-8")
+    marker.write_text(sha + "\n", encoding="utf-8")
     changed.append((game_id, sha))
     print(f"UPDATED {game_id}: {sha[:7]}")
 
@@ -50,14 +50,14 @@ if not changed:
     print("All available LOWLIGHT/SQUADRON sources are unchanged.")
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            out.write("changed=false\\n")
+            out.write("changed=false\n")
     raise SystemExit(0)
 
 # One portal/cache revision per synchronization run, regardless of how many
 # source projects changed in the same run.
 index_path = ROOT / "index.html"
 index_html = index_path.read_text(encoding="utf-8")
-match = re.search(r"GAME-DOCK · V(\\d+)\\.(\\d+)\\.(\\d+)", index_html)
+match = re.search(r"GAME-DOCK · V(\d+)\.(\d+)\.(\d+)", index_html)
 assert match, "Cannot identify GAME-DOCK version in index.html"
 major, minor, patch = map(int, match.groups())
 old_version = f"{major}.{minor}.{patch}"
@@ -98,12 +98,12 @@ section = """
 SQUADRON — Mission Mars, LOWLIGHT — Worlds et LOWLIGHT — Asteroid Belt 3D sont synchronisés depuis leurs dépôts source (branche main) toutes les 15 minutes et à la demande via GitHub Actions. Chaque import vérifie le commit source, copie le HTML autonome et sa licence MIT, puis renouvelle la version du portail et le cache hors connexion. Les commits importés sont conservés dans `games/<jeu>/source-commit.txt`. SQUADRON étant privé, le workflow nécessite le secret GitHub `SQUADRON_SOURCE_TOKEN` (accès Contents: read) dans GAME-DOCK ; les deux dépôts LOWLIGHT publics sont synchronisés sans secret.
 """
 if "## Synchronisation automatique des jeux PLAY" in readme:
-    readme = re.sub(r"## Synchronisation automatique des jeux PLAY[\\s\\S]*?(?=\\n## |$)", section.strip(), readme, count=1)
+    readme = re.sub(r"## Synchronisation automatique des jeux PLAY[\s\S]*?(?=\n## |$)", section.strip(), readme, count=1)
 else:
-    readme += "\\n" + section
+    readme += "\n" + section
 readme_path.write_text(readme, encoding="utf-8")
 
 print(f"Imported {len(changed)} source project(s); GAME-DOCK {old_version} -> {new_version}")
 if "GITHUB_OUTPUT" in os.environ:
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-        out.write("changed=true\\n")
+        out.write("changed=true\n")
