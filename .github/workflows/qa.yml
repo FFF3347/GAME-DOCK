@@ -1,4 +1,5 @@
 name: GAME-DOCK smoke and captures
+# Changes to this QA workflow trigger a fresh portal smoke and browser capture run.
 on:
   push:
     branches: [main, qa/v1.4.1]
