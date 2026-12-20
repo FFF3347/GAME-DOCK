@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.12
+# GAME-DOCK — V1.6.13
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -79,3 +79,7 @@ Les entrées EXPLORE sont des liens vers des expériences indépendantes. Elles 
 ## Licence et attribution
 
 Les licences des jeux restent dans leurs répertoires respectifs. Les données cartographiques de PAU OVERDRIVE conservent leur attribution OpenStreetMap et leur licence ODbL. Les crédits complémentaires sont accessibles depuis le portail.
+
+
+## Synchronisation des projets personnels
+PAU OVERDRIVE est importé automatiquement depuis FFF3347/PAU-OVERDRIVE (branche main) toutes les 15 minutes et à la demande via GitHub Actions. L'import vérifie le snapshot OSM, reconstruit la distribution autonome, exécute les tests de modèle et renouvelle le cache hors connexion. Le commit source importé est conservé dans games/pau-overdrive/source-commit.txt. Les projets externes restent de simples liens ; cette synchronisation concerne uniquement les dépôts personnels explicitement configurés.
