@@ -70,11 +70,16 @@ jobs:
           node scripts/services.test.cjs
           node scripts/profiles.test.cjs
           node scripts/touch.test.cjs
-          for game in squadron-mission-mars lowlight-worlds lowlight-asteroid-belt-3d; do
+          for game in lowlight-worlds lowlight-asteroid-belt-3d; do
             test -s "games/$game/index.html"
             test -s "games/$game/LICENSE"
             test -s "games/$game/source-commit.txt"
           done
+          if [ "${{ steps.private.outputs.available }}" = "true" ]; then
+            test -s games/squadron-mission-mars/index.html
+            test -s games/squadron-mission-mars/LICENSE
+            test -s games/squadron-mission-mars/source-commit.txt
+          fi
       - name: Commit and publish synchronized games
         if: steps.import.outputs.changed == 'true'
         run: |
