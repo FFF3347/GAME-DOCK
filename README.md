@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.6
+# GAME-DOCK — V1.6.7
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux LOWLIGHT/SQUADRON conservent leurs distributions validées. PAU OVERDRIVE et TAILFIN sont les quatrième et cinquième jeux, développés et maintenus dans leurs dépôts indépendants : [PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) et [tailfin](https://github.com/FFF3347/tailfin).
