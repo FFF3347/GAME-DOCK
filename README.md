@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.4
+# GAME-DOCK — V1.6.5
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux LOWLIGHT/SQUADRON conservent leurs distributions validées. PAU OVERDRIVE est le quatrième jeu, développé et maintenu dans son dépôt indépendant : [FFF3347/PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE).
@@ -54,3 +54,7 @@ Les scripts automatisés sont dans `scripts/`. Les workflows GitHub Actions exé
 
 ## Catalogue externe — V1.6.4
 Les liens externes sont des destinations web indépendantes. L’entrée LIVING LEAVES a été retirée après constat d’une URL source en 404 ; Sprite Stacking renvoie désormais vers sa galerie interactive officielle. Le catalogue ne charge ni n’héberge ces projets.
+
+
+## Liens externes — V1.6.5
+Correction des destinations d’AFTERSHOCK, OPEN SHANSHUI, EMBERFALL — THE HOLLOW BELOW et KOHARU VILLAGE. Les liens « Jouer » pointent vers les expériences web et non vers les dépôts sources.
