@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.10
+# GAME-DOCK — V1.6.11
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux LOWLIGHT/SQUADRON conservent leurs distributions validées. PAU OVERDRIVE et TAILFIN sont les quatrième et cinquième jeux, développés et maintenus dans leurs dépôts indépendants : [PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) et [tailfin](https://github.com/FFF3347/tailfin).
@@ -63,3 +63,7 @@ Correction des destinations d’AFTERSHOCK, OPEN SHANSHUI, EMBERFALL — THE HOL
 
 ## Synchronisation des projets personnels
 PAU OVERDRIVE est importé automatiquement depuis FFF3347/PAU-OVERDRIVE (branche main) toutes les 15 minutes et à la demande via GitHub Actions. L'import vérifie le snapshot OSM, reconstruit la distribution autonome, exécute les tests de modèle et renouvelle le cache hors connexion. TAILFIN est compilé depuis FFF3347/tailfin (branche main) en mode `VITE_PUBLIC_PREVIEW=1`, puis ses fichiers WebGPU et sa licence MIT sont intégrés au catalogue PLAY et au cache hors connexion. Les deux synchronisations conservent le commit source importé dans `games/<jeu>/source-commit.txt`.
+
+
+## Synchronisation automatique des jeux PLAY
+SQUADRON — Mission Mars, LOWLIGHT — Worlds et LOWLIGHT — Asteroid Belt 3D sont synchronisés depuis leurs dépôts source (branche main) toutes les 15 minutes et à la demande via GitHub Actions. Chaque import vérifie le commit source, copie le HTML autonome et sa licence MIT, puis renouvelle la version du portail et le cache hors connexion. Les commits importés sont conservés dans `games/<jeu>/source-commit.txt`. SQUADRON étant privé, le workflow nécessite le secret GitHub `SQUADRON_SOURCE_TOKEN` (accès Contents: read) dans GAME-DOCK ; les deux dépôts LOWLIGHT publics sont synchronisés sans secret.
