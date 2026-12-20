@@ -9,8 +9,15 @@ source_sha = sys.argv[2].strip()
 game_dir = root / "games/pau-overdrive"
 game_dir.mkdir(parents=True, exist_ok=True)
 marker_file = game_dir / "source-commit.txt"
-if marker_file.exists() and marker_file.read_text().strip() == source_sha:
-    print("PAU source unchanged:", source_sha)
+required_pau_assets = (
+    "games/pau-overdrive/data/pau-touyas-osm.json",
+    "games/pau-overdrive/data/pau-buildings-osm.json",
+)
+required_pau_files_present = all((root / asset).is_file() for asset in required_pau_assets)
+sw_path = root / "sw.js"
+sw_has_pau_assets = all(asset in sw_path.read_text(encoding="utf-8") for asset in required_pau_assets)
+if marker_file.exists() and marker_file.read_text().strip() == source_sha and required_pau_files_present and sw_has_pau_assets:
+    print("PAU source unchanged and runtime datasets are present:", source_sha)
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write("changed=false\n")
     sys.exit(0)
@@ -93,10 +100,6 @@ sw = sw.replace(f"?v={old_version}b", f"?v={new_version}b")
 sw = sw.replace(f"?v={old_version}", f"?v={new_version}")
 # These two datasets are fetched by the game during startup. Precache them so
 # the real Pau map and its buildings also work after GAME-DOCK is taken offline.
-required_pau_assets = (
-    "games/pau-overdrive/data/pau-touyas-osm.json",
-    "games/pau-overdrive/data/pau-buildings-osm.json",
-)
 files_anchor = "...['squadron-mission-mars','lowlight-worlds','lowlight-asteroid-belt-3d','pau-overdrive','tailfin'].flatMap(id=>['games/'+id+'/index.html','games/'+id+'/LICENSE'])"
 if not all(asset in sw for asset in required_pau_assets):
     assert sw.count(files_anchor) == 1, "Cannot find GAME-DOCK Service Worker game asset list"
