@@ -80,7 +80,7 @@ services_path = root / "assets/services.js"
 services = services_path.read_text(encoding="utf-8")
 assert f"game-dock-v{old_version}" in services and old_marker in services, "Offline status version mismatch"
 services = services.replace(old_version, new_version).replace(old_marker, new_marker)
-needle = f"<li><strong>V{old_version}</strong>"
+needle = f"<li><strong>V{new_version}</strong>"
 entry = (
     f"<li><strong>V{new_version}</strong> — TAILFIN intégré à PLAY et synchronisé automatiquement "
     "depuis FFF3347/tailfin ; build WebGPU public preview et cache hors connexion reconstruits après validation.</li>"
