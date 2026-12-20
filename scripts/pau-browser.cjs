@@ -4,7 +4,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
  const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
  try{
   const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'/games/pau-overdrive/index.html');await page.waitForFunction(()=>window.overdrive);
+  await page.goto(base+'/games/pau-overdrive/index.html');await page.waitForFunction(()=>window.overdrive);await page.waitForFunction(()=>window.overdrive&&window.overdrive.getState().map.buildings>200,null,{timeout:30000});
   const state=()=>page.evaluate(()=>overdrive.getState());let s=await state();
   assert.equal(s.map.source,'osm');assert.match(s.map.name,/Pau/);assert(s.map.edges>300);assert(s.map.buildings>200);assert(await page.evaluate(()=>!!overdrive.getSnapshot()?.source));
   console.log('PASS Pau real map playable graph',JSON.stringify(s.map));
