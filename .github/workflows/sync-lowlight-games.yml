@@ -1,0 +1,96 @@
+name: Sync LOWLIGHT and SQUADRON games
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-lowlight-games.yml'
+      - 'scripts/sync-lowlight-games.py'
+  schedule:
+    - cron: "5,20,35,50 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-personal-games
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout GAME-DOCK
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Checkout LOWLIGHT Worlds source
+        uses: actions/checkout@v4
+        with:
+          repository: FFF3347/lowlight-worlds
+          ref: main
+          path: _sources/lowlight-worlds
+          persist-credentials: false
+      - name: Checkout LOWLIGHT Asteroid Belt source
+        uses: actions/checkout@v4
+        with:
+          repository: FFF3347/LOWLIGHT-ASTEROID-BELT-3D
+          ref: main
+          path: _sources/lowlight-asteroid-belt-3d
+          persist-credentials: false
+      - name: Detect private SQUADRON source credential
+        id: private
+        env:
+          SQUADRON_SOURCE_TOKEN: ${{ secrets.SQUADRON_SOURCE_TOKEN }}
+        run: |
+          if [ -n "$SQUADRON_SOURCE_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SQUADRON source is private. Add the SQUADRON_SOURCE_TOKEN repository secret to enable its automatic synchronization."
+          fi
+      - name: Checkout private SQUADRON source
+        if: steps.private.outputs.available == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: FFF3347/SQUADRON-Mission-Mars
+          ref: main
+          path: _sources/squadron-mission-mars
+          token: ${{ secrets.SQUADRON_SOURCE_TOKEN }}
+          persist-credentials: false
+      - name: Import changed source revisions
+        id: import
+        run: |
+          python3 scripts/sync-lowlight-games.py \
+            squadron-mission-mars=_sources/squadron-mission-mars \
+            lowlight-worlds=_sources/lowlight-worlds \
+            lowlight-asteroid-belt-3d=_sources/lowlight-asteroid-belt-3d
+      - name: Validate GAME-DOCK distribution
+        if: steps.import.outputs.changed == 'true'
+        run: |
+          node scripts/services.test.cjs
+          node scripts/profiles.test.cjs
+          node scripts/touch.test.cjs
+          for game in squadron-mission-mars lowlight-worlds lowlight-asteroid-belt-3d; do
+            test -s "games/$game/index.html"
+            test -s "games/$game/LICENSE"
+            test -s "games/$game/source-commit.txt"
+          done
+      - name: Commit and publish synchronized games
+        if: steps.import.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js assets/services.js README.md games/squadron-mission-mars/ games/lowlight-worlds/ games/lowlight-asteroid-belt-3d/
+          if git diff --cached --quiet; then
+            echo "No generated changes to publish."
+            exit 0
+          fi
+          git commit -m "sync: refresh LOWLIGHT and SQUADRON game distributions"
+          git push origin HEAD:main
+      - name: Report private source status
+        if: always() && steps.private.outputs.available != 'true'
+        run: |
+          {
+            echo "### SQUADRON synchronization pending"
+            echo "The SQUADRON-Mission-Mars repository is private. Add a repository Actions secret named `SQUADRON_SOURCE_TOKEN` with Contents: read access to that repository. The two public LOWLIGHT repositories are synchronized independently."
+          } >> "$GITHUB_STEP_SUMMARY"
