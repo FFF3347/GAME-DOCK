@@ -1,4 +1,5 @@
 name: Sync TAILFIN source
+# Updating this workflow also provides a safe push-triggered source refresh.
 on:
   push:
     branches: [main, feat/tailfin-play-auto-sync]
