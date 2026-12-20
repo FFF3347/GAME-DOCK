@@ -1,0 +1,62 @@
+name: PAU map snapshot
+on:
+  push:
+    branches: ['qa/v1.6-pau']
+    paths: ['.github/workflows/pau-map.yml']
+permissions:
+  contents: write
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify public OpenStreetMap snapshot
+        run: |
+          mkdir -p games/pau-overdrive
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime, pathlib
+          south,west,north,east=43.2886,-0.3798,43.3016,-0.3618
+          query=f'[out:json][timeout:35];(way[highway]({south},{west},{north},{east});way[building]({south},{west},{north},{east});way[leisure=park]({south},{west},{north},{east});way[natural=water]({south},{west},{north},{east}););out geom;'
+          headers={'User-Agent':'GAME-DOCK PAU OVERDRIVE map snapshot (https://github.com/FFF3347/GAME-DOCK)'}
+          data=None
+          for host in ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']:
+              try:
+                  link=host+'?'+urllib.parse.urlencode({'data':query})
+                  with urllib.request.urlopen(urllib.request.Request(link,headers=headers),timeout=65) as resp:
+                      n=json.load(resp)
+                  if n.get('elements'): data=n; source=host; break
+              except Exception as e: print(host, str(e))
+          if data is None:
+              source='https://api.openstreetmap.org/api/0.6/map'
+              link=source+'?bbox='+','.join(map(str,[west,south,east,north]))
+              with urllib.request.urlopen(urllib.request.Request(link,headers=headers),timeout=65) as resp: root=ET.fromstring(resp.read())
+              nodes={n.attrib['id']:{'lat':float(n.attrib['lat']),'lon':float(n.attrib['lon'])} for n in root.findall('node')}
+              ways=[]
+              for w in root.findall('way'):
+                  tags={t.attrib['k']:t.attrib['v'] for t in w.findall('tag')}
+                  if not ('highway' in tags or 'building' in tags or tags.get('leisure')=='park' or tags.get('natural')=='water'): continue
+                  refs=[n.attrib['ref'] for n in w.findall('nd')]
+                  if not all(r in nodes for r in refs): continue
+                  ways.append({'type':'way','id':int(w.attrib['id']),'tags':tags,'geometry':[nodes[r] for r in refs]})
+              data={'elements':ways}
+          allow={'highway','building','building:levels','height','name','leisure','natural','bridge','tunnel','layer'}
+          ways=[]
+          for w in data['elements']:
+              if w.get('type')!='way' or len(w.get('geometry',[]))<2: continue
+              ways.append({'type':'way','id':w['id'],'tags':{k:v for k,v in w.get('tags',{}).items() if k in allow},'geometry':[{'lat':round(p['lat'],7),'lon':round(p['lon'],7)} for p in w['geometry']]})
+          roads=sum('highway' in w['tags'] for w in ways)
+          buildings=sum('building' in w['tags'] for w in ways)
+          assert roads>100 and buildings>100, (roads,buildings)
+          out={'name':'Pau, France','source':source,'license':'ODbL 1.0','attribution':'© OpenStreetMap contributors','bbox':[south,west,north,east],'retrieved':datetime.datetime.now(datetime.timezone.utc).isoformat(),'data':{'elements':ways}}
+          p=pathlib.Path('games/pau-overdrive/pau-map.json')
+          p.write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')))
+          print(f'PASS genuine map snapshot: {roads} road ways, {buildings} building ways, {p.stat().st_size} bytes')
+          PY
+      - name: Commit snapshot to QA branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/pau-overdrive/pau-map.json
+          git commit -m "data: verified Pau OSM snapshot (ODbL)"
+          git push origin HEAD:qa/v1.6-pau
