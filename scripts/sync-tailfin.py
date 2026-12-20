@@ -33,7 +33,16 @@ if game_dir.exists():
     shutil.rmtree(game_dir)
 shutil.copytree(dist, game_dir)
 shutil.copyfile(license_source, game_dir / "LICENSE")
-(game_dir / "source-commit.txt").write_text(source_sha + "\n", encoding="utf-8")
+# The GAME-DOCK public-preview guide excludes unreviewed atlas thumbnails and promo imagery.
+atlas_dir = game_dir / "assets/atlas"
+if atlas_dir.exists():
+    shutil.rmtree(atlas_dir)
+for promo_name in ("tailfin-flight.jpg", "tailfin-promo.jpg", "showcase.jpg"):
+    for promo_file in game_dir.rglob(promo_name):
+        promo_file.unlink()
+assert not atlas_dir.exists(), "Unreviewed TAILFIN atlas images must not be redistributed"
+assert not any(game_dir.rglob("tailfin-flight.jpg")), "TAILFIN promotional image must not be redistributed"
+(game_dir / "source-commit.txt").write_text(source_sha + "\\n", encoding="utf-8")
 
 files = sorted(
     path.relative_to(root).as_posix()
