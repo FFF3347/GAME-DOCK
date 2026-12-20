@@ -1,0 +1,42 @@
+name: PAU V1.6 acceptance and distribution
+on:
+  push:
+    branches: ['qa/v1.6-pau']
+    paths: ['.github/workflows/pau-v16.yml']
+permissions:
+  contents: write
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/embed-pau.py
+      - run: node scripts/services.test.cjs && node scripts/profiles.test.cjs && node scripts/touch.test.cjs && node scripts/pau-model.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser acceptance
+        run: |
+          python3 -m http.server 8080 > /tmp/gamedock-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          node scripts/pau-browser.cjs
+          node scripts/touch-browser.cjs
+          node scripts/smoke.cjs
+      - name: Commit only validated standalone distribution
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/pau-overdrive/index.html
+          git commit -m "build: embed tested real Pau OSM map into PAU OVERDRIVE"
+          git push origin HEAD:qa/v1.6-pau
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pau-acceptance
+          path: |
+            assets/captures/pau-overdrive.jpg
+            /tmp/gamedock-http.log
+          if-no-files-found: warn

@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const base=process.env.TEST_URL||'http://127.0.0.1:8080';
+(async()=>{
+ const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/games/pau-overdrive/index.html');await page.waitForFunction(()=>window.overdrive);
+  const state=()=>page.evaluate(()=>overdrive.getState());let s=await state();
+  assert.equal(s.map.source,'osm');assert.match(s.map.name,/Pau/);assert(s.map.edges>300);assert(s.map.buildings>200);assert(await page.evaluate(()=>!!overdrive.getSnapshot()?.source));
+  console.log('PASS Pau real map playable graph',JSON.stringify(s.map));
+  await page.locator('[data-mode=free]').click();await page.keyboard.down('ArrowUp');await page.waitForTimeout(1000);await page.keyboard.up('ArrowUp');let p=await state();assert(Math.hypot(p.player.x-s.player.x,p.player.y-s.player.y)>1,'car movement');
+  await page.keyboard.press('Escape');await page.locator('#garage').click();assert.equal(await page.locator('[data-car]').count(),4);await page.locator('#back').click();
+  await page.locator('[data-mode=courier]').click();assert.equal((await state()).mission.type,'courier');await page.keyboard.press('Escape');
+  await page.locator('[data-mode=trial]').click();assert.equal((await state()).mission.type,'trial');await page.keyboard.press('Escape');
+  await page.locator('[data-mode=pursuit]').click();assert.equal((await state()).heat,2);await page.keyboard.press('Escape');await page.locator('#maps').click();
+  await page.locator('#demo').click();assert.equal((await state()).map.source,'demo');await page.locator('#real-pau').click();assert.equal((await state()).map.source,'osm');await page.locator('#back').click();
+  await page.locator('[data-mode=free]').click();await page.screenshot({path:'assets/captures/pau-overdrive.jpg',type:'jpeg',quality:85,timeout:15000});
+  assert.deepEqual(errors,[]);console.log('PASS Pau controls, garage, missions, map restore and playable screenshot');
+  await page.goto(base);await page.locator('.game').first().waitFor();await page.locator('#search').fill('overdrive');assert.equal(await page.locator('.game').count(),1);await page.locator('#family').click();assert.equal(await page.locator('.game').count(),0);await page.locator('#family').click();await page.locator('#cards [data-play=pau-overdrive]').click();await page.frameLocator('#frame').locator('[data-mode=free]').waitFor();assert(await page.locator('#player').evaluate(e=>e.open));await page.locator('#close').click();
+  await page.locator('button[data-service=offline]').click();await page.locator('#prepare-offline').click();await page.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('Portail préparé'),{},{timeout:35000});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await page.context().setOffline(true);await page.reload();await page.locator('button[data-service=play]').click();await page.locator('#search').fill('overdrive');await page.locator('#cards [data-play=pau-overdrive]').click();const f=page.frameLocator('#frame');await f.locator('[data-mode=free]').waitFor();assert.match(await f.locator('#citylabel').innerText(),/PAU, FRANCE/);await page.locator('#close').click();await page.context().setOffline(false);
+  assert.deepEqual(errors,[]);console.log('PASS GAME-DOCK Pau filter, launch, KIDS exclusion and real map offline');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,8 +1,8 @@
-# GAME-DOCK — V1.5.1
+# GAME-DOCK — V1.6.0
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
-Les trois jeux sont des copies exactes des fichiers HTML récupérés le 19 décembre 2026.
-Les dépôts sources restent indépendants. Les licences MIT originales sont incluses.
+Les trois jeux LOWLIGHT conservent leurs distributions précédentes. PAU OVERDRIVE est le quatrième jeu, développé indépendamment.
+Les dépôts sources restent indépendants. Les licences MIT originales LOWLIGHT sont incluses.
 
 ## Démarrer
 Ouvrir index.html ou, depuis la racine du dossier, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000. Le serveur local est conseillé pour le comportement des favoris et iframes.
@@ -71,3 +71,10 @@ Versions sources validées : SQUADRON [5467d0c](https://github.com/FFF3347/SQUAD
 - Rolling Start (takJohn) : lien vers le jeu officiel en ligne et dépôt.
 - Tailfin (Felix Yang) : lien vers le dépôt et le guide local. Démonstration publique sur https://fff3347.github.io/tailfin/ (fork indépendant), sans services cartographiques distants. La version d’origine complète reste disponible en local.
 - Catalogue externe modifiable dans `window.EXTERNAL_GAMES` de `data/games.js`. Les liens vers le site original ou le fork s’ouvrent dans un nouvel onglet isolé et ne sont ni intégrés au lecteur ni mis en cache. Les profils et les trois jeux locaux sont inchangés.
+
+## V1.6 — PAU OVERDRIVE
+- Quatrième jeu local : conduite arcade, quatre modes, garage, météo, sauvegarde locale, vue 2,5D, clavier/tactile/manette.
+- Carte du centre de Pau issue d’OpenStreetMap, intégrée au HTML pour jouer hors connexion. Données sources dans games/pau-overdrive/pau-map.json, sous ODbL 1.0, attribution © OpenStreetMap contributors. Les routes et règles du jeu ne reproduisent pas les conditions de circulation réelles.
+- PAU OVERDRIVE est exclu de la sélection KIDS ; ses records ARENA sont déclaratifs. La progression interne du jeu n’est pas synchronisée avec les profils du portail.
+- Les trois autres jeux, profils et les sept espaces sont conservés. Le cache PWA est renouvelé.
+- Le HTML distribué est identifiable par son blob Git. Le dépôt de développement distinct n’existe pas encore ; aucun code des autres jeux n’est modifié.
