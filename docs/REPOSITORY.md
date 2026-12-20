@@ -1,0 +1,134 @@
+# GAME-DOCK — architecture et maintenance
+
+Dernière révision : 20 décembre 2026  
+Portail : https://fff3347.github.io/GAME-DOCK/  
+Dépôt : https://github.com/FFF3347/GAME-DOCK
+
+## 1. Principes d'architecture
+
+GAME-DOCK est un portail statique. Le dépôt contient le shell du portail, ses ressources, ses tests et les distributions web nécessaires au lancement intégré/hors connexion.
+
+Les dépôts indépendants sont les sources de vérité pour le développement des jeux. Ne pas modifier le gameplay directement dans GAME-DOCK : corriger le dépôt source, puis laisser le workflow importer une nouvelle révision.
+
+Chaque distribution doit conserver :
+- ses fichiers exécutables et ressources réellement nécessaires ;
+- sa licence et ses attributions ;
+- `source-commit.txt` lorsqu'elle est synchronisée depuis un dépôt Git ;
+- les fichiers de précache requis pour TAILFIN.
+
+## 2. Dépôts sources et destinations
+
+| Identifiant GAME-DOCK | Dépôt source | Traitement |
+|---|---|---|
+| `squadron-mission-mars` | `FFF3347/SQUADRON-Mission-Mars` | Copie de `index.html` et `LICENSE` |
+| `lowlight-worlds` | `FFF3347/lowlight-worlds` | Copie de `index.html` et `LICENSE` |
+| `lowlight-asteroid-belt-3d` | `FFF3347/LOWLIGHT-ASTEROID-BELT-3D` | Copie de `index.html` et `LICENSE` |
+| `pau-overdrive` | `FFF3347/PAU-OVERDRIVE` | Import et reconstruction de la distribution autonome et de la carte |
+| `tailfin` | `FFF3347/tailfin` | Installation/build Vite public preview, filtrage des éléments non redistribués, précache |
+
+Tous les dépôts sont actuellement publics. Aucun secret GitHub n'est requis pour les synchronisations décrites ici.
+
+## 3. Workflows GitHub Actions
+
+Les workflows sont dans `.github/workflows/`.
+
+| Workflow | Déclenchement planifié | Script / rôle |
+|---|---|---|
+| `sync-lowlight-games.yml` | Minutes 05, 20, 35 et 50 | `scripts/sync-lowlight-games.py` |
+| `sync-pau-overdrive.yml` | Toutes les 15 minutes | `scripts/sync-pau-source.py` |
+| `sync-tailfin.yml` | Minutes 07, 22, 37 et 52 | `scripts/sync-tailfin.py` |
+| `qa.yml` | Push sur les chemins surveillés et lancement manuel | Tests Node.js et Chromium |
+| `pau-map.yml` | Branche QA dédiée uniquement | Snapshot cartographique de test |
+
+Les trois workflows de synchronisation sont également déclenchables manuellement depuis **GitHub > Actions**. Ils partagent le groupe de concurrence `sync-personal-games` afin d'éviter que plusieurs imports écrivent simultanément sur `main`.
+
+### Cycle d'une synchronisation
+
+1. Checkout de GAME-DOCK et des dépôts sources.
+2. Lecture du commit source.
+3. Comparaison avec `games/<id>/source-commit.txt`.
+4. Si la source n'a pas changé : arrêt sans commit.
+5. Si elle a changé : import ou build de la distribution.
+6. Exécution des contrôles prévus par le workflow.
+7. Mise à jour du catalogue/cache/journal/version si nécessaire.
+8. Commit et push sur `main`.
+9. GitHub Pages publie la nouvelle version.
+
+Les workflows ne doivent pas créer de commit lorsque les sources sont inchangées.
+
+## 4. Fichiers importants
+
+| Chemin | Responsabilité |
+|---|---|
+| `index.html` | Shell, navigation, lecteur et version affichée |
+| `data/games.js` | Métadonnées du catalogue PLAY et liens externes |
+| `assets/app.js` | Navigation et expérience principale |
+| `assets/services*.js` | Modules du portail et journal de versions |
+| `assets/profiles*.js` | Profils locaux |
+| `sw.js` | Cache hors connexion et version du cache |
+| `scripts/sync-*.py` | Import et reconstruction des jeux |
+| `scripts/*.test.cjs` | Tests ciblés |
+| `scripts/*browser.cjs`, `scripts/smoke.cjs` | Scénarios Chromium |
+| `games/*/LICENSE` | Licences conservées avec les distributions |
+
+Lorsqu'une version du portail évolue, vérifier la cohérence entre la version affichée dans `index.html`, les paramètres de cache des ressources, le nom du cache et le marqueur offline dans `sw.js` et `assets/services.js`. Les scripts de synchronisation gèrent ces mises à jour pour les imports concernés.
+
+## 5. Catalogue
+
+Pour modifier le titre, la description, la catégorie, le statut ou les commandes d'un jeu, éditer `data/games.js`. Les identifiants doivent correspondre aux répertoires sous `games/`.
+
+Ne pas modifier manuellement une version de jeu importée pour corriger son gameplay : la synchronisation suivante écraserait ces changements. Les projets externes de EXPLORE restent des liens uniquement ; ne pas les copier sans licence de redistribution explicite.
+
+## 6. Qualité et tests
+
+Contrôles unitaires :
+```bash
+node scripts/services.test.cjs
+node scripts/profiles.test.cjs
+node scripts/touch.test.cjs
+node scripts/pau-model.cjs
+```
+
+Contrôles navigateur (environnement CI avec Playwright/Chromium) :
+```bash
+python3 -m http.server 8080
+node scripts/pau-browser.cjs
+node scripts/touch-browser.cjs
+node scripts/smoke.cjs
+```
+
+Le workflow QA installe Playwright et Chromium, démarre un serveur HTTP local et exécute les scénarios. Les captures ne doivent être considérées comme validées qu'après examen visuel.
+
+## 7. Empreinte et stratégie de compression
+
+Les principaux postes de poids repérés dans le dépôt sont :
+- modèles 3D GLB de TAILFIN (dont AN-225 et C-17) ;
+- textures WebP, moteurs JavaScript vendor et décodeurs Draco de TAILFIN ;
+- distribution autonome et données cartographiques de PAU OVERDRIVE.
+
+Ces fichiers sont des ressources de runtime, parfois générées ou synchronisées depuis les dépôts sources. Les supprimer, les recomprimer avec perte ou les minifier à l'aveugle risquerait de casser les jeux ou de rendre les imports non reproductibles.
+
+Règles de maintenance :
+- conserver les GLB, textures, sons, bundles et décodeurs effectivement référencés ;
+- ne pas archiver en ZIP les ressources chargées directement par le navigateur ;
+- ne pas minifier les fichiers de distribution indépendants dans GAME-DOCK : le prochain import les remplacerait ;
+- privilégier la compression HTTP fournie par GitHub Pages/CDN (Brotli/Gzip) pour les ressources textuelles ;
+- optimiser les images sources uniquement dans le dépôt qui les produit, puis reconstruire/importer ;
+- éviter les duplications de fichiers de données seulement après vérification de tous les chemins de chargement, du Service Worker et du mode hors connexion.
+
+Aucun binaire de jeu ni donnée cartographique n'a été supprimé dans le cadre de la remise à plat documentaire.
+
+## 8. Procédure de maintenance courante
+
+1. Développer et tester dans le dépôt source du jeu.
+2. Pousser sur sa branche `main`.
+3. Attendre le prochain cycle (maximum environ 15 minutes) ou lancer le workflow correspondant manuellement.
+4. Vérifier la réussite du workflow et le commit `source-commit.txt`.
+5. Vérifier les tests QA et le déploiement GitHub Pages.
+6. Tester le jeu depuis le portail, puis tester le cache hors connexion si la distribution ou le Service Worker a changé.
+
+## 9. Sécurité et licences
+
+Ne jamais intégrer de clé API, token, mot de passe ou donnée personnelle dans le dépôt ou une distribution publique. Les dépôts sources sont publics : l'historique Git est lui aussi publiquement consultable.
+
+Conserver chaque fichier de licence et les crédits correspondants. PAU OVERDRIVE utilise des données OpenStreetMap : l'attribution et les obligations ODbL doivent rester visibles dans la distribution.
