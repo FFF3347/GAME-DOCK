@@ -34,6 +34,7 @@ if game_dir.exists():
 shutil.copytree(dist, game_dir)
 shutil.copyfile(license_source, game_dir / "LICENSE")
 # The GAME-DOCK public-preview guide excludes unreviewed atlas thumbnails and promo imagery.
+# Rebuild from source whenever this allowlist changes.
 atlas_dir = game_dir / "assets/atlas"
 if atlas_dir.exists():
     shutil.rmtree(atlas_dir)
