@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sync-pau-overdrive
+  group: sync-personal-games
   cancel-in-progress: false
 jobs:
   sync:

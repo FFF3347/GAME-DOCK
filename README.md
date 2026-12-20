@@ -1,7 +1,7 @@
-# GAME-DOCK — V1.6.6
+# GAME-DOCK — V1.6.9
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
-Les trois jeux LOWLIGHT/SQUADRON conservent leurs distributions validées. PAU OVERDRIVE est le quatrième jeu, développé et maintenu dans son dépôt indépendant : [FFF3347/PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE).
+Les trois jeux LOWLIGHT/SQUADRON conservent leurs distributions validées. PAU OVERDRIVE et TAILFIN sont les quatrième et cinquième jeux, développés et maintenus dans leurs dépôts indépendants : [PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) et [tailfin](https://github.com/FFF3347/tailfin).
 GAME-DOCK ne contient que sa distribution web validée, nécessaire au lancement intégré et au fonctionnement hors connexion. Les dépôts sources restent indépendants. Les licences originales sont conservées avec chaque distribution.
 
 ## Démarrer
@@ -20,8 +20,9 @@ Ouvrir index.html ou, depuis la racine du dossier, lancer `python3 -m http.serve
 | Asteroid Belt 3D | [FFF3347/LOWLIGHT-ASTEROID-BELT-3D](https://github.com/FFF3347/LOWLIGHT-ASTEROID-BELT-3D) | `games/lowlight-asteroid-belt-3d/` |
 | SQUADRON 1.6.1 | [FFF3347/SQUADRON-Mission-Mars](https://github.com/FFF3347/SQUADRON-Mission-Mars) | `games/squadron-mission-mars/` |
 | PAU OVERDRIVE | [FFF3347/PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) | `games/pau-overdrive/` |
+| TAILFIN — public preview | [FFF3347/tailfin](https://github.com/FFF3347/tailfin) | `games/tailfin/` |
 
-Les versions distribuées sont des instantanés validés, identifiés par leurs commits/blobs sources et accompagnés de leurs licences et attributions. Les modifications du gameplay doivent être réalisées dans les dépôts sources, puis importées ici après validation.
+Les versions distribuées sont des instantanés validés, identifiés par leurs commits sources et accompagnés de leurs licences et attributions. PAU OVERDRIVE et TAILFIN sont synchronisés automatiquement depuis leurs dépôts publics ; TAILFIN est compilé en mode public preview avec ses ressources WebGPU locales, sans atlas d’images ni visuel promotionnel non validé. Les modifications du gameplay doivent être réalisées dans les dépôts sources.
 
 ## Maintenance
 Modifier `data/games.js` pour le catalogue. Copier uniquement les versions de jeu validées et leur licence dans `games/<identifiant>/`.
@@ -61,4 +62,4 @@ Correction des destinations d’AFTERSHOCK, OPEN SHANSHUI, EMBERFALL — THE HOL
 
 
 ## Synchronisation des projets personnels
-PAU OVERDRIVE est importé automatiquement depuis FFF3347/PAU-OVERDRIVE (branche main) toutes les 15 minutes et à la demande via GitHub Actions. L'import vérifie le snapshot OSM, reconstruit la distribution autonome, exécute les tests de modèle et renouvelle le cache hors connexion. Le commit source importé est conservé dans games/pau-overdrive/source-commit.txt. Les projets externes restent de simples liens ; cette synchronisation concerne uniquement les dépôts personnels explicitement configurés.
+PAU OVERDRIVE est importé automatiquement depuis FFF3347/PAU-OVERDRIVE (branche main) toutes les 15 minutes et à la demande via GitHub Actions. L'import vérifie le snapshot OSM, reconstruit la distribution autonome, exécute les tests de modèle et renouvelle le cache hors connexion. TAILFIN est compilé depuis FFF3347/tailfin (branche main) en mode `VITE_PUBLIC_PREVIEW=1`, puis ses fichiers WebGPU et sa licence MIT sont intégrés au catalogue PLAY et au cache hors connexion. Les deux synchronisations conservent le commit source importé dans `games/<jeu>/source-commit.txt`.
