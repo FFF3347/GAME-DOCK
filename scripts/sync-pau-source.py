@@ -49,7 +49,11 @@ else:
 assert embedded == map_data, "Embedded game map differs from data/pau-map.json"
 
 shutil.copyfile(source_index, game_dir / "index.html")
-shutil.copyfile(source_map, game_dir / "pau-map.json")
+# The OSM snapshot is embedded in the standalone HTML. Keep the source JSON only
+# for import-time validation; do not duplicate 1.7 MB in the public distribution.
+redundant_map = game_dir / "pau-map.json"
+if redundant_map.exists():
+    redundant_map.unlink()
 
 # Every imported source revision gets a fresh portal/cache revision so the offline
 # Service Worker cannot keep serving the previous game build.
