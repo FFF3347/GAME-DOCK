@@ -1,7 +1,8 @@
 'use strict';
 (()=>{
  const now=new Date(),year=now.getFullYear();
- const start=new Date(year,11,15),end=new Date(year+1,0,7);
+ const seasonYear=now.getMonth()===0?year-1:year;
+ const start=new Date(seasonYear,11,15),end=new Date(seasonYear+1,0,7);
  // The seasonal skin is active from December 15 through January 6, local time.
  const active=now>=start&&now<end;
  if(!active)return;
