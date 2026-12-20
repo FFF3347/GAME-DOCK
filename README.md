@@ -22,7 +22,7 @@ Ouvrir index.html ou, depuis la racine du dossier, lancer `python3 -m http.serve
 | PAU OVERDRIVE | [FFF3347/PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) | `games/pau-overdrive/` |
 | TAILFIN — public preview | [FFF3347/tailfin](https://github.com/FFF3347/tailfin) | `games/tailfin/` |
 
-Les versions distribuées sont des instantanés validés, identifiés par leurs commits sources et accompagnés de leurs licences et attributions. PAU OVERDRIVE et TAILFIN sont synchronisés automatiquement depuis leurs dépôts publics ; TAILFIN est compilé en mode public preview avec ses ressources WebGPU locales. Les modifications du gameplay doivent être réalisées dans les dépôts sources.
+Les versions distribuées sont des instantanés validés, identifiés par leurs commits sources et accompagnés de leurs licences et attributions. PAU OVERDRIVE et TAILFIN sont synchronisés automatiquement depuis leurs dépôts publics ; TAILFIN est compilé en mode public preview avec ses ressources WebGPU locales, sans atlas d’images ni visuel promotionnel non validé. Les modifications du gameplay doivent être réalisées dans les dépôts sources.
 
 ## Maintenance
 Modifier `data/games.js` pour le catalogue. Copier uniquement les versions de jeu validées et leur licence dans `games/<identifiant>/`.
