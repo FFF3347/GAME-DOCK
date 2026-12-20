@@ -97,5 +97,5 @@ jobs:
         run: |
           {
             echo "### SQUADRON synchronization pending"
-            echo "The SQUADRON-Mission-Mars repository is private. Add a repository Actions secret named `SQUADRON_SOURCE_TOKEN` with Contents: read access to that repository. The two public LOWLIGHT repositories are synchronized independently."
+            echo "The SQUADRON-Mission-Mars repository is private. Add the repository Actions secret SQUADRON_SOURCE_TOKEN with Contents read access to that repository. The two public LOWLIGHT repositories are synchronized independently."
           } >> "$GITHUB_STEP_SUMMARY"
