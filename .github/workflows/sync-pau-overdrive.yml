@@ -1,4 +1,5 @@
 name: Sync PAU OVERDRIVE source
+# Source repository is checked out on main for every scheduled or manually triggered import.
 on:
   push:
     branches: [main]
