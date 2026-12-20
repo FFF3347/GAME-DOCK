@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.2
+# GAME-DOCK — V1.6.3
 
 Portail de jeux web statique, sans dépendance d'exécution ni serveur applicatif.
 Les trois jeux LOWLIGHT/SQUADRON conservent leurs distributions validées. PAU OVERDRIVE est le quatrième jeu, développé et maintenu dans son dépôt indépendant : [FFF3347/PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE).
@@ -30,6 +30,9 @@ Les favoris et jeux récents sont conservés dans le navigateur, sans synchronis
 ## Projets externes référencés
 - BLAZE FORMULA : [page du jeu sur itch.io](https://chapter01.itch.io/astororacer). Course arcade 3D par Chapter01 ; 21 voitures et 12 circuits annoncés. Les deux notifications reçues correspondent à des mises à jour du même jeu.
 - Living Trees : [jeu en ligne](https://fff3347.github.io/living-trees/) · [fork](https://github.com/FFF3347/living-trees) · [dépôt original](https://github.com/lovisdotio/living-trees). Référencé dans EXPLORE uniquement : aucune licence de réutilisation n’étant déclarée dans le dépôt, ses fichiers ne sont pas redistribués dans GAME-DOCK.
+
+## Ambiance saisonnière
+- Édition de Noël V1.6.3 : bandeau festif et neige animée sur le portail, activés automatiquement du 15 décembre au 6 janvier inclus (date locale de l’appareil). Aucun effet dans les jeux intégrés ; respect de la préférence de réduction des animations.
 
 ## Services du portail
 - PLAY : catalogue, favoris, historique, filtres et lecteur intégré.
