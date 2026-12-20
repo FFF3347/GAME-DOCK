@@ -42,7 +42,7 @@ for promo_name in ("tailfin-flight.jpg", "tailfin-promo.jpg", "showcase.jpg"):
         promo_file.unlink()
 assert not atlas_dir.exists(), "Unreviewed TAILFIN atlas images must not be redistributed"
 assert not any(game_dir.rglob("tailfin-flight.jpg")), "TAILFIN promotional image must not be redistributed"
-(game_dir / "source-commit.txt").write_text(source_sha + "\\n", encoding="utf-8")
+(game_dir / "source-commit.txt").write_text(source_sha + "\n", encoding="utf-8")
 
 files = sorted(
     path.relative_to(root).as_posix()
