@@ -1,5 +1,5 @@
 name: PAU V1.6 acceptance and distribution
-# Iteration 2: require spawn clearance and movement in real map
+# Iteration 3: synchronize initial HUD and validate offline map state
 on:
   push:
     branches: ['qa/v1.6-pau']
