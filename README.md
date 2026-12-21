@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.25
+# GAME-DOCK — V1.6.26
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -6,7 +6,7 @@ Portail de jeux web statique, installable et utilisable hors connexion. Aucun se
 
 ## PLAY — les cinq jeux locaux + jeux externes
 
-RINGS OF CRONUS est proposé comme lien externe vers [son site officiel](https://jasonmichalas.github.io/rings-of-cronus/). Le jeu reste hébergé par son auteur : aucun fichier n'est copié, intégré ou mis en cache hors connexion. SORPASSO reste également référencé comme jeu externe PC uniquement.
+RINGS OF CRONUS est proposé comme lien externe vers [son site officiel](https://jasonmichalas.github.io/rings-of-cronus/), avec un accès à son [dépôt GitHub](https://github.com/JasonMichalas/rings-of-cronus). Le jeu prend en charge clavier et écran tactile et requiert WebGL 2. Le jeu reste hébergé par son auteur : aucun fichier n'est copié, intégré ou mis en cache hors connexion. Le README source ne fournit pas de licence générale pour le jeu ; la mention MIT concerne Three.js uniquement. SORPASSO reste également référencé comme jeu externe PC uniquement.
 
 ## PLAY — les cinq jeux locaux + SORPASSO externe
 
