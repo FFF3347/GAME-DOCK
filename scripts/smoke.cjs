@@ -11,7 +11,11 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   const tailfinPage=await page.context().request.get(base+'/games/tailfin/index.html');assert(tailfinPage.ok());
   const tailfinManifestResponse=await page.context().request.get(base+'/games/tailfin/precache-manifest.json');assert(tailfinManifestResponse.ok());
   assert.doesNotMatch(await tailfinPage.text(),/og:image/);const tailfinFiles=await tailfinManifestResponse.json();assert(Array.isArray(tailfinFiles));if(tailfinFiles.length){assert(tailfinFiles.some(path=>path.endsWith('.js')));assert(tailfinFiles.some(path=>path.endsWith('.css')));assert(!tailfinFiles.some(path=>path.includes('/atlas/')));assert(!tailfinFiles.some(path=>path.endsWith('tailfin-flight.jpg')))}else{assert((await tailfinPage.text()).includes('fff3347.github.io/tailfin'))}
-  assert.equal(await page.locator('.game').count(),5);
+  assert.equal(await page.locator('.game').count(),6);
+  assert.equal(await page.locator('.external-play-card').count(),1);
+  assert.equal(await page.locator('.external-play-card .tag').innerText(),'PC UNIQUEMENT');
+  assert.equal(await page.locator('.external-play-card a.primary').getAttribute('href'),'https://sorpasso.club/');
+  assert.equal(await page.locator('.external-play-card a.primary').getAttribute('target'),'_blank');
   assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
   assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);
   assert.match(await page.locator('footer').innerText(),/V1\.6\.\d+/);
