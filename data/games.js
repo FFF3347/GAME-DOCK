@@ -38,3 +38,8 @@ window.EXTERNAL_GAMES = [
  {id:"blaze-formula",title:"BLAZE FORMULA",author:"Chapter01",category:"Course · Formule",description:"Jeu de course automobile arcade en 3D inspiré des jeux de course classiques. La version annoncée comprend 21 voitures et 12 circuits, dont le nouveau parcours avancé CAPE HARBOR et le circuit intermédiaire CANYON FORT.",features:["21 voitures","12 circuits","Courses arcade 3D","Commandes tactiles et PC"],play:"https://chapter01.itch.io/astororacer",notice:"Page itch.io du jeu. La dernière version publiée est volumineuse (environ 226 Mo) : une connexion Wi-Fi est recommandée."},
  {"id":"swingverse","title":"SWINGVERSE","author":"earthtojake","category":"Action · Exploration urbaine","description":"Traverse une ville 3D inspirée de Brooklyn au crépuscule en te balançant de tour en tour, explore librement ou réalise des parcours chronométrés.","features":["Monde ouvert 3D","Balancement à la corde","Défis chronométrés"],"controls":"Clavier · manette · tactile","license":"MIT","repo":"https://github.com/earthtojake/swingverse","play":"https://swingverse.app/"}
 ];
+
+// Jeux externes affichés directement dans PLAY. Ils restent hors distribution locale, profils et cache hors connexion.
+window.PLAY_EXTERNAL_GAMES = [
+ {id:"sorpasso",title:"SORPASSO",subtitle:"Arcade Racing",category:"Conduite",description:"Jeu de course automobile accessible depuis le site d’origine. Version bureau uniquement : le site refuse les appareils mobiles.",features:["Course automobile","PC uniquement","Jeu externe","En ligne"],play:"https://sorpasso.club/"}
+];

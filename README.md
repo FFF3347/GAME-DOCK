@@ -1,10 +1,14 @@
-# GAME-DOCK — V1.6.23
+# GAME-DOCK — V1.6.24
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
 **Portail :** https://fff3347.github.io/GAME-DOCK/
 
-## PLAY — les cinq jeux
+## PLAY — les cinq jeux locaux + SORPASSO externe
+
+SORPASSO est proposé dans PLAY comme expérience externe PC uniquement : [ouvrir sorpasso.club](https://sorpasso.club/). Le jeu reste hébergé par son éditeur ; il n'est ni copié dans le dépôt, ni chargé dans le lecteur intégré, ni mis en cache hors connexion. Le site d'origine affiche un avertissement « Desktop only » sur les appareils mobiles.
+
+## PLAY — les cinq jeux locaux
 
 | Jeu | Dépôt source | Distribution locale |
 |---|---|---|

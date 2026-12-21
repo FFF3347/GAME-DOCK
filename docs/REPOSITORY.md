@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 20 décembre 2026  
+Dernière révision : 21 décembre 2026  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -74,6 +74,10 @@ Les workflows ne doivent pas créer de commit lorsque les sources sont inchangé
 Lorsqu'une version du portail évolue, vérifier la cohérence entre la version affichée dans `index.html`, les paramètres de cache des ressources, le nom du cache et le marqueur offline dans `sw.js` et `assets/services.js`. Les scripts de synchronisation gèrent ces mises à jour pour les imports concernés.
 
 ## 5. Catalogue
+
+SORPASSO est référencé séparément dans `window.PLAY_EXTERNAL_GAMES` de `data/games.js` afin de ne pas l'ajouter aux jeux locaux. La carte PLAY ouvre `https://sorpasso.club/` dans un nouvel onglet. Le site annonce « Desktop only » : la compatibilité mobile n'est pas prise en charge. Aucun fichier du jeu n'est copié, intégré en iframe ou ajouté au cache hors connexion. Les statistiques de jeux locaux, favoris, téléchargements et distributions ne sont donc pas affectés.
+
+
 
 Pour modifier le titre, la description, la catégorie, le statut ou les commandes d'un jeu, éditer `data/games.js`. Les identifiants doivent correspondre aux répertoires sous `games/`.
 
