@@ -11,12 +11,8 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   const tailfinPage=await page.context().request.get(base+'/games/tailfin/index.html');assert(tailfinPage.ok());
   const tailfinManifestResponse=await page.context().request.get(base+'/games/tailfin/precache-manifest.json');assert(tailfinManifestResponse.ok());
   assert.doesNotMatch(await tailfinPage.text(),/og:image/);const tailfinFiles=await tailfinManifestResponse.json();assert(Array.isArray(tailfinFiles));if(tailfinFiles.length){assert(tailfinFiles.some(path=>path.endsWith('.js')));assert(tailfinFiles.some(path=>path.endsWith('.css')));assert(!tailfinFiles.some(path=>path.includes('/atlas/')));assert(!tailfinFiles.some(path=>path.endsWith('tailfin-flight.jpg')))}else{assert((await tailfinPage.text()).includes('fff3347.github.io/tailfin'))}
-  assert.equal(await page.locator('.game').count(),7);
-  assert.equal(await page.locator('.external-play-card').count(),2);
-  assert.equal(await page.locator('.external-play-card .tag').innerText(),'PC UNIQUEMENT');
-  assert.equal(await page.locator('.external-play-card a.primary').getAttribute('href'),'https://sorpasso.club/');
-  assert.equal(await page.locator('.external-play-card a.primary').getAttribute('target'),'_blank');
-  assert.equal(await page.locator('.external-play-card').filter({hasText:'RINGS OF CRONUS'}).locator('a.primary').getAttribute('href'),'https://jasonmichalas.github.io/rings-of-cronus/');
+  assert.equal(await page.locator('.game').count(),5);
+  assert.equal(await page.locator('.external-play-card').count(),0);
   assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
   assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);
   assert.match(await page.locator('footer').innerText(),/V1\.6\.\d+/);
@@ -37,6 +33,11 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(await page.locator('[data-external=swingverse] a.primary').getAttribute('href'),'https://swingverse.app/');
   assert.equal(await page.locator('[data-external=swingverse] a.primary').getAttribute('target'),'_blank');
   assert.equal(await page.locator('[data-external=swingverse] a[href="https://github.com/earthtojake/swingverse"]').count(),1);
+  assert.equal(await page.locator('[data-external=sorpasso] a.primary').getAttribute('href'),'https://sorpasso.club/');
+  assert.match(await page.locator('[data-external=sorpasso]').innerText(),/PC uniquement/);
+  assert.equal(await page.locator('[data-external=rings-of-cronus] a.primary').getAttribute('href'),'https://jasonmichalas.github.io/rings-of-cronus/');
+  assert.equal(await page.locator('[data-external=rings-of-cronus] a[href="https://github.com/JasonMichalas/rings-of-cronus"]').count(),1);
+  assert.doesNotMatch(await page.locator('[data-external=rings-of-cronus]').innerText(),/PC uniquement/);
   
   assert.equal(await page.locator('#service-content [data-play]').count(),0);
   assert(await page.locator('#service-content a[target="_blank"][rel="noopener noreferrer"]').count()>=3);

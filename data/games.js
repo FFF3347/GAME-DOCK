@@ -10,6 +10,8 @@ window.CAPTURES = ["squadron-mission-mars"]; // IDs des captures réelles valid�
 
 // External projects: links only. They are never loaded into the player or game cache.
 window.EXTERNAL_GAMES = [
+ {id:"sorpasso",title:"SORPASSO",category:"Conduite · Course arcade",description:"Jeu de course automobile accessible depuis son site d’origine. Le site indique que le jeu est réservé aux ordinateurs de bureau.",features:["Course automobile","PC uniquement","Jeu externe"],play:"https://sorpasso.club/"},
+ {id:"rings-of-cronus",title:"RINGS OF CRONUS",author:"Jason Michalas",category:"Exploration · Science-fiction",description:"Expérience de vol spatial en 3D autour d’une géante gazeuse. Deux modes : Ride pour explorer librement et Watch pour une visite guidée.",features:["Exploration libre","Visite guidée","Clavier · tactile · manette","WebGL 2"],repo:"https://github.com/JasonMichalas/rings-of-cronus",play:"https://jasonmichalas.github.io/rings-of-cronus/"},
  {id:"rolling-start",title:"Rolling Start",author:"takJohn",category:"Course arcade",description:"Courses automobiles 3D, dépassements à l’aspiration, drifts et circuits en miroir.",features:["3 circuits","Clavier","Manette","Tactile"],license:"MIT",repo:"https://github.com/takJohn/rolling-start",play:"https://takjohn.github.io/rolling-start/"},
 
  {id:"strada-passo-sera",title:"STRADA — Passo Sera",category:"Conduite",description:"Jeu de conduite sur la route du Lago di Sera.",features:["Conduite","Clavier"],controls:"W · A · S · D · C (caméra) · Échap (menu)",play:"https://strada-passo-sera.lexn8.chatgpt.site/"},
@@ -39,8 +41,5 @@ window.EXTERNAL_GAMES = [
  {"id":"swingverse","title":"SWINGVERSE","author":"earthtojake","category":"Action · Exploration urbaine","description":"Traverse une ville 3D inspirée de Brooklyn au crépuscule en te balançant de tour en tour, explore librement ou réalise des parcours chronométrés.","features":["Monde ouvert 3D","Balancement à la corde","Défis chronométrés"],"controls":"Clavier · manette · tactile","license":"MIT","repo":"https://github.com/earthtojake/swingverse","play":"https://swingverse.app/"}
 ];
 
-// Jeux externes affichés directement dans PLAY. Ils restent hors distribution locale, profils et cache hors connexion.
-window.PLAY_EXTERNAL_GAMES = [
- {id:"sorpasso",title:"SORPASSO",subtitle:"Arcade Racing",category:"Conduite",description:"Jeu de course automobile accessible depuis le site d’origine. Version bureau uniquement : le site refuse les appareils mobiles.",features:["Course automobile","PC uniquement","Jeu externe","En ligne"],play:"https://sorpasso.club/"},
- {id:"rings-of-cronus",title:"RINGS OF CRONUS",subtitle:"Jeu web indépendant",category:"Jeu externe",description:"Jeu indépendant accessible directement depuis son site d’origine. GAME-DOCK propose un lien externe sans héberger ni modifier le jeu.",features:["Jeu navigateur","Lien externe","En ligne"],play:"https://jasonmichalas.github.io/rings-of-cronus/"}
-];
+// Aucun jeu externe dans PLAY : les productions tierces sont regroupées dans EXPLORE.
+window.PLAY_EXTERNAL_GAMES = [];
