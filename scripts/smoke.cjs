@@ -10,7 +10,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   await page.goto(base); await page.locator('.game').first().waitFor();
   const tailfinPage=await page.context().request.get(base+'/games/tailfin/index.html');assert(tailfinPage.ok());
   const tailfinManifestResponse=await page.context().request.get(base+'/games/tailfin/precache-manifest.json');assert(tailfinManifestResponse.ok());
-  assert.doesNotMatch(await tailfinPage.text(),/og:image/);const tailfinFiles=await tailfinManifestResponse.json();assert(Array.isArray(tailfinFiles));if(tailfinFiles.length){assert(tailfinFiles.some(path=>path.endsWith('.js')));assert(tailfinFiles.some(path=>path.endsWith('.css')));assert(!tailfinFiles.some(path=>path.includes('/atlas/')));assert(!tailfinFiles.some(path=>path.endsWith('tailfin-flight.jpg')))}else{assert.match(await tailfinPage.text(),/fff3347.github.io\\/tailfin/)}
+  assert.doesNotMatch(await tailfinPage.text(),/og:image/);const tailfinFiles=await tailfinManifestResponse.json();assert(Array.isArray(tailfinFiles));if(tailfinFiles.length){assert(tailfinFiles.some(path=>path.endsWith('.js')));assert(tailfinFiles.some(path=>path.endsWith('.css')));assert(!tailfinFiles.some(path=>path.includes('/atlas/')));assert(!tailfinFiles.some(path=>path.endsWith('tailfin-flight.jpg')))}else{assert((await tailfinPage.text()).includes('fff3347.github.io/tailfin'))}
   assert.equal(await page.locator('.game').count(),5);
   assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
   assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);
@@ -28,6 +28,10 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   await go('discover');assert(await page.locator('[data-external]').count()>=1);
   assert.equal(await page.locator('[data-external=rolling-start] a.primary').getAttribute('href'),'https://takjohn.github.io/rolling-start/');
   assert.equal(await page.locator('[data-external=tailfin]').count(),0);
+  assert.equal(await page.locator('[data-external=swingverse]').count(),1);
+  assert.equal(await page.locator('[data-external=swingverse] a.primary').getAttribute('href'),'https://swingverse.app/');
+  assert.equal(await page.locator('[data-external=swingverse] a.primary').getAttribute('target'),'_blank');
+  assert.equal(await page.locator('[data-external=swingverse] a[href="https://github.com/earthtojake/swingverse"]').count(),1);
   
   assert.equal(await page.locator('#service-content [data-play]').count(),0);
   assert(await page.locator('#service-content a[target="_blank"][rel="noopener noreferrer"]').count()>=3);

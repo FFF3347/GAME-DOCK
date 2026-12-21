@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.20
+# GAME-DOCK — V1.6.21
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -83,3 +83,6 @@ Les licences des jeux restent dans leurs répertoires respectifs. Les données c
 
 ## Synchronisation des projets personnels
 PAU OVERDRIVE est importé automatiquement depuis FFF3347/PAU-OVERDRIVE (branche main) toutes les 15 minutes et à la demande via GitHub Actions. L'import vérifie le snapshot OSM, reconstruit la distribution autonome, exécute les tests de modèle et renouvelle le cache hors connexion. Le commit source importé est conservé dans games/pau-overdrive/source-commit.txt. Les projets externes restent de simples liens ; cette synchronisation concerne uniquement les dépôts personnels explicitement configurés.
+
+## V1.6.21
+- EXPLORE : ajout de Swingverse (earthtojake), lien vers le jeu original et son dépôt MIT.
