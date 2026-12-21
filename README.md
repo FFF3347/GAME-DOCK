@@ -1,8 +1,12 @@
-# GAME-DOCK — V1.6.24
+# GAME-DOCK — V1.6.25
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
 **Portail :** https://fff3347.github.io/GAME-DOCK/
+
+## PLAY — les cinq jeux locaux + jeux externes
+
+RINGS OF CRONUS est proposé comme lien externe vers [son site officiel](https://jasonmichalas.github.io/rings-of-cronus/). Le jeu reste hébergé par son auteur : aucun fichier n'est copié, intégré ou mis en cache hors connexion. SORPASSO reste également référencé comme jeu externe PC uniquement.
 
 ## PLAY — les cinq jeux locaux + SORPASSO externe
 
