@@ -75,6 +75,10 @@ Lorsqu'une version du portail évolue, vérifier la cohérence entre la version 
 
 ## 5. Catalogue
 
+RINGS OF CRONUS est référencé dans `window.PLAY_EXTERNAL_GAMES` de `data/games.js`. Sa carte PLAY ouvre le site d’origine dans un nouvel onglet. Le jeu reste hébergé par son auteur ; aucun fichier n’est copié, intégré en iframe ou ajouté au cache hors connexion.
+
+
+
 SORPASSO est référencé séparément dans `window.PLAY_EXTERNAL_GAMES` de `data/games.js` afin de ne pas l'ajouter aux jeux locaux. La carte PLAY ouvre `https://sorpasso.club/` dans un nouvel onglet. Le site annonce « Desktop only » : la compatibilité mobile n'est pas prise en charge. Aucun fichier du jeu n'est copié, intégré en iframe ou ajouté au cache hors connexion. Les statistiques de jeux locaux, favoris, téléchargements et distributions ne sont donc pas affectés.
 
 

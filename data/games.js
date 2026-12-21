@@ -41,5 +41,6 @@ window.EXTERNAL_GAMES = [
 
 // Jeux externes affichés directement dans PLAY. Ils restent hors distribution locale, profils et cache hors connexion.
 window.PLAY_EXTERNAL_GAMES = [
- {id:"sorpasso",title:"SORPASSO",subtitle:"Arcade Racing",category:"Conduite",description:"Jeu de course automobile accessible depuis le site d’origine. Version bureau uniquement : le site refuse les appareils mobiles.",features:["Course automobile","PC uniquement","Jeu externe","En ligne"],play:"https://sorpasso.club/"}
+ {id:"sorpasso",title:"SORPASSO",subtitle:"Arcade Racing",category:"Conduite",description:"Jeu de course automobile accessible depuis le site d’origine. Version bureau uniquement : le site refuse les appareils mobiles.",features:["Course automobile","PC uniquement","Jeu externe","En ligne"],play:"https://sorpasso.club/"},
+ {id:"rings-of-cronus",title:"RINGS OF CRONUS",subtitle:"Jeu web indépendant",category:"Jeu externe",description:"Jeu indépendant accessible directement depuis son site d’origine. GAME-DOCK propose un lien externe sans héberger ni modifier le jeu.",features:["Jeu navigateur","Lien externe","En ligne"],play:"https://jasonmichalas.github.io/rings-of-cronus/"}
 ];
