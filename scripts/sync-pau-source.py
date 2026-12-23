@@ -92,9 +92,10 @@ sw = sw.replace(f"?v={old_version}", f"?v={new_version}")
 # These two datasets are fetched by the game during startup. Precache them so
 # the real Pau map and its buildings also work after GAME-DOCK is taken offline.
 files_anchor = "...['squadron-mission-mars','lowlight-worlds','lowlight-asteroid-belt-3d','pau-overdrive','tailfin'].flatMap(id=>['games/'+id+'/index.html','games/'+id+'/LICENSE'])"
-if not all(asset in sw for asset in required_pau_assets):
+missing_pau_assets = [asset for asset in required_pau_assets if asset not in sw]
+if missing_pau_assets:
     assert sw.count(files_anchor) == 1, "Cannot find GAME-DOCK Service Worker game asset list"
-    sw = sw.replace(files_anchor, files_anchor + "," + ",".join(repr(asset) for asset in required_pau_assets), 1)
+    sw = sw.replace(files_anchor, files_anchor + "," + ",".join(repr(asset) for asset in missing_pau_assets), 1)
 assert all(asset in sw for asset in required_pau_assets), "PAU OSM datasets are missing from the offline cache list"
 sw_path.write_text(sw, encoding="utf-8")
 
