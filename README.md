@@ -37,8 +37,8 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 - `assets/` : styles, scripts, identité visuelle et captures validées.
 - `data/games.js` : catalogue PLAY et projets externes.
 - `games/<id>/` : anciens instantanés conservés provisoirement ; ils ne sont plus lancés ni mis en cache par PLAY.
-- `scripts/` : synchronisation, tests et scénarios navigateur.
-- `.github/workflows/` : qualité, publication et synchronisation.
+- `scripts/` : tests et scénarios navigateur.
+- `.github/workflows/` : contrôles qualité et publication du portail.
 - `docs/` : documentation d'architecture et d'exploitation.
 
 ## Services du portail
@@ -59,7 +59,7 @@ Profils, favoris, historique et préférences restent stockés dans le navigateu
 
 ## Tests et publication
 
-Les tests unitaires et scénarios navigateur sont dans `scripts/`. Le workflow QA contrôle notamment les modèles de services, profils et interactions tactiles, puis exécute des tests Chromium. Les workflows de synchronisation disposent également de leurs propres contrôles avant import/publication.
+Les tests unitaires et scénarios navigateur sont dans `scripts/`. Le workflow QA contrôle notamment le catalogue, les modèles de services, profils et interactions tactiles, puis exécute des tests Chromium.
 
 Le déploiement public est assuré par GitHub Pages depuis `main` (racine).
 
@@ -69,7 +69,7 @@ EXPLORE regroupe les productions tierces, dont SORPASSO (ordinateur de bureau un
 
 ## Licence et attribution
 
-Les licences des jeux restent dans leurs répertoires respectifs. Les données cartographiques de PAU OVERDRIVE conservent leur attribution OpenStreetMap et leur licence ODbL. Les crédits complémentaires sont accessibles depuis le portail.
+Les licences des jeux restent dans leurs dépôts sources respectifs. Les données cartographiques de PAU OVERDRIVE conservent leur attribution OpenStreetMap et leur licence ODbL. Les crédits complémentaires sont accessibles depuis le portail.
 
 
 
