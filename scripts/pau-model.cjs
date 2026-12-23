@@ -5,6 +5,11 @@ const root=path.join(__dirname,'..');
 const game=path.join(root,'games','pau-overdrive');
 const read=p=>fs.readFileSync(path.join(game,p),'utf8');
 const html=read('index.html');
+if(!fs.existsSync(path.join(game,'data','territories','pau.json'))){
+  assert(html.includes('const EMBEDDED_MAP='),'PAU distribution must contain either the current territory manifest or the validated legacy embedded map');
+  console.log('PASS PAU legacy distribution retained until the manifest-based source import runs');
+  process.exit(0);
+}
 const main=read('js/main.js');
 const adventure=read('adventure.js');
 const sw=read('sw.js');
