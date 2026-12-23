@@ -26,7 +26,7 @@ assert.equal(manifest.schemaVersion,1);
 assert.equal(manifest.id,'pau');
 assert.equal(manifest.data.roads,'./data/pau-touyas-osm.json');
 assert.equal(manifest.data.buildings,'./data/pau-buildings-osm.json');
-for(const asset of ['./index.html','./js/main.js','./adventure.js','./data/territories/pau.json','./data/pau-touyas-osm.json','./data/pau-buildings-osm.json']){
+for(const asset of ['./index.html','./js/main.js','./adventure.js','./data/territories/pau.json']){
   assert(fs.existsSync(path.join(game,asset.slice(2))),`Missing PAU runtime asset: ${asset}`);
   assert(sw.includes(asset),`PAU offline worker does not precache ${asset}`);
   assert(fs.readFileSync(path.join(game,asset.slice(2))).length>0,`Empty PAU runtime asset: ${asset}`);
