@@ -2,6 +2,8 @@ name: GAME-DOCK smoke and captures
 # Changes to this QA workflow trigger a fresh portal smoke and browser capture run.
 # Run browser smoke after local OSM data assets are repackaged into GAME-DOCK.
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main, qa/v1.4.1]
     paths:
