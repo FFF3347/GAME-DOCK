@@ -173,3 +173,10 @@ Deux corrections ont été apportées après les premiers tests :
 - les URL de captures sont calculées depuis l'URL de `assets/app.js`, ce qui évite les chemins doublés `/assets/assets/...`.
 
 La version **V1.6.40** est publiée sur GitHub Pages (déploiement réussi, run 51349040629). À chaque changement de version, garder synchronisés : pied de page/version, paramètres de ressources, nom du cache, marqueur offline et contrôle `offlineReady()`. Les tests TAILFIN et AZURE RUSH couvrent les manifestes et fichiers d'entrée, mais pas encore un lancement interactif automatisé de ces deux jeux.
+
+
+## 12. TAILFIN et le lecteur intégré (V1.6.42)
+
+TAILFIN utilise Three.js WebGPU et exige un adaptateur WebGPU réel ; son moteur refuse de continuer si Three.js bascule sur le backend WebGL2. Le lecteur principal est un iframe same-origin. Son attribut `allow` doit explicitement inclure `webgpu` en plus de `fullscreen`, `autoplay` et `gamepad`. Ne pas retirer cette permission lors d'une refonte du lecteur. Le test `scripts/services.test.cjs` contrôle ce contrat.
+
+Si TAILFIN affiche « Le vol a été interrompu », consulter la console du cadre et vérifier `navigator.gpu`, `navigator.gpu.requestAdapter()` et l'état de l'accélération graphique dans Chrome. Le lancement autonome permet de distinguer un problème de délégation iframe d'un problème de GPU/pilote.
