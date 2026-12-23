@@ -54,7 +54,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 
 ## Services du portail
 
-- **PLAY** : catalogue, favoris, historique, filtres et lecteur intégré ; la permission WebGPU est explicitement transmise aux jeux qui en ont besoin, notamment TAILFIN.
+- **PLAY** : catalogue, favoris, historique, filtres et lecteur intégré ; la permission WebGPU est explicitement transmise à TAILFIN.
 - **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; destinations revues, avec correction du lien BLACK RAIN / REQUIEM.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
