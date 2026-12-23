@@ -1,10 +1,10 @@
-# GAME-DOCK — V1.6.27
+# GAME-DOCK — V1.6.29
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
 **Portail :** https://fff3347.github.io/GAME-DOCK/
 
-## PLAY — les cinq jeux locaux
+## PLAY — les six jeux locaux
 
 | Jeu | Dépôt source | Distribution locale |
 |---|---|---|
@@ -13,18 +13,20 @@ Portail de jeux web statique, installable et utilisable hors connexion. Aucun se
 | LOWLIGHT — Asteroid Belt 3D | [LOWLIGHT-ASTEROID-BELT-3D](https://github.com/FFF3347/LOWLIGHT-ASTEROID-BELT-3D) | `games/lowlight-asteroid-belt-3d/` |
 | PAU OVERDRIVE | [PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) | `games/pau-overdrive/` |
 | TAILFIN | [tailfin](https://github.com/FFF3347/tailfin) | `games/tailfin/` |
+| AZURE RUSH | [AZURE-RUSH](https://github.com/FFF3347/AZURE-RUSH) | `games/azure-rush/` |
 
 Les dépôts sources sont les références de développement. GAME-DOCK héberge uniquement les distributions destinées au portail. Chaque jeu conserve sa licence et, lorsqu'il est synchronisé automatiquement, un fichier `source-commit.txt` identifie exactement le commit importé.
 
 ## Synchronisation automatique
 
-Quatre workflows GitHub Actions surveillent les cinq dépôts sources :
+Quatre workflows GitHub Actions surveillent les six dépôts sources :
 
 | Workflow | Source(s) | Fréquence |
 |---|---|---|
 | Sync SQUADRON / LOWLIGHT | SQUADRON, LOWLIGHT Worlds, Asteroid Belt 3D | Toutes les 15 min |
 | Sync PAU OVERDRIVE | PAU OVERDRIVE | Toutes les 15 min |
 | Sync TAILFIN | TAILFIN | Toutes les 15 min |
+| Sync AZURE RUSH | AZURE RUSH | Toutes les 15 min |
 
 Les dépôts sources sont publics : aucun secret d'accès n'est nécessaire. Les workflows vérifient les commits, importent ou reconstruisent uniquement lorsqu'une source évolue, lancent les contrôles prévus puis publient les changements sur `main`. Les horaires sont décalés pour limiter les conflits. Ils peuvent aussi être lancés manuellement depuis l'onglet **Actions**.
 
@@ -74,7 +76,7 @@ Le déploiement public est assuré par GitHub Pages depuis `main` (racine).
 
 ## Projets externes
 
-EXPLORE regroupe les productions tierces, dont SORPASSO (ordinateur de bureau uniquement) et RINGS OF CRONUS (clavier, tactile et manette). Elles sont proposées par liens vers leurs sites d’origine, sans copie, intégration dans le lecteur GAME-DOCK ni mise en cache hors connexion. Le catalogue PLAY reste réservé aux cinq jeux développés dans les dépôts personnels.
+EXPLORE regroupe les productions tierces, dont SORPASSO (ordinateur de bureau uniquement) et RINGS OF CRONUS (clavier, tactile et manette). Elles sont proposées par liens vers leurs sites d’origine, sans copie, intégration dans le lecteur GAME-DOCK ni mise en cache hors connexion. Le catalogue PLAY reste réservé aux six jeux développés dans les dépôts personnels.
 
 ## Licence et attribution
 

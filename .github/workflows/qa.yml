@@ -34,6 +34,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Checkout AZURE RUSH source
+        uses: actions/checkout@v4
+        with:
+          repository: FFF3347/AZURE-RUSH
+          ref: main
+          path: _sources/azure-rush
+          persist-credentials: false
+      - name: Build AZURE RUSH for integration smoke
+        working-directory: _sources/azure-rush
+        run: |
+          npm install --no-audit --no-fund
+          npm run check
+          npm run build -- --base=./
+      - name: Prepare AZURE RUSH distribution for portal smoke
+        run: python3 scripts/sync-azure-rush.py _sources/azure-rush "$(git -C _sources/azure-rush rev-parse HEAD)"
       - run: node scripts/services.test.cjs
       - run: node scripts/profiles.test.cjs
       - run: node scripts/touch.test.cjs

@@ -14,7 +14,7 @@ Chaque distribution doit conserver :
 - ses fichiers exécutables et ressources réellement nécessaires ;
 - sa licence et ses attributions ;
 - `source-commit.txt` lorsqu'elle est synchronisée depuis un dépôt Git ;
-- les fichiers de précache requis pour TAILFIN.
+- les fichiers de précache requis pour TAILFIN et AZURE RUSH.
 
 ## 2. Dépôts sources et destinations
 
@@ -25,6 +25,7 @@ Chaque distribution doit conserver :
 | `lowlight-asteroid-belt-3d` | `FFF3347/LOWLIGHT-ASTEROID-BELT-3D` | Copie de `index.html` et `LICENSE` |
 | `pau-overdrive` | `FFF3347/PAU-OVERDRIVE` | Import et reconstruction de la distribution autonome (carte OSM intégrée au HTML) |
 | `tailfin` | `FFF3347/tailfin` | Installation/build Vite public preview, filtrage des éléments non redistribués, précache |
+| `azure-rush` | `FFF3347/AZURE-RUSH` | Installation npm, build Vite Three.js, copie de `dist/` et précache |
 
 Tous les dépôts sont actuellement publics. Aucun secret GitHub n'est requis pour les synchronisations décrites ici.
 
@@ -37,10 +38,11 @@ Les workflows sont dans `.github/workflows/`.
 | `sync-lowlight-games.yml` | Minutes 05, 20, 35 et 50 | `scripts/sync-lowlight-games.py` |
 | `sync-pau-overdrive.yml` | Toutes les 15 minutes | `scripts/sync-pau-source.py` |
 | `sync-tailfin.yml` | Minutes 07, 22, 37 et 52 | `scripts/sync-tailfin.py` |
+| `sync-azure-rush.yml` | Minutes 09, 24, 39 et 54 | `scripts/sync-azure-rush.py` |
 | `qa.yml` | Push sur les chemins surveillés et lancement manuel | Tests Node.js et Chromium |
 | `pau-map.yml` | Branche QA dédiée uniquement | Snapshot cartographique de test |
 
-Les trois workflows de synchronisation sont également déclenchables manuellement depuis **GitHub > Actions**. Ils partagent le groupe de concurrence `sync-personal-games` afin d'éviter que plusieurs imports écrivent simultanément sur `main`.
+Les quatre workflows de synchronisation sont également déclenchables manuellement depuis **GitHub > Actions**. Ils partagent le groupe de concurrence `sync-personal-games` afin d'éviter que plusieurs imports écrivent simultanément sur `main`.
 
 ### Cycle d'une synchronisation
 
@@ -72,6 +74,8 @@ Les workflows ne doivent pas créer de commit lorsque les sources sont inchangé
 | `games/*/LICENSE` | Licences conservées avec les distributions |
 
 Lorsqu'une version du portail évolue, vérifier la cohérence entre la version affichée dans `index.html`, les paramètres de cache des ressources, le nom du cache et le marqueur offline dans `sw.js` et `assets/services.js`. Les scripts de synchronisation gèrent ces mises à jour pour les imports concernés.
+
+AZURE RUSH est un jeu personnel intégré localement dans `games/azure-rush/`. Le build Vite est synchronisé depuis `FFF3347/AZURE-RUSH`, avec son `LICENSE` MIT et le commit source importé.
 
 ## 5. Catalogue
 
