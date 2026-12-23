@@ -10,6 +10,7 @@ window.CAPTURES = ["squadron-mission-mars"]; // IDs des captures réelles valid�
 
 // External projects: links only. They are never loaded into the player or game cache.
 window.EXTERNAL_GAMES = [
+ {id:"freudix-games",title:"FREUDIX.GAMES",category:"Jeux · Expériences web",description:"Portail de jeux accessible directement sur le site d’origine.",features:["Jeux en ligne","Site externe"],play:"https://freudix.games/"},
  {id:"miettes",title:"MIETTES",category:"Expérience web",description:"Projet web externe accessible directement sur son site d’origine.",features:["Site externe","Expérience web"],play:"https://miettes.freudix.studio/"},
  {id:"sorpasso",title:"SORPASSO",category:"Conduite · Course arcade",description:"Jeu de course automobile accessible depuis son site d’origine. Le site indique que le jeu est réservé aux ordinateurs de bureau.",features:["Course automobile","PC uniquement","Jeu externe"],play:"https://sorpasso.club/"},
  {id:"rings-of-cronus",title:"RINGS OF CRONUS",author:"Jason Michalas",category:"Exploration · Science-fiction",description:"Expérience de vol spatial en 3D autour d’une géante gazeuse. Deux modes : Ride pour explorer librement et Watch pour une visite guidée.",features:["Exploration libre","Visite guidée","Clavier · tactile · manette","WebGL 2"],repo:"https://github.com/JasonMichalas/rings-of-cronus",play:"https://jasonmichalas.github.io/rings-of-cronus/"},
