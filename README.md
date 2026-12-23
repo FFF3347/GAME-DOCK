@@ -1,21 +1,21 @@
-# GAME-DOCK — V1.6.42
+# GAME-DOCK — V1.6.44
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
 **Portail :** https://fff3347.github.io/GAME-DOCK/
 
-## PLAY — les six jeux locaux
+## PLAY — productions FFF3347 (liens directs)
 
-| Jeu | Dépôt source | Distribution locale |
+Les six productions du catalogue restent dans PLAY, mais s'ouvrent dans un nouvel onglet sur leur propre site GitHub Pages. GAME-DOCK ne copie plus leurs distributions et ne les met plus en cache : chaque lancement utilise ainsi la version publiée sur le site source.
+
+| Production | Dépôt source | Site de lancement |
 |---|---|---|
-| SQUADRON — Mission Mars | [SQUADRON-Mission-Mars](https://github.com/FFF3347/SQUADRON-Mission-Mars) | `games/squadron-mission-mars/` |
-| LOWLIGHT — Worlds | [lowlight-worlds](https://github.com/FFF3347/lowlight-worlds) | `games/lowlight-worlds/` |
-| LOWLIGHT — Asteroid Belt 3D | [LOWLIGHT-ASTEROID-BELT-3D](https://github.com/FFF3347/LOWLIGHT-ASTEROID-BELT-3D) | `games/lowlight-asteroid-belt-3d/` |
-| PAU OVERDRIVE | [PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) | `games/pau-overdrive/` |
-| TAILFIN | [tailfin](https://github.com/FFF3347/tailfin) | `games/tailfin/` |
-| AZURE RUSH | [AZURE-RUSH](https://github.com/FFF3347/AZURE-RUSH) | `games/azure-rush/` |
-
-Les dépôts sources sont les références de développement. GAME-DOCK héberge uniquement les distributions destinées au portail. Chaque jeu conserve sa licence et, lorsqu'il est synchronisé automatiquement, un fichier `source-commit.txt` identifie exactement le commit importé.
+| SQUADRON — Mission Mars | [SQUADRON-Mission-Mars](https://github.com/FFF3347/SQUADRON-Mission-Mars) | [Ouvrir](https://fff3347.github.io/SQUADRON-Mission-Mars/) |
+| LOWLIGHT — Worlds | [lowlight-worlds](https://github.com/FFF3347/lowlight-worlds) | [Ouvrir](https://fff3347.github.io/lowlight-worlds/) |
+| LOWLIGHT — Asteroid Belt 3D | [LOWLIGHT-ASTEROID-BELT-3D](https://github.com/FFF3347/LOWLIGHT-ASTEROID-BELT-3D) | [Ouvrir](https://fff3347.github.io/LOWLIGHT-ASTEROID-BELT-3D/) |
+| PAU OVERDRIVE | [PAU-OVERDRIVE](https://github.com/FFF3347/PAU-OVERDRIVE) | [Ouvrir](https://fff3347.github.io/PAU-OVERDRIVE/) |
+| AZURE RUSH | [AZURE-RUSH](https://github.com/FFF3347/AZURE-RUSH) | [Ouvrir](https://fff3347.github.io/AZURE-RUSH/) |
+| TAILFIN | [tailfin](https://github.com/FFF3347/tailfin) | [Ouvrir](https://fff3347.github.io/tailfin/) |
 
 ## Synchronisation automatique
 
