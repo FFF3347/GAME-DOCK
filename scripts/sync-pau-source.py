@@ -19,8 +19,13 @@ required_pau_assets = (
 )
 required_pau_files_present = all((root / asset).is_file() for asset in required_pau_assets)
 sw_path = root / "sw.js"
-sw_has_pau_assets = all(asset in sw_path.read_text(encoding="utf-8") for asset in required_pau_assets)
-if marker_file.exists() and marker_file.read_text().strip() == source_sha and required_pau_files_present and sw_has_pau_assets:
+sw_text = sw_path.read_text(encoding="utf-8")
+files_start = sw_text.index("const FILES=[")
+files_end = sw_text.index("];", files_start) + 2
+sw_files = sw_text[files_start:files_end]
+sw_has_pau_assets = all(repr(asset) in sw_files for asset in required_pau_assets)
+sw_pau_assets_unique = all(sw_files.count(repr(asset)) == 1 for asset in required_pau_assets)
+if marker_file.exists() and marker_file.read_text().strip() == source_sha and required_pau_files_present and sw_has_pau_assets and sw_pau_assets_unique:
     print("PAU source unchanged and runtime datasets are present:", source_sha)
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write("changed=false\n")
@@ -91,12 +96,22 @@ sw = sw.replace(f"?v={old_version}b", f"?v={new_version}b")
 sw = sw.replace(f"?v={old_version}", f"?v={new_version}")
 # These two datasets are fetched by the game during startup. Precache them so
 # the real Pau map and its buildings also work after GAME-DOCK is taken offline.
+# Deduplicate all PAU entries before adding any missing runtime files.
+files_start = sw.index("const FILES=[")
+files_end = sw.index("];", files_start) + 2
+files_block = sw[files_start:files_end]
+for asset in required_pau_assets:
+    token = repr(asset)
+    first = files_block.find(token)
+    if first >= 0:
+        files_block = files_block[:first + len(token)] + files_block[first + len(token):].replace("," + token, "")
 files_anchor = "...['squadron-mission-mars','lowlight-worlds','lowlight-asteroid-belt-3d','pau-overdrive','tailfin'].flatMap(id=>['games/'+id+'/index.html','games/'+id+'/LICENSE'])"
-missing_pau_assets = [asset for asset in required_pau_assets if asset not in sw]
+missing_pau_assets = [asset for asset in required_pau_assets if repr(asset) not in files_block]
 if missing_pau_assets:
-    assert sw.count(files_anchor) == 1, "Cannot find GAME-DOCK Service Worker game asset list"
-    sw = sw.replace(files_anchor, files_anchor + "," + ",".join(repr(asset) for asset in missing_pau_assets), 1)
-assert all(asset in sw for asset in required_pau_assets), "PAU OSM datasets are missing from the offline cache list"
+    assert files_block.count(files_anchor) == 1, "Cannot find GAME-DOCK Service Worker game asset list"
+    files_block = files_block.replace(files_anchor, files_anchor + "," + ",".join(repr(asset) for asset in missing_pau_assets), 1)
+sw = sw[:files_start] + files_block + sw[files_end:]
+assert all(files_block.count(repr(asset)) == 1 for asset in required_pau_assets), "PAU offline assets must occur exactly once in the root cache"
 sw_path.write_text(sw, encoding="utf-8")
 
 services_path = root / "assets/services.js"
