@@ -10,6 +10,7 @@ on:
       - assets/brand/**
       - assets/captures/**
       - assets/app.js
+      - assets/jazz.js
       - assets/style.css
       - data/games.js
       - scripts/**
