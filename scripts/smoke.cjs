@@ -13,6 +13,11 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.doesNotMatch(await tailfinPage.text(),/og:image/);const tailfinFiles=await tailfinManifestResponse.json();assert(Array.isArray(tailfinFiles));if(tailfinFiles.length){assert(tailfinFiles.some(path=>path.endsWith('.js')));assert(tailfinFiles.some(path=>path.endsWith('.css')));assert(!tailfinFiles.some(path=>path.includes('/atlas/')));assert(!tailfinFiles.some(path=>path.endsWith('tailfin-flight.jpg')))}else{assert((await tailfinPage.text()).includes('fff3347.github.io/tailfin'))}
   assert.equal(await page.locator('.game').count(),5);
   assert.equal(await page.locator('.external-play-card').count(),0);
+  assert.equal(await page.locator('#ambience-toggle').getAttribute('aria-pressed'),'false');
+  assert.match(await page.locator('#ambience-toggle').innerText(),/Jazz : désactivé/);
+  await page.locator('#ambience-toggle').click();assert.equal(await page.locator('#ambience-toggle').getAttribute('aria-pressed'),'true');
+  assert.match(await page.locator('#ambience-toggle').innerText(),/Jazz : activé/);
+  await page.locator('#ambience-toggle').click();assert.equal(await page.locator('#ambience-toggle').getAttribute('aria-pressed'),'false');
   assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));
   assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);
   assert.match(await page.locator('footer').innerText(),/V1\.6\.\d+/);

@@ -72,3 +72,11 @@ body.christmas-theme header:after{content:"";position:absolute;left:0;right:0;bo
 @keyframes holiday-fall{0%{transform:translate3d(0,-3vh,0)}50%{transform:translate3d(var(--drift),50vh,0)}100%{transform:translate3d(calc(var(--drift) * -.55),106vh,0)}}
 @media(max-width:680px){.holiday-banner{font-size:10px;letter-spacing:.07em;min-height:30px}.holiday-flake:nth-child(3n){display:none}}
 @media(prefers-reduced-motion:reduce){#holiday-snow{display:none!important}.holiday-banner{background:#1b302c}}
+
+
+/* V1.6.28 — Menu jazz ambience control */
+#ambience-toggle{font-size:12px;padding:8px 11px;border-color:#536477;background:linear-gradient(135deg,#182637,#243447);white-space:nowrap}
+#ambience-toggle[aria-pressed=true]{color:#ffe0a6;border-color:#a9824f;background:linear-gradient(135deg,#33291e,#493821);box-shadow:0 0 18px #d9a85b22}
+#ambience-toggle:before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#7d8996;vertical-align:1px}
+#ambience-toggle[aria-pressed=true]:before{background:#e8bc73;box-shadow:0 0 8px #e8bc73}
+@media(max-width:680px){header .account-tools{gap:5px}#ambience-toggle{order:3;margin-left:auto}}
