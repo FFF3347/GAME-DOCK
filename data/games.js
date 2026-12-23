@@ -10,6 +10,7 @@ window.CAPTURES = ["squadron-mission-mars"]; // IDs des captures réelles valid�
 
 // External projects: links only. They are never loaded into the player or game cache.
 window.EXTERNAL_GAMES = [
+ {id:"miettes",title:"MIETTES",category:"Expérience web",description:"Projet web externe accessible directement sur son site d’origine.",features:["Site externe","Expérience web"],play:"https://miettes.freudix.studio/"},
  {id:"sorpasso",title:"SORPASSO",category:"Conduite · Course arcade",description:"Jeu de course automobile accessible depuis son site d’origine. Le site indique que le jeu est réservé aux ordinateurs de bureau.",features:["Course automobile","PC uniquement","Jeu externe"],play:"https://sorpasso.club/"},
  {id:"rings-of-cronus",title:"RINGS OF CRONUS",author:"Jason Michalas",category:"Exploration · Science-fiction",description:"Expérience de vol spatial en 3D autour d’une géante gazeuse. Deux modes : Ride pour explorer librement et Watch pour une visite guidée.",features:["Exploration libre","Visite guidée","Clavier · tactile · manette","WebGL 2"],repo:"https://github.com/JasonMichalas/rings-of-cronus",play:"https://jasonmichalas.github.io/rings-of-cronus/"},
  {id:"rolling-start",title:"Rolling Start",author:"takJohn",category:"Course arcade",description:"Courses automobiles 3D, dépassements à l’aspiration, drifts et circuits en miroir.",features:["3 circuits","Clavier","Manette","Tactile"],license:"MIT",repo:"https://github.com/takJohn/rolling-start",play:"https://takjohn.github.io/rolling-start/"},
