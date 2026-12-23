@@ -19,7 +19,7 @@ Les dépôts sources sont les références de développement. GAME-DOCK héberge
 
 ## Synchronisation automatique
 
-Quatre workflows GitHub Actions surveillent les cinq dépôts sources :
+Quatre workflows GitHub Actions surveillent les six dépôts sources :
 
 | Workflow | Source(s) | Fréquence |
 |---|---|---|
