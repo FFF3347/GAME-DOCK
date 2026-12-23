@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.45
+# GAME-DOCK — V1.6.46
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -81,6 +81,11 @@ Les licences des jeux restent dans leurs dépôts sources respectifs. Les donné
 - Menus : ajout d'une ambiance Jazz lounge générative, sans fichier musical externe ni dépendance réseau. Activation volontaire via le bouton « Jazz » ; préférence conservée sur l'appareil. La musique s'interrompt pendant le lancement d'un jeu et reprend au retour au portail.
 
 
+
+## V1.6.46
+
+- PLAY : ajout et validation des favoris sur les six fiches externes.
+- Cache : renouvellement du Service Worker et des ressources versionnées.
 
 ## V1.6.45
 
