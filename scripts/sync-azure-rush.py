@@ -30,12 +30,12 @@ files=sorted(p.relative_to(root).as_posix() for p in game.rglob("*") if p.is_fil
 catalogue=root/"data/games.js"
 data=catalogue.read_text(encoding="utf-8")
 assert 'id:"azure-rush"' in data
-data=re.sub(r'(\{id:"azure-rush"[^\\n]*?version:")[^"]+(")',lambda m:m.group(1)+package.get("version","build")+m.group(2),data,count=1)
+data=re.sub(r'(\{id:"azure-rush"[^\n]*?version:")[^"]+(")',lambda m:m.group(1)+package.get("version","build")+m.group(2),data,count=1)
 catalogue.write_text(data,encoding="utf-8")
 
 index=root/"index.html"
 html=index.read_text(encoding="utf-8")
-m=re.search(r"GAME-DOCK · V(\\d+)\\.(\\d+)\\.(\\d+)",html)
+m=re.search(r"GAME-DOCK · V(\d+)\\.(\d+)\\.(\d+)",html)
 assert m
 old=".".join(m.groups())
 services_path=root/"assets/services.js"
@@ -65,7 +65,7 @@ services_path.write_text(services,encoding="utf-8")
 
 readme=root/"README.md"
 text=readme.read_text(encoding="utf-8")
-text=re.sub(r"^# GAME-DOCK — V\\d+\\.\\d+\\.\\d+",f"# GAME-DOCK — V{new}",text,count=1,flags=re.M)
+text=re.sub(r"^# GAME-DOCK — V\d+\\.\d+\\.\d+",f"# GAME-DOCK — V{new}",text,count=1,flags=re.M)
 readme.write_text(text,encoding="utf-8")
 print("Imported AZURE RUSH source "+source_sha+" into GAME-DOCK "+new)
 if "GITHUB_OUTPUT" in os.environ:
