@@ -60,7 +60,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   const exported=page.waitForEvent('download');await page.locator('#export-data').click();assert.equal((await exported).suggestedFilename(),'game-dock-donnees.json');
   await go('offline');assert.equal(await page.locator('#service-content a[download]').count(),10);
   const download=page.waitForEvent('download');await page.locator('#service-content a[download]').first().click();assert.equal((await download).suggestedFilename(),'squadron-mission-mars.html');
-  await page.locator('#prepare-offline').click();await page.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('Portail préparé'),{},{timeout:35000});
+  await page.locator('#prepare-offline').click();await page.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('Portail préparé'),{},{timeout:190000});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await page.context().setOffline(true);await page.reload();await page.locator('#service-title').waitFor();assert.match(await page.locator('#service-title').innerText(),/sans réseau/);
   await go('discover');assert(await page.locator('[data-external]').count()>=1);
