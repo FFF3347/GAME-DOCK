@@ -51,7 +51,6 @@ old_version=html[pos:end]
 parts=[int(x) for x in old_version.split(".")]
 services_path=root/"assets/services.js"
 services=services_path.read_text(encoding="utf-8")
-first_import=(not source_already_imported and "AZURE RUSH intégré à PLAY" in services)
 new_version=f"{parts[0]}.{parts[1]}.{parts[2]+1}"
 old_marker="offline-ready-v"+old_version.replace(".","")
 new_marker="offline-ready-v"+new_version.replace(".","")
