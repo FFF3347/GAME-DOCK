@@ -27,7 +27,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   const go=async name=>{await page.locator('button[data-service='+name+']').click();assert.equal(await page.locator('body').getAttribute('data-service'),name)};
   await page.setViewportSize({width:1280,height:720});await go('discover');assert(await page.locator('[data-external]').count()>=1);assert.equal(await page.locator('[data-external=tailfin]').count(),0);
   await go('lab');assert.equal(await page.locator('[data-note]').count(),0);assert.match(await page.locator('#service-content').innerText(),/Retrouve les six jeux dans PLAY/);
-  await go('kids');assert.equal(await page.locator('#service-content [data-play]').count(),0);assert.match(await page.locator('.service-notice').innerText(),/nouvel onglet/);
+  await go('kids');assert.equal(await page.locator('#service-content [data-play]').count(),0);assert.match(await page.locator('.service-notice').innerText(),/sites d’origine/);
   await go('arena');assert.equal(await page.locator('.challenge').count(),0);assert.match(await page.locator('#service-content').innerText(),/ne collecte aucun score/);
   await go('studio');assert.equal(await page.locator('#service-content a[href*="github.com/FFF3347/"]').count(),7);assert.equal(await page.locator('#service-content a[target="_blank"][rel="noopener noreferrer"]').count(),6);
   const exported=page.waitForEvent('download');await page.locator('#export-data').click();assert.equal((await exported).suggestedFilename(),'game-dock-donnees.json');
