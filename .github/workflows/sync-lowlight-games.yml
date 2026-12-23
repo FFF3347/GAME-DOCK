@@ -1,4 +1,5 @@
 name: Sync LOWLIGHT and SQUADRON games
+# The push trigger permits an immediate refresh after upstream source updates.
 on:
   push:
     branches: [main]
