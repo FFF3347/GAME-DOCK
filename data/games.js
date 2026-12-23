@@ -43,5 +43,5 @@ window.EXTERNAL_GAMES = [
 
 // Aucun jeu externe dans PLAY : les productions tierces sont regroupées dans EXPLORE.
 window.PLAY_EXTERNAL_GAMES = [
- {id:"tailfin",title:"TAILFIN — FLIGHT SIMULATOR",author:"Felix Yang",category:"Simulation · Aviation",description:"Simulateur de vol accessible sur son site d’origine. GAME-DOCK propose uniquement un lien externe : le jeu n’est ni intégré au lecteur ni mis en cache par le portail.",features:["Simulation de vol","WebGPU","4 avions","Météo dynamique"],repo:"https://github.com/FFF3347/tailfin",play:"https://fff3347.github.io/tailfin/"},
+ {id:"tailfin",title:"TAILFIN — FLIGHT SIMULATOR",author:"Felix Yang",category:"Simulation · Aviation",description:"Simulateur de vol accessible sur son site d’origine. GAME-DOCK propose uniquement un lien externe : le jeu n’est ni intégré au lecteur ni mis en cache par le portail.",features:["Simulation de vol","WebGPU","4 avions","Météo dynamique"],repo:"tailfin",play:"https://fff3347.github.io/tailfin/"},
 ];
