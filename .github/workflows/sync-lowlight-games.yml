@@ -1,5 +1,5 @@
 name: Sync LOWLIGHT and SQUADRON games
-# The push trigger permits an immediate refresh after upstream source updates.
+# Touching this workflow on main triggers an immediate source refresh; the schedule remains the safety net.
 on:
   push:
     branches: [main]
