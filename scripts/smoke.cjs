@@ -12,7 +12,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   const tailfinManifestResponse=await page.context().request.get(base+'/games/tailfin/precache-manifest.json');assert(tailfinManifestResponse.ok());
   assert.doesNotMatch(await tailfinPage.text(),/og:image/);const tailfinFiles=await tailfinManifestResponse.json();assert(Array.isArray(tailfinFiles));if(tailfinFiles.length){assert(tailfinFiles.some(path=>path.endsWith('.js')));assert(tailfinFiles.some(path=>path.endsWith('.css')));assert(!tailfinFiles.some(path=>path.includes('/atlas/')));assert(!tailfinFiles.some(path=>path.endsWith('tailfin-flight.jpg')))}else{assert((await tailfinPage.text()).includes('fff3347.github.io/tailfin'))}
   assert.equal(await page.locator('.game').count(),6);
-  assert.equal(await page.locator('.game').filter({hasText:'AZURE RUSH'}).count(),1);
+  assert.equal(await page.locator('[data-fav=azure-rush]').count(),1);
   const azurePage=await page.context().request.get(base+'/games/azure-rush/index.html');assert(azurePage.ok());assert.doesNotMatch(await azurePage.text(),/src\/main\.js/);
   const azureManifest=await page.context().request.get(base+'/games/azure-rush/precache-manifest.json');assert(azureManifest.ok());assert((await azureManifest.json()).some(path=>path.endsWith('.js')));
   assert.equal(await page.locator('.external-play-card').count(),0);
