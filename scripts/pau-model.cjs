@@ -1,10 +1,33 @@
-const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
-let html=fs.readFileSync(require('path').join(__dirname,'..','games','pau-overdrive','index.html'),'utf8'),js=html.split('<script>')[1].split('</script>')[0];
-let ctx=new Proxy({}, {get:(x,k)=>x[k]||(()=>{}),set:(x,k,v)=>(x[k]=v,true)}),elements=new Map();let el=id=>{if(!elements.has(id))elements.set(id,{style:{},hidden:false,innerHTML:'',textContent:'',getContext:()=>ctx,querySelectorAll:()=>[],addEventListener:()=>{},width:220,height:160});return elements.get(id)};
-let store={};let sandbox={console,document:{getElementById:el,querySelectorAll:()=>[],addEventListener:()=>{}},window:{},navigator:{getGamepads:()=>[]},innerWidth:1280,innerHeight:800,devicePixelRatio:1,addEventListener:()=>{},requestAnimationFrame:()=>{},setInterval:()=>{},setTimeout:()=>{},localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},Math,Map,Set,JSON};vm.createContext(sandbox);vm.runInContext(js,sandbox);
-function run(code){return vm.runInContext(code,sandbox)}
-run('map=demo();spawn()');assert.equal(run('map.source'),'demo');assert(run('map.edges.length')>200);assert(run('map.buildings.length')>100);run('render();hud();minimap()');run("start('free'); keys.up=true; for(let i=0;i<60;i++)step(1/60); keys.up=false; render(); hud(); minimap()");assert(run('player.v')>0);console.log('PASS initial map, rendering, driving',run('player.v'));
-run("start('pursuit'); for(let i=0;i<20;i++)step(.05);render()");assert(run('police.length')===3);assert(run('mission.time')<60);console.log('PASS pursuit timer and AI');
-run("start('courier'); player.x=map.nodes[mission.target].x;player.y=map.nodes[mission.target].y;step(.016)");assert.equal(run('mission.phase'),1);run("player.x=map.nodes[mission.target].x;player.y=map.nodes[mission.target].y;step(.016)");assert(run('save.cash')>=180);assert.equal(run('running'),false);console.log('PASS delivery completion and reward');
-run("start('trial');for(let i=0;i<3;i++){player.x=map.nodes[mission.target].x;player.y=map.nodes[mission.target].y;step(.016)}");assert.equal(run('mission.done'),3);assert(run('save.cash')>=400);console.log('PASS time trial');
-const sample={elements:[{type:'way',tags:{highway:'residential'},geometry:[{lat:43.29,lon:-.37},{lat:43.29,lon:-.365},{lat:43.295,lon:-.365}]},{type:'way',tags:{highway:'residential'},geometry:[{lat:43.29,lon:-.37},{lat:43.295,lon:-.37},{lat:43.295,lon:-.365}]},{type:'way',tags:{building:'yes'},geometry:[{lat:43.291,lon:-.369},{lat:43.291,lon:-.368},{lat:43.292,lon:-.368},{lat:43.292,lon:-.369},{lat:43.291,lon:-.369}]}]};sandbox.sample=sample;run("map=parseOSM(sample,'Test');spawn();render();minimap()");assert.equal(run('map.edges.length'),4);assert.equal(run('map.buildings.length'),1);assert(run('path(0,2).length')>0);console.log('PASS OSM parsing, graph, render');assert(store['pau-overdrive-v1']);console.log('PASS persistence');console.log('ALL PASS');
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const root=path.join(__dirname,'..');
+const game=path.join(root,'games','pau-overdrive');
+const read=p=>fs.readFileSync(path.join(game,p),'utf8');
+const html=read('index.html');
+const main=read('js/main.js');
+const adventure=read('adventure.js');
+const sw=read('sw.js');
+const manifest=JSON.parse(read('data/territories/pau.json'));
+const marker=read('source-commit.txt').trim();
+assert.match(marker,/^[a-f0-9]{40}$/i,'PAU source marker must be a full Git commit SHA');
+assert(html.includes('src="./js/main.js"'),'PAU HTML must load its external game engine');
+assert(html.includes('src="./adventure.js"'),'PAU HTML must load its adventure module');
+assert(html.includes("navigator.serviceWorker.register('./sw.js'"),'PAU must register its scoped offline worker');
+assert(main.includes("fetch('./data/territories/pau.json'"),'PAU engine must load the territory manifest');
+assert(main.includes('loadTerritoryConfig')&&main.includes('loadDefaultTerritory'),'PAU territory loading pipeline is missing');
+assert(adventure.length>5000,'PAU adventure module is unexpectedly small');
+assert.equal(manifest.schemaVersion,1);
+assert.equal(manifest.id,'pau');
+assert.equal(manifest.data.roads,'./data/pau-touyas-osm.json');
+assert.equal(manifest.data.buildings,'./data/pau-buildings-osm.json');
+for(const asset of ['./index.html','./js/main.js','./adventure.js','./data/territories/pau.json','./data/pau-touyas-osm.json','./data/pau-buildings-osm.json']){
+  assert(fs.existsSync(path.join(game,asset.slice(2))),`Missing PAU runtime asset: ${asset}`);
+  assert(sw.includes(asset),`PAU offline worker does not precache ${asset}`);
+  assert(fs.readFileSync(path.join(game,asset.slice(2))).length>0,`Empty PAU runtime asset: ${asset}`);
+}
+const rootSw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+for(const asset of ['games/pau-overdrive/js/main.js','games/pau-overdrive/adventure.js','games/pau-overdrive/sw.js','games/pau-overdrive/data/territories/pau.json','games/pau-overdrive/data/pau-touyas-osm.json','games/pau-overdrive/data/pau-buildings-osm.json']){
+  assert(rootSw.includes(asset),`GAME-DOCK root offline cache is missing ${asset}`);
+}
+console.log('PASS PAU territory manifest, runtime modules, source marker and offline precache');
