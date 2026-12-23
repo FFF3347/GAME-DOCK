@@ -7,6 +7,7 @@ source=Path(sys.argv[1]).resolve()
 source_sha=sys.argv[2].strip()
 game=root/"games/azure-rush"
 marker=game/"source-commit.txt"
+source_already_imported=marker.exists()
 package=json.loads((source/"package.json").read_text(encoding="utf-8"))
 assert package.get("name")=="azure-rush"
 license_file=source/"LICENSE"
@@ -50,7 +51,7 @@ old_version=html[pos:end]
 parts=[int(x) for x in old_version.split(".")]
 services_path=root/"assets/services.js"
 services=services_path.read_text(encoding="utf-8")
-first_import=(not marker.exists() and "AZURE RUSH intégré à PLAY" in services)
+first_import=(not source_already_imported and "AZURE RUSH intégré à PLAY" in services)
 new_version=old_version if first_import else f"{parts[0]}.{parts[1]}.{parts[2]+1}"
 old_marker="offline-ready-v"+old_version.replace(".","")
 new_marker="offline-ready-v"+new_version.replace(".","")
