@@ -23,7 +23,7 @@ Chaque distribution doit conserver :
 | `squadron-mission-mars` | `FFF3347/SQUADRON-Mission-Mars` | Copie de `index.html` et `LICENSE` |
 | `lowlight-worlds` | `FFF3347/lowlight-worlds` | Copie de `index.html` et `LICENSE` |
 | `lowlight-asteroid-belt-3d` | `FFF3347/LOWLIGHT-ASTEROID-BELT-3D` | Copie de `index.html` et `LICENSE` |
-| `pau-overdrive` | `FFF3347/PAU-OVERDRIVE` | Import et reconstruction de la distribution autonome (carte OSM intégrée au HTML) |
+| `pau-overdrive` | `FFF3347/PAU-OVERDRIVE` | Import de l'application et des données OSM locales (routes, bâtiments et manifeste de territoire) |
 | `tailfin` | `FFF3347/tailfin` | Installation/build Vite public preview, filtrage des éléments non redistribués, précache |
 | `azure-rush` | `FFF3347/AZURE-RUSH` | Installation npm, build Vite Three.js, copie de `dist/` et précache |
 
@@ -116,7 +116,7 @@ Le workflow QA installe Playwright et Chromium, démarre un serveur HTTP local e
 Les principaux postes de poids repérés dans le dépôt sont :
 - modèles 3D GLB de TAILFIN (dont AN-225 et C-17) ;
 - textures WebP, moteurs JavaScript vendor et décodeurs Draco de TAILFIN ;
-- distribution autonome et données cartographiques de PAU OVERDRIVE sont intégrées au HTML autonome ; le fichier source JSON sert au contrôle de cohérence lors de l'import, sans être dupliqué dans la distribution.
+- application et données cartographiques de PAU OVERDRIVE sont importées comme fichiers runtime distincts (manifeste, routes et bâtiments) pour permettre le chargement de la carte réelle hors connexion.
 
 Ces fichiers sont des ressources de runtime, parfois générées ou synchronisées depuis les dépôts sources. Les supprimer, les recomprimer avec perte ou les minifier à l'aveugle risquerait de casser les jeux ou de rendre les imports non reproductibles.
 
@@ -152,7 +152,7 @@ Les six marqueurs `games/<id>/source-commit.txt` ont été comparés au dernier 
 
 | Distribution | Dépôt source | Commit source vérifié |
 |---|---|---|
-| SQUADRON — Mission Mars | `FFF3347/SQUADRON-Mission-Mars` | `23b79b98e4ad90044dfe89f6879a4b0c2344d544` |
+| SQUADRON — Mission Mars | `FFF3347/SQUADRON-Mission-Mars` | `b8e6ca7071d4b2f6299b79c1b423acad2cd713b0` |
 | LOWLIGHT — Worlds | `FFF3347/lowlight-worlds` | `d95f8ff71c9bf5b0660d7d05086745789c3d39c5` |
 | LOWLIGHT — Asteroid Belt 3D | `FFF3347/LOWLIGHT-ASTEROID-BELT-3D` | `6cdadc5661b3dbc61c0f484b7919be22ff25fc8b` |
 | PAU OVERDRIVE | `FFF3347/PAU-OVERDRIVE` | `40c3f98f910366a16873c876ff81246b3da565cf` |
@@ -162,3 +162,14 @@ Les six marqueurs `games/<id>/source-commit.txt` ont été comparés au dernier 
 Les six dépôts sont publics à la date du contrôle. Le workflow SQUADRON récupère donc la source sans secret : toute ancienne mention du secret `SQUADRON_SOURCE_TOKEN` est obsolète.
 
 La cohérence des références de commits ne remplace pas un test de lancement en navigateur. Vérifier séparément le rendu réel de chaque jeu dans le lecteur GAME-DOCK, les interactions tactiles/manette, le cache hors connexion et la disponibilité HTTP de GitHub Pages après chaque publication.
+
+
+## 11. Validation QA — 23 décembre 2026
+
+Le workflow Chromium [51348136317](https://github.com/FFF3347/GAME-DOCK/actions/runs/51348136317) a terminé avec succès. Les tests de services, profils, tactile, modèle PAU, lancement des trois jeux testés, navigation mobile et préparation hors connexion sont verts.
+
+Deux corrections ont été apportées après les premiers tests :
+- le contrôle OFFLINE vérifie désormais le cache et le marqueur de la même version que `sw.js` ;
+- les URL de captures sont calculées depuis l'URL de `assets/app.js`, ce qui évite les chemins doublés `/assets/assets/...`.
+
+La version préparée est **V1.6.40**. À chaque changement de version, garder synchronisés : pied de page/version, paramètres de ressources, nom du cache, marqueur offline et contrôle `offlineReady()`. Les tests TAILFIN et AZURE RUSH couvrent les manifestes et fichiers d'entrée, mais pas encore un lancement interactif automatisé de ces deux jeux.
