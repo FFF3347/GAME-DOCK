@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 21 décembre 2026  
+Dernière révision : 23 décembre 2026  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -79,11 +79,11 @@ AZURE RUSH est un jeu personnel intégré localement dans `games/azure-rush/`. L
 
 ## 5. Catalogue
 
-RINGS OF CRONUS est référencé dans `window.PLAY_EXTERNAL_GAMES` de `data/games.js`. Sa carte PLAY ouvre le site d’origine dans un nouvel onglet. Le jeu reste hébergé par son auteur ; aucun fichier n’est copié, intégré en iframe ou ajouté au cache hors connexion.
+RINGS OF CRONUS est référencé dans `window.EXTERNAL_GAMES` de `data/games.js`. Sa fiche EXPLORE ouvre le site d’origine dans un nouvel onglet. Le jeu reste hébergé par son auteur ; aucun fichier n’est copié, intégré en iframe ou ajouté au cache hors connexion.
 
 
 
-SORPASSO est référencé séparément dans `window.PLAY_EXTERNAL_GAMES` de `data/games.js` afin de ne pas l'ajouter aux jeux locaux. La carte PLAY ouvre `https://sorpasso.club/` dans un nouvel onglet. Le site annonce « Desktop only » : la compatibilité mobile n'est pas prise en charge. Aucun fichier du jeu n'est copié, intégré en iframe ou ajouté au cache hors connexion. Les statistiques de jeux locaux, favoris, téléchargements et distributions ne sont donc pas affectés.
+SORPASSO est référencé séparément dans `window.EXTERNAL_GAMES` de `data/games.js` afin de ne pas l'ajouter aux jeux locaux. Sa fiche EXPLORE ouvre `https://sorpasso.club/` dans un nouvel onglet. Le site annonce « Desktop only » : la compatibilité mobile n'est pas prise en charge. Aucun fichier du jeu n'est copié, intégré en iframe ou ajouté au cache hors connexion. Les statistiques de jeux locaux, favoris, téléchargements et distributions ne sont donc pas affectés.
 
 
 
@@ -144,3 +144,21 @@ Aucun binaire de jeu ni donnée cartographique n'a été supprimé dans le cadre
 Ne jamais intégrer de clé API, token, mot de passe ou donnée personnelle dans le dépôt ou une distribution publique. Les dépôts sources sont publics : l'historique Git est lui aussi publiquement consultable.
 
 Conserver chaque fichier de licence et les crédits correspondants. PAU OVERDRIVE utilise des données OpenStreetMap : l'attribution et les obligations ODbL doivent rester visibles dans la distribution.
+
+
+## 10. État de synchronisation vérifié — 23 décembre 2026
+
+Les six marqueurs `games/<id>/source-commit.txt` ont été comparés au dernier commit de la branche `main` de chaque dépôt source. Les références concordent :
+
+| Distribution | Dépôt source | Commit source vérifié |
+|---|---|---|
+| SQUADRON — Mission Mars | `FFF3347/SQUADRON-Mission-Mars` | `23b79b98e4ad90044dfe89f6879a4b0c2344d544` |
+| LOWLIGHT — Worlds | `FFF3347/lowlight-worlds` | `d95f8ff71c9bf5b0660d7d05086745789c3d39c5` |
+| LOWLIGHT — Asteroid Belt 3D | `FFF3347/LOWLIGHT-ASTEROID-BELT-3D` | `6cdadc5661b3dbc61c0f484b7919be22ff25fc8b` |
+| PAU OVERDRIVE | `FFF3347/PAU-OVERDRIVE` | `40c3f98f910366a16873c876ff81246b3da565cf` |
+| TAILFIN | `FFF3347/tailfin` | `0da08db6c975de0ffaa9962b9ceeb9b9e03b9c0d` |
+| AZURE RUSH | `FFF3347/AZURE-RUSH` | `2b6dc05183b87ef7c7e868424a9b69834f03630e` |
+
+Les six dépôts sont publics à la date du contrôle. Le workflow SQUADRON récupère donc la source sans secret : toute ancienne mention du secret `SQUADRON_SOURCE_TOKEN` est obsolète.
+
+La cohérence des références de commits ne remplace pas un test de lancement en navigateur. Vérifier séparément le rendu réel de chaque jeu dans le lecteur GAME-DOCK, les interactions tactiles/manette, le cache hors connexion et la disponibilité HTTP de GitHub Pages après chaque publication.
