@@ -23,13 +23,13 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 ## 3. Cache et anciennes distributions
 
-Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` sont conservés provisoirement dans le dépôt comme instantanés historiques, mais ils ne sont plus référencés par les fiches PLAY, ne sont plus synchronisés et ne sont plus mis en cache. Ils pourront être supprimés lors d'un nettoyage distinct après vérification des éventuels liens historiques.
+Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` sont conservés provisoirement dans le dépôt comme instantanés historiques et fixtures QA, mais ils ne sont plus référencés par les fiches PLAY, ne sont plus synchronisés et ne sont plus mis en cache. Ils pourront être supprimés lors d'un nettoyage distinct après vérification des éventuels liens historiques.
 
 Le cache courant est `game-dock-v1.6.44`, avec marqueur `offline-ready-v1644`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
-Les workflows de synchronisation qui recopiaient les productions personnelles dans GAME-DOCK ont été supprimés. Chaque dépôt source gère désormais son propre build et son propre déploiement GitHub Pages. GAME-DOCK conserve uniquement les workflows nécessaires à ses contrôles et à sa publication.
+Les workflows de synchronisation qui recopiaient les productions personnelles dans GAME-DOCK ont été supprimés. Chaque dépôt source gère désormais son propre build et son propre déploiement GitHub Pages. GAME-DOCK conserve uniquement les workflows nécessaires à ses contrôles et à sa publication. Deux scripts de staging (`sync-pau-source.py` et `sync-azure-rush.py`) restent utilisés par le workflow QA pour préparer des fichiers temporaires de test ; ils ne modifient plus le catalogue, le Service Worker ou les fichiers de publication.
 
 ## 5. Fichiers importants
 
