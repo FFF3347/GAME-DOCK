@@ -25,7 +25,7 @@ if game.exists(): shutil.rmtree(game)
 shutil.copytree(dist,game)
 shutil.copyfile(license_file,game/"LICENSE")
 (game/"source-commit.txt").write_text(source_sha+"\n",encoding="utf-8")
-files=sorted(p.relative_to(root).as_posix() for p in game.rglob("*") if p.is_file() and p.name not in ("index.html","LICENSE","source-commit.txt","precache-manifest.json"))
+files=sorted(p.relative_to(root).as_posix() for p in game.rglob("*") if p.is_file() and p.name not in ("source-commit.txt","precache-manifest.json"))
 (game/"precache-manifest.json").write_text(json.dumps(files,separators=(",",":"))+"\n",encoding="utf-8")
 
 catalogue=root/"data/games.js"
@@ -52,7 +52,7 @@ parts=[int(x) for x in old_version.split(".")]
 services_path=root/"assets/services.js"
 services=services_path.read_text(encoding="utf-8")
 first_import=(not source_already_imported and "AZURE RUSH intégré à PLAY" in services)
-new_version=old_version if first_import else f"{parts[0]}.{parts[1]}.{parts[2]+1}"
+new_version=f"{parts[0]}.{parts[1]}.{parts[2]+1}"
 old_marker="offline-ready-v"+old_version.replace(".","")
 new_marker="offline-ready-v"+new_version.replace(".","")
 html=html.replace(old_version,new_version).replace('id="total">05','id="total">06')
@@ -66,7 +66,12 @@ sw_path.write_text(sw,encoding="utf-8")
 
 services=services.replace(old_version,new_version).replace(old_marker,new_marker)
 journal=f"<li><strong>V{new_version}</strong> — AZURE RUSH intégré à PLAY : build Three.js/Vite, synchronisation automatique depuis FFF3347/AZURE-RUSH et cache hors connexion.</li>"
-if "AZURE RUSH intégré à PLAY" not in services:
+if "AZURE RUSH intégré à PLAY" in services:
+    pos=services.index("AZURE RUSH intégré à PLAY")
+    start=services.rfind("<li>",0,pos)
+    end=services.index("</li>",pos)+5
+    services=services[:start]+journal+services[end:]
+else:
     services=services.replace(f"<li><strong>V{new_version}</strong>",journal+f"<li><strong>V{new_version}</strong>",1)
 services_path.write_text(services,encoding="utf-8")
 
