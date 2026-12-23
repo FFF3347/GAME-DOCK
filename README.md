@@ -86,3 +86,7 @@ PAU OVERDRIVE est importé automatiquement depuis FFF3347/PAU-OVERDRIVE (branche
 
 ## V1.6.21
 - EXPLORE : ajout de Swingverse (earthtojake), lien vers le jeu original et son dépôt MIT.
+
+
+## V1.6.28
+- Menus : ajout d'une ambiance Jazz lounge générative, sans fichier musical externe ni dépendance réseau. Activation volontaire via le bouton « Jazz » ; préférence conservée sur l'appareil. La musique s'interrompt pendant le lancement d'un jeu et reprend au retour au portail.
