@@ -6,7 +6,7 @@ on:
     paths:
       - '.github/workflows/sync-azure-rush.yml'
       - 'scripts/sync-azure-rush.py'
-  # Periodic polling keeps the portal aligned with the latest upstream main revision.
+  # A workflow-file push triggers an immediate import; periodic polling remains the safety net.
   schedule:
     - cron: "9,24,39,54 * * * *"
   workflow_dispatch:
