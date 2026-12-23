@@ -166,10 +166,10 @@ La cohérence des références de commits ne remplace pas un test de lancement e
 
 ## 11. Validation QA — 23 décembre 2026
 
-Le workflow Chromium [51348136317](https://github.com/FFF3347/GAME-DOCK/actions/runs/51348136317) a terminé avec succès. Les tests de services, profils, tactile, modèle PAU, lancement des trois jeux testés, navigation mobile et préparation hors connexion sont verts.
+Le workflow Chromium [51348961456](https://github.com/FFF3347/GAME-DOCK/actions/runs/51348961456) a terminé avec succès. Les tests de services, profils, tactile, modèle PAU, lancement des trois jeux testés, navigation mobile et préparation hors connexion sont verts.
 
 Deux corrections ont été apportées après les premiers tests :
 - le contrôle OFFLINE vérifie désormais le cache et le marqueur de la même version que `sw.js` ;
 - les URL de captures sont calculées depuis l'URL de `assets/app.js`, ce qui évite les chemins doublés `/assets/assets/...`.
 
-La version préparée est **V1.6.40**. À chaque changement de version, garder synchronisés : pied de page/version, paramètres de ressources, nom du cache, marqueur offline et contrôle `offlineReady()`. Les tests TAILFIN et AZURE RUSH couvrent les manifestes et fichiers d'entrée, mais pas encore un lancement interactif automatisé de ces deux jeux.
+La version **V1.6.40** est publiée sur GitHub Pages (déploiement réussi, run 51349040629). À chaque changement de version, garder synchronisés : pied de page/version, paramètres de ressources, nom du cache, marqueur offline et contrôle `offlineReady()`. Les tests TAILFIN et AZURE RUSH couvrent les manifestes et fichiers d'entrée, mais pas encore un lancement interactif automatisé de ces deux jeux.
