@@ -56,7 +56,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   await page.locator('#service-content [data-play]').first().click();assert(await page.locator('#player').evaluate(e=>e.open));await page.locator('#close').click();
   await go('arena');assert.equal(await page.locator('.challenge').count(),4);await page.locator('#record-squadron-mission-mars').fill('750');await page.locator('[data-record=squadron-mission-mars] button[type=submit]').click();assert.match(await page.locator('.record').first().innerText(),/750/);
   await page.locator('#record-squadron-mission-mars').fill('100');await page.locator('[data-record=squadron-mission-mars] button[type=submit]').click();assert.match(await page.locator('.record').first().innerText(),/750/);
-  await go('studio');assert.equal(await page.locator('#service-content a[href*="github.com/FFF3347/"]').count(),6);assert.match(await page.locator('.service-stats').innerText(),/2/);
+  await go('studio');assert.equal(await page.locator('#service-content a[href*="github.com/FFF3347/"]:not([href$="/GAME-DOCK"])').count(),6);assert.equal(await page.locator('#service-content a[href="https://github.com/FFF3347/GAME-DOCK"]').count(),1);assert.match(await page.locator('.service-stats').innerText(),/2/);
   const exported=page.waitForEvent('download');await page.locator('#export-data').click();assert.equal((await exported).suggestedFilename(),'game-dock-donnees.json');
   await go('offline');assert.equal(await page.locator('#service-content a[download]').count(),10);
   const download=page.waitForEvent('download');await page.locator('#service-content a[download]').first().click();assert.equal((await download).suggestedFilename(),'squadron-mission-mars.html');
