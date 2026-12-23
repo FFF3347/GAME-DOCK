@@ -1,4 +1,5 @@
 name: Sync AZURE RUSH source
+# The push trigger below allows immediate import after an integration merge.
 on:
   push:
     branches: [main]
