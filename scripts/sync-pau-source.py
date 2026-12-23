@@ -53,6 +53,7 @@ shutil.copyfile(source_adventure, game_dir / "adventure.js")
 # Keep the upstream scoped worker unchanged; the parent GAME-DOCK cache
 # already precaches the large OSM datasets once for the whole portal.
 game_sw = source_sw.read_text(encoding="utf-8")
+(game_dir / "sw.js").write_text(game_sw, encoding="utf-8")
 
 data_dir = game_dir / "data"
 (data_dir / "territories").mkdir(parents=True, exist_ok=True)
