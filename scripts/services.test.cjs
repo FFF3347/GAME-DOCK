@@ -28,6 +28,7 @@ assert(own.every(g=>g.play.startsWith('https://fff3347.github.io/')));
 const app=fs.readFileSync('assets/app.js','utf8');
 assert.match(app,/target="_blank" rel="noopener noreferrer" href="\'\+g\.play\+/);
 assert.match(app,/g\.externalPlay/);
+assert(app.includes('data-fav=\"\'+g.id+\'\"'),'external PLAY cards must support favorites');
 assert(app.indexOf('const f=games.find')<app.indexOf("$('#featured').hidden="),'featured state must be computed after the selected game');
 const sw=fs.readFileSync('sw.js','utf8');
 for(const id of expected)assert(!sw.includes('games/'+id+'/'), 'Production still cached: '+id);
