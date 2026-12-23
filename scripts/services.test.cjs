@@ -11,4 +11,9 @@ assert(m.record(d,'b','0'));assert(m.note(d,'a','   observation  '));assert.equa
 assert(m.save(storage,d));assert.deepEqual(m.read(storage),d);assert(m.note(d,'a',''));assert.equal(d.notes.a,undefined);
 assert.equal(m.note(d,'a','x'.repeat(1001)),false);
 storage.v='{broken';assert.deepEqual(m.read(storage),m.empty());assert.equal(m.save({setItem(){throw Error()}},d),false);
+const fs=require('node:fs');
+const shell=fs.readFileSync('index.html','utf8');
+assert.match(shell,/<iframe[^>]*id="frame"[^>]*allow="webgpu; fullscreen; autoplay; gamepad"/);
+assert.match(shell,/games\/'\+g\.id\+'\/index\.html/);
+console.log('PASS GAME-DOCK delegates WebGPU to embedded game frames');
 console.log('PASS service model validation, personal stats and persistence');
