@@ -3,7 +3,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
 (async()=>{
  const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
  try{
-  const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>console.log('PAGE CONSOLE',m.type(),m.text()));page.context().on('serviceworker',worker=>{worker.on('console',m=>console.log('SERVICE WORKER CONSOLE',m.type(),m.text()));worker.on('error',e=>console.error('SERVICE WORKER ERROR',e.message))});
   // Keep the smoke deterministic: local OSM roads/buildings are real fixtures;
   // optional remote IGN/Overpass/Enedis overlays are not part of this test.
   await page.route('https://**/*',async route=>{
