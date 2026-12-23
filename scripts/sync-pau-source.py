@@ -50,19 +50,10 @@ shutil.copyfile(source_index, game_dir / "index.html")
 (game_dir / "js").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(source_main, game_dir / "js/main.js")
 shutil.copyfile(source_adventure, game_dir / "adventure.js")
-# The source service worker already precaches the manifest and core scripts.
-# Add the two local OSM datasets so a first offline launch can load Pau without
-# waiting for a network request or the IndexedDB map snapshot.
+# Keep the upstream scoped worker unchanged; the parent GAME-DOCK cache
+# already precaches the large OSM datasets once for the whole portal.
 game_sw = source_sw.read_text(encoding="utf-8")
-if "./data/pau-touyas-osm.json" not in game_sw or "./data/pau-buildings-osm.json" not in game_sw:
-    match = re.search(r"const APP_FILES=\[(.*?)\];", game_sw, re.S)
-    assert match, "Cannot find PAU Service Worker precache list"
-    app_files = match.group(1)
-    for asset in ("./data/pau-touyas-osm.json", "./data/pau-buildings-osm.json"):
-        if asset not in app_files:
-            app_files += ",\"" + asset + "\""
-    game_sw = game_sw[:match.start(1)] + app_files + game_sw[match.end(1):]
-(game_dir / "sw.js").write_text(game_sw, encoding="utf-8")
+
 data_dir = game_dir / "data"
 (data_dir / "territories").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(source_manifest, data_dir / "territories/pau.json")
