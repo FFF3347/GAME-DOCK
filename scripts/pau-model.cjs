@@ -33,7 +33,6 @@ for(const asset of ['./index.html','./js/main.js','./adventure.js','./data/terri
 }
 const rootSw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 for(const asset of ['games/pau-overdrive/js/main.js','games/pau-overdrive/adventure.js','games/pau-overdrive/sw.js','games/pau-overdrive/data/territories/pau.json','games/pau-overdrive/data/pau-touyas-osm.json','games/pau-overdrive/data/pau-buildings-osm.json']){
-  assert(rootSw.includes(asset),`GAME-DOCK root offline cache is missing ${asset}`);
-  assert.equal(rootSw.split(asset).length-1,1,`GAME-DOCK root offline cache must list ${asset} exactly once`);
+  assert(!rootSw.includes(asset),`GAME-DOCK must not cache external PAU production asset ${asset}`);
 }
-console.log('PASS PAU territory manifest, runtime modules, source marker and offline precache');
+console.log('PASS PAU territory manifest, runtime modules and source-owned offline worker; GAME-DOCK excludes PAU assets');
