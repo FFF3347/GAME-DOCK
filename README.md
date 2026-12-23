@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.40
+# GAME-DOCK — V1.6.41
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -55,7 +55,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Services du portail
 
 - **PLAY** : catalogue, favoris, historique, filtres et lecteur intégré.
-- **EXPLORE** : sélection de projets externes, proposés par liens uniquement.
+- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; destinations revues, avec correction du lien BLACK RAIN / REQUIEM.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
