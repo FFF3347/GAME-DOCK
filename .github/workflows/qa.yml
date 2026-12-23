@@ -1,5 +1,6 @@
 name: GAME-DOCK smoke and captures
 # Changes to this QA workflow trigger a fresh portal smoke and browser capture run.
+# Re-run requested after importing the latest PAU OVERDRIVE source.
 # Run browser smoke after local OSM data assets are repackaged into GAME-DOCK.
 on:
   pull_request:
