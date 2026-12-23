@@ -213,7 +213,7 @@ if(state==='victory'){
 }
 const count=verts.length;if(vertexStaging.length<count){vertexStaging=new Float32Array(Math.ceil(count*1.3));gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,vertexStaging.byteLength,gl.DYNAMIC_DRAW)}vertexStaging.set(verts);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferSubData(gl.ARRAY_BUFFER,0,vertexStaging.subarray(0,count));gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(aColor,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(aMat,1,gl.FLOAT,false,28,24);const cameraX=state==='victory'?0:camX+(rumble?Math.sin(total*110)*rumble*.1:0),cameraY=state==='victory'?0:camY;gl.uniform3f(uCam,cameraX,cameraY,11);const cross=$('cross');if(state==='playing'||state==='paused'){const d=11-player.z;cross.style.left=(50+(player.x-cameraX)*1.65/(2*d)*100)+'%';cross.style.top=(50-(player.y-cameraY)*1.65*(W/H)/(2*d)*100)+'%';}gl.uniform1f(uAspect,W/H);gl.uniform3f(uFog,...(PLANETS[level]?.fog||PLANETS[1].fog));gl.uniform1f(uScroll,distance);gl.uniform1f(uLight,1);gl.clearColor(...(PLANETS[level]?.bg||PLANETS[1].bg));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,tris*3)}
 // Web Audio instruments and self-contained arcade soundtrack. All audio starts from a user gesture.
-let ac,master,musicBus,musicClock=0,beat=0,audioError="";
+let ac,master,musicBus,musicNextAt=0,beat=0,audioError="";
 const audioStatus=document.getElementById('audioStatus'),audioButton=document.getElementById('audioButton');
 function audioLabel(){if(!audioStatus)return;audioStatus.textContent=audioError?'SON : ERREUR':muted?'SON : OFF':!ac?'SON : PRÊT':ac.state==='running'?'SON : ON':'SON : BLOQUÉ';audioStatus.title=audioError||(!ac?'Démarre la mission ou clique sur TEST / SON':'État audio : '+ac.state)}
 function audioInit(){
@@ -248,11 +248,11 @@ function sfx(k){if(!ac||muted)return;switch(k){
  case'alarm':for(let i=0;i<4;i++)tone(i%2?420:660,.19,.1,'square',i*.23);break;
  }}
 function audioWin(ok){if(!ac)return;for(let i=0;i<7;i++)tone((ok?[220,277,330,440,554,660,880]:[440,370,311,220,185,146,110])[i],.38,.13,'triangle',i*.15)}
-function audioStop(){musicClock=0}
+function audioStop(){musicNextAt=0}
 function audioStep(dt,isBoss,boosted){
  if(!ac||muted||ac.state!=='running'||state!=='playing')return;
- musicClock-=dt;if(musicClock>0)return;
- musicClock=isBoss?.18:.255;
+ const now=ac.currentTime;if(now<musicNextAt)return;
+ musicNextAt=now+(isBoss?.18:.255);
  const sequence=[0,3,7,10,7,3,5,12,0,5,8,12,15,12,8,5],n=sequence[beat%sequence.length];
  const root=isBoss?(level===2?123.47:110):(level===2?164.81:146.83),lead=root*Math.pow(2,n/12);
  tone(lead*2,.23,isBoss?.13:.11,'sawtooth',0,musicBus);
@@ -260,7 +260,6 @@ function audioStep(dt,isBoss,boosted){
  if(beat%4===0){tone(root*.5,.52,.18,'sawtooth',0,musicBus,.72);tone(root*1.5,.8,.095,'sine',0,musicBus)}
  if(beat%2===0)tone(isBoss?97:115,.11,.105,'triangle',0,musicBus,.57);
  if(isBoss&&beat%3===0)tone(220,.12,.11,'square',0,musicBus,.63);
- if(boosted&&beat%3===0)tone(320,.09,.08,'square',0,musicBus,.63);
  beat++;
 }
 audioButton.addEventListener('click',()=>{
@@ -268,7 +267,7 @@ audioButton.addEventListener('click',()=>{
  audioInit();
  if(master&&ac)master.gain.setTargetAtTime(.66,ac.currentTime,.02);
  // audible test cue played directly after a deliberate user action
- const play=()=>{if(ac&&ac.state==='running'){tone(440,.18,.22,'sine',0,master);tone(660,.22,.19,'triangle',.18,master);musicClock=0;audioLabel()}else audioLabel()};
+ const play=()=>{if(ac&&ac.state==='running'){tone(440,.18,.22,'sine',0,master);tone(660,.22,.19,'triangle',.18,master);musicNextAt=0;audioLabel()}else audioLabel()};
  if(ac&&ac.state==='running')play();else if(ac){ac.resume().then(play).catch(e=>{audioError=String(e);audioLabel()})}
 });
 audioLabel();
