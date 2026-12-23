@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 23 décembre 2026  
+Dernière révision : 23 décembre 2026 — V1.6.45  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -25,7 +25,7 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` sont conservés provisoirement dans le dépôt comme instantanés historiques et fixtures QA, mais ils ne sont plus référencés par les fiches PLAY, ne sont plus synchronisés et ne sont plus mis en cache. Ils pourront être supprimés lors d'un nettoyage distinct après vérification des éventuels liens historiques.
 
-Le cache courant est `game-dock-v1.6.44`, avec marqueur `offline-ready-v1644`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
+Le cache courant est `game-dock-v1.6.45`, avec marqueur `offline-ready-v1645`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
