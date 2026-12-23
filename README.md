@@ -95,4 +95,11 @@ PAU OVERDRIVE est importé automatiquement depuis FFF3347/PAU-OVERDRIVE (branche
 
 
 ## Synchronisation automatique des jeux PLAY
-SQUADRON — Mission Mars, LOWLIGHT — Worlds et LOWLIGHT — Asteroid Belt 3D sont synchronisés depuis leurs dépôts source (branche main) toutes les 15 minutes et à la demande via GitHub Actions. Chaque import vérifie le commit source, copie le HTML autonome et sa licence MIT, puis renouvelle la version du portail et le cache hors connexion. Les commits importés sont conservés dans `games/<jeu>/source-commit.txt`. SQUADRON étant privé, le workflow nécessite le secret GitHub `SQUADRON_SOURCE_TOKEN` (accès Contents: read) dans GAME-DOCK ; les deux dépôts LOWLIGHT publics sont synchronisés sans secret.
+SQUADRON — Mission Mars, LOWLIGHT — Worlds et LOWLIGHT — Asteroid Belt 3D sont synchronisés depuis leurs dépôts source (branche main) toutes les 15 minutes et à la demande via GitHub Actions. Chaque import vérifie le commit source, copie le HTML autonome et sa licence MIT, puis renouvelle la version du portail et le cache hors connexion. Les commits importés sont conservés dans `games/<jeu>/source-commit.txt`. Les six dépôts sources sont publics au 23 décembre 2026 : les workflows de synchronisation n'ont donc pas besoin de secret d'accès.
+
+
+## Contrôle de cohérence — 23 décembre 2026
+
+- Les six distributions PLAY ont été comparées à la tête de leur dépôt source : les six marqueurs `source-commit.txt` correspondent aux derniers commits observés.
+- Les workflows surveillent les six sources ; les synchronisations sont déclenchables manuellement depuis GitHub Actions.
+- Le détail des commits vérifiés, des règles d'import et des limites de validation est conservé dans [le rapport d'audit](docs/AUDIT-2026-12-23.md).
