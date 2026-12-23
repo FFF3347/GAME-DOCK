@@ -34,6 +34,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Checkout PAU OVERDRIVE source
+        uses: actions/checkout@v4
+        with:
+          repository: FFF3347/PAU-OVERDRIVE
+          ref: main
+          path: _sources/pau-overdrive
+          persist-credentials: false
+      - name: Prepare PAU OVERDRIVE distribution for portal smoke
+        run: python3 scripts/sync-pau-source.py _sources/pau-overdrive "$(git -C _sources/pau-overdrive rev-parse HEAD)"
       - name: Checkout AZURE RUSH source
         uses: actions/checkout@v4
         with:
