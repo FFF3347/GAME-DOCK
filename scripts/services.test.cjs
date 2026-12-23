@@ -26,7 +26,7 @@ const expected=['squadron-mission-mars','lowlight-worlds','lowlight-asteroid-bel
 assert.deepEqual(own.map(g=>g.id).sort(),expected);
 assert(own.every(g=>g.play.startsWith('https://fff3347.github.io/')));
 const app=fs.readFileSync('assets/app.js','utf8');
-assert.match(app,/target="_blank" rel="noopener noreferrer" href="\'+g\.play/);
+assert.match(app,/target="_blank" rel="noopener noreferrer" href="\'\+g\.play\+/);
 assert.match(app,/g\.externalPlay/);
 const sw=fs.readFileSync('sw.js','utf8');
 for(const id of expected)assert(!sw.includes('games/'+id+'/'), 'Production still cached: '+id);
