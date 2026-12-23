@@ -10,6 +10,10 @@ game_dir = root / "games/pau-overdrive"
 game_dir.mkdir(parents=True, exist_ok=True)
 marker_file = game_dir / "source-commit.txt"
 required_pau_assets = (
+    "games/pau-overdrive/js/main.js",
+    "games/pau-overdrive/adventure.js",
+    "games/pau-overdrive/sw.js",
+    "games/pau-overdrive/data/territories/pau.json",
     "games/pau-overdrive/data/pau-touyas-osm.json",
     "games/pau-overdrive/data/pau-buildings-osm.json",
 )
@@ -23,54 +27,41 @@ if marker_file.exists() and marker_file.read_text().strip() == source_sha and re
     sys.exit(0)
 
 source_index = source / "index.html"
-source_map = source / "data/pau-map.json"
+source_main = source / "js/main.js"
+source_adventure = source / "adventure.js"
+source_sw = source / "sw.js"
+source_manifest = source / "data/territories/pau.json"
 source_roads = source / "data/pau-touyas-osm.json"
 source_buildings = source / "data/pau-buildings-osm.json"
-assert all(path.is_file() for path in (source_index, source_map, source_roads, source_buildings)), "PAU source is missing index.html or a required OSM data file"
-source_html = source_index.read_text(encoding="utf-8")
-map_text = source_map.read_text(encoding="utf-8")
-map_data = json.loads(map_text)
+assert all(path.is_file() for path in (source_index, source_main, source_adventure, source_sw, source_manifest, source_roads, source_buildings)), "PAU source is missing a required runtime file"
+manifest = json.loads(source_manifest.read_text(encoding="utf-8"))
 roads_data = json.loads(source_roads.read_text(encoding="utf-8"))
 buildings_data = json.loads(source_buildings.read_text(encoding="utf-8"))
-assert map_data.get("name") == "Pau, France" and map_data.get("license") == "ODbL 1.0", "Unexpected OSM map metadata"
-assert len(map_data.get("data", {}).get("elements", [])) > 500, "OSM snapshot is incomplete"
+assert manifest.get("schemaVersion") == 1 and manifest.get("id") == "pau", "Unexpected PAU territory manifest"
+assert manifest.get("data", {}).get("roads") == "./data/pau-touyas-osm.json", "PAU manifest road dataset path is invalid"
+assert manifest.get("data", {}).get("buildings") == "./data/pau-buildings-osm.json", "PAU manifest building dataset path is invalid"
+assert len(manifest.get("bounds", {})) == 4 and manifest.get("center", {}).get("latitude") is not None, "PAU territory manifest is incomplete"
 assert "ODbL" in roads_data.get("copyright", "") and len(roads_data.get("elements", [])) > 1000, "PAU road network snapshot is incomplete or missing its ODbL attribution"
 building_elements = buildings_data.get("elements", [])
 assert "ODbL" in buildings_data.get("copyright", "") and len(building_elements) > 1000, "PAU buildings snapshot is incomplete or missing its ODbL attribution"
 assert sum(1 for item in building_elements if item.get("tags", {}).get("building") and len(item.get("geometry", [])) >= 4) > 200, "PAU buildings snapshot contains too few building footprints"
-# Validate that the source game's embedded offline map is the same snapshot as its data file.
-prefix = "const EMBEDDED_MAP="
-assert source_html.count(prefix) == 1, "Unexpected PAU embedded map declaration"
-pos = source_html.index(prefix) + len(prefix)
-while source_html[pos].isspace(): pos += 1
-assert source_html[pos] == "{", "PAU source does not contain a standalone embedded map"
-start, depth, in_string, escaped = pos, 0, False, False
-for i in range(pos, len(source_html)):
-    ch = source_html[i]
-    if in_string:
-        if escaped: escaped = False
-        elif ch == "\\": escaped = True
-        elif ch == '"': in_string = False
-    else:
-        if ch == '"': in_string = True
-        elif ch == "{": depth += 1
-        elif ch == "}":
-            depth -= 1
-            if depth == 0:
-                embedded = json.loads(source_html[start:i + 1])
-                break
-else:
-    raise AssertionError("Could not parse PAU embedded map")
-assert embedded == map_data, "Embedded game map differs from data/pau-map.json"
 
 shutil.copyfile(source_index, game_dir / "index.html")
-# The small bootstrap snapshot is embedded in HTML. The expanded local road and
-# building datasets are fetched at runtime and must ship with the standalone game.
+(game_dir / "js").mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source_main, game_dir / "js/main.js")
+shutil.copyfile(source_adventure, game_dir / "adventure.js")
+# Keep the upstream scoped worker unchanged; the parent GAME-DOCK cache
+# already precaches the large OSM datasets once for the whole portal.
+game_sw = source_sw.read_text(encoding="utf-8")
+(game_dir / "sw.js").write_text(game_sw, encoding="utf-8")
+
 data_dir = game_dir / "data"
-data_dir.mkdir(parents=True, exist_ok=True)
+(data_dir / "territories").mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source_manifest, data_dir / "territories/pau.json")
 shutil.copyfile(source_roads, data_dir / "pau-touyas-osm.json")
 shutil.copyfile(source_buildings, data_dir / "pau-buildings-osm.json")
-# Keep the bootstrap source JSON only for import-time validation.
+# The previous distribution embedded a large bootstrap map in its HTML. The
+# current source uses the versioned territory manifest instead.
 redundant_map = game_dir / "pau-map.json"
 if redundant_map.exists():
     redundant_map.unlink()

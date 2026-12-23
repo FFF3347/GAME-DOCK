@@ -1,10 +1,12 @@
 name: Sync AZURE RUSH source
+# The push trigger below allows immediate import after an integration merge.
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/sync-azure-rush.yml'
       - 'scripts/sync-azure-rush.py'
+  # Periodic polling keeps the portal aligned with the latest upstream main revision.
   schedule:
     - cron: "9,24,39,54 * * * *"
   workflow_dispatch:
