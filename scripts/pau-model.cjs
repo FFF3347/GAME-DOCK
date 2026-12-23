@@ -32,7 +32,12 @@ for(const asset of ['./index.html','./js/main.js','./adventure.js','./data/terri
   assert(fs.readFileSync(path.join(game,asset.slice(2))).length>0,`Empty PAU runtime asset: ${asset}`);
 }
 const rootSw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const filesStart=rootSw.indexOf('const FILES=[');
+const filesEnd=rootSw.indexOf('];',filesStart)+2;
+assert(filesStart>=0&&filesEnd>filesStart,'GAME-DOCK root Service Worker FILES array is missing');
+const rootFiles=rootSw.slice(filesStart,filesEnd);
 for(const asset of ['games/pau-overdrive/js/main.js','games/pau-overdrive/adventure.js','games/pau-overdrive/sw.js','games/pau-overdrive/data/territories/pau.json','games/pau-overdrive/data/pau-touyas-osm.json','games/pau-overdrive/data/pau-buildings-osm.json']){
-  assert(rootSw.includes(asset),`GAME-DOCK root offline cache is missing ${asset}`);
+  assert(rootFiles.includes(asset),`GAME-DOCK root offline cache is missing ${asset}`);
+  assert.equal(rootFiles.split(asset).length-1,1,`GAME-DOCK root offline cache must contain ${asset} exactly once`);
 }
 console.log('PASS PAU territory manifest, runtime modules, source marker and offline precache');
