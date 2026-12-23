@@ -47,6 +47,7 @@ assert "ODbL" in buildings_data.get("copyright", "") and len(building_elements) 
 assert sum(1 for item in building_elements if item.get("tags", {}).get("building") and len(item.get("geometry", [])) >= 4) > 200, "PAU buildings snapshot contains too few building footprints"
 
 shutil.copyfile(source_index, game_dir / "index.html")
+(game_dir / "js").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(source_main, game_dir / "js/main.js")
 shutil.copyfile(source_adventure, game_dir / "adventure.js")
 # The source service worker already precaches the manifest and core scripts.
@@ -54,7 +55,7 @@ shutil.copyfile(source_adventure, game_dir / "adventure.js")
 # waiting for a network request or the IndexedDB map snapshot.
 game_sw = source_sw.read_text(encoding="utf-8")
 if "./data/pau-touyas-osm.json" not in game_sw or "./data/pau-buildings-osm.json" not in game_sw:
-    match = re.search(r"const APP_FILES=\\[(.*?)\\];", game_sw, re.S)
+    match = re.search(r"const APP_FILES=\[(.*?)\];", game_sw, re.S)
     assert match, "Cannot find PAU Service Worker precache list"
     app_files = match.group(1)
     for asset in ("./data/pau-touyas-osm.json", "./data/pau-buildings-osm.json"):
