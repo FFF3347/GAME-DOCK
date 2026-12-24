@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.46
+# GAME-DOCK — V1.6.52
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -36,8 +36,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 - `index.html` : coque du portail.
 - `assets/` : styles, scripts, identité visuelle et captures validées.
 - `data/games.js` : catalogue PLAY et projets externes.
-- `games/<id>/` : anciens instantanés conservés provisoirement ; ils ne sont plus lancés ni mis en cache par PLAY.
-- `scripts/` : tests et scénarios navigateur.
+- `scripts/` : tests, scénarios navigateur et script de release (`release.py`).
 - `.github/workflows/` : contrôles qualité et publication du portail.
 - `docs/` : documentation d'architecture et d'exploitation.
 
@@ -97,3 +96,9 @@ Les licences des jeux restent dans leurs dépôts sources respectifs. Les donné
 - PLAY : les six productions personnelles ouvrent leur site GitHub Pages dans un nouvel onglet.
 - Cache : retrait des instantanés TAILFIN, AZURE RUSH et PAU OVERDRIVE du précache du portail ; aucune distribution personnelle n'est désormais chargée dans le lecteur.
 - Maintenance : suppression des workflows et scripts qui recopiaient automatiquement les productions dans GAME-DOCK.
+
+## V1.6.52
+
+- Maintenance : suppression des anciens instantanés `games/` (43 Mo) et des scripts/workflows de synchronisation devenus morts ; PLAY reste en liens directs vers les sites sources.
+- Version : source unique via `python3 scripts/release.py X.Y.Z` (index, Service Worker, marqueur offline, README, documentation).
+- QA : contrôle hebdomadaire des liens externes EXPLORE/PLAY.
