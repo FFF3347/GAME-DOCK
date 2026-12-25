@@ -5,8 +5,9 @@ Usage: python3 scripts/release.py 1.6.53
 
 Updates index.html (asset query strings + footer), sw.js (cache name,
 precache query strings, offline marker), assets/services.js (offline
-cache name + marker), README.md (title) and docs/REPOSITORY.md
-(revision + cache). Prints every file changed; review, then commit.
+cache name + marker), README.md (title), docs/REPOSITORY.md
+(revision + cache) and scripts/smoke.cjs (footer version assertion).
+Prints every file changed; review, then commit.
 """
 import pathlib
 import re
@@ -56,6 +57,9 @@ def main():
         (rf"— V{VERSION_RE}", "— V{v}"),
         (rf"game-dock-v{VERSION_RE}", "game-dock-v{v}"),
         (r"offline-ready-v\d+", "offline-ready-v{m}"),
+    ], version, marker)
+    bump("scripts/smoke.cjs", [
+        (r"/V\d+\\.\d+\\.\d+/", "/V" + version.replace(".", r"\.") + "/"),
     ], version, marker)
     print("Done. Add a changelog entry in README.md, then commit.")
 

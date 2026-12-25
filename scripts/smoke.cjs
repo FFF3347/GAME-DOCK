@@ -7,7 +7,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   const page=await browser.newPage({viewport:{width:1280,height:720}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.locator('.external-play-card').first().waitFor();
   assert.equal(await page.locator('.external-play-card').count(),6);
-  assert.equal(await page.locator('#featured').isHidden(),true);
+  assert.equal(await page.locator('#featured').isVisible(),true);
   const expected={
    'squadron-mission-mars':'https://fff3347.github.io/SQUADRON-Mission-Mars/',
    'lowlight-worlds':'https://fff3347.github.io/lowlight-worlds/',
@@ -20,14 +20,14 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(await page.locator('button[data-play]').count(),0);
   assert.equal(await page.locator('button[data-fav="azure-rush"]').count(),1);
   await page.locator('#ambience-toggle').click();assert.equal(await page.locator('#ambience-toggle').getAttribute('aria-pressed'),'true');await page.locator('#ambience-toggle').click();
-  assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);assert.match(await page.locator('footer').innerText(),/V1\.6\.44/);
+  assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);assert.match(await page.locator('footer').innerText(),/V1\.6\.52/);
   await page.locator('[data-fav="azure-rush"]').click();await page.locator('[data-fav="tailfin"]').click();await page.locator('[data-view=favorites]').click();assert.equal(await page.locator('.external-play-card').count(),2);await page.locator('[data-fav="tailfin"]').click();assert.equal(await page.locator('.external-play-card').count(),1);await page.locator('[data-view=all]').click();await page.locator('#search').fill('asteroid');assert.equal(await page.locator('.external-play-card').count(),1);await page.locator('#search').fill('');
   await page.locator('#tv').click();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('tv')),true);await page.locator('#tv').click();
   await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   const go=async name=>{await page.locator('button[data-service='+name+']').click();assert.equal(await page.locator('body').getAttribute('data-service'),name)};
   await page.setViewportSize({width:1280,height:720});await go('discover');assert(await page.locator('[data-external]').count()>=1);assert.equal(await page.locator('[data-external=tailfin]').count(),0);
   await go('lab');assert.equal(await page.locator('[data-note]').count(),0);assert.match(await page.locator('#service-content').innerText(),/Retrouve les six jeux dans PLAY/);
-  await go('kids');assert.equal(await page.locator('#service-content [data-play]').count(),0);assert.match(await page.locator('.service-notice').innerText(),/sites d’origine/);
+  await go('kids');assert.equal(await page.locator('#service-content [data-play]').count(),0);assert.match(await page.locator('.service-notice').innerText(),/sites externes/);
   await go('arena');assert.equal(await page.locator('.challenge').count(),0);assert.match(await page.locator('#service-content').innerText(),/ne collecte aucun score/);
   await go('studio');assert.equal(await page.locator('#service-content a[href*="github.com/FFF3347/"]').count(),7);assert.equal(await page.locator('#service-content a[target="_blank"][rel="noopener noreferrer"]').count(),6);
   const exported=page.waitForEvent('download');await page.locator('#export-data').click();assert.equal((await exported).suggestedFilename(),'game-dock-donnees.json');
