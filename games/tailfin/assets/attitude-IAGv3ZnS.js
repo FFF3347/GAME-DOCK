@@ -1,1 +1,0 @@
-function e(e,t,n,r){return e*r/(t*n)}function t(){let e=NaN,t=NaN;return n=>{let r=n.rollDeg!==e||n.pitchDeg!==t;return e=n.rollDeg,t=n.pitchDeg,r}}export{t as n,e as t};
