@@ -59,4 +59,4 @@ Le workflow QA ajoute les tests Chromium. Le test `services.test.cjs` vérifie l
 
 ## 7. Licences et sécurité
 
-Les licences et crédits restent dans les dépôts sources de chaque jeu. Ne jamais intégrer de clé API, token ou donnée personnelle dans le portail public. PAU OVERDRIVE conserve ses attributions cartographiques OpenStreetMap sur son site source.
+Le portail GAME-DOCK est sous licence MIT (`LICENSE` à la racine). Les licences et crédits des jeux restent dans leurs dépôts sources respectifs. Ne jamais intégrer de clé API, token ou donnée personnelle dans le portail public. PAU OVERDRIVE conserve ses attributions cartographiques OpenStreetMap sur son site source.

@@ -68,7 +68,7 @@ EXPLORE regroupe les productions tierces, dont SORPASSO (ordinateur de bureau un
 
 ## Licence et attribution
 
-Les licences des jeux restent dans leurs dépôts sources respectifs. Les données cartographiques de PAU OVERDRIVE conservent leur attribution OpenStreetMap et leur licence ODbL. Les crédits complémentaires sont accessibles depuis le portail.
+Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licences des jeux restent dans leurs dépôts sources respectifs. Les données cartographiques de PAU OVERDRIVE conservent leur attribution OpenStreetMap et leur licence ODbL. Les crédits complémentaires sont accessibles depuis le portail.
 
 
 
@@ -102,3 +102,4 @@ Les licences des jeux restent dans leurs dépôts sources respectifs. Les donné
 - Maintenance : suppression des anciens instantanés `games/` (43 Mo) et des scripts/workflows de synchronisation devenus morts ; PLAY reste en liens directs vers les sites sources.
 - Version : source unique via `python3 scripts/release.py X.Y.Z` (index, Service Worker, marqueur offline, README, documentation).
 - QA : contrôle hebdomadaire des liens externes EXPLORE/PLAY.
+- Licence : portail sous MIT ; retrait du lien EXPLORE ERS — REQUIEM, destination morte.
