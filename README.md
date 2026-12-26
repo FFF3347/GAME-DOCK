@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.54
+# GAME-DOCK — V1.6.55
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -43,7 +43,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Services du portail
 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
-- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53) et Super Dario — The Crown Conduit (V1.6.54, PR brouillon n°20). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus.
+- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) et BLAZE ZERO (V1.6.55). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus ; page publique BLAZE ZERO vérifiée le même jour.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
@@ -120,3 +120,7 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 
 - EXPLORE : ajout de Super Dario — The Crown Conduit (ChetasLua), plateformer 3D complet en un seul fichier HTML sans ressource externe, promu comme « Super Mario 3D par 6.3 Astra » ; fan game non officiel, lien externe uniquement, aucune licence de réutilisation, aucun asset copié.
 - QA : contrôle des liens du catalogue le 26 décembre 2026 (`python3 scripts/check-links.py`) : 41 URL externes, toutes en HTTP 200, dont le jeu et le dépôt Super Dario ; aucun lien mort. PR brouillon n°20 empilée sur les PR n°18 et n°19, fusion dans cet ordre seulement après validation iPhone.
+
+## V1.6.55
+
+- EXPLORE : ajout de BLAZE ZERO (Chapter01), course arcade 3D en machines hover, 5 circuits et 49 machines, boost de sortie de virage, fantôme du meilleur tour et pratique par segments ; lien externe uniquement vers la page publique itch.io, aucune licence de réutilisation identifiée, aucun asset copié.
