@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 26 décembre 2026 — V1.6.56 (Mud Wheels en EXPLORE)  
+Dernière révision : 26 décembre 2026 — V1.6.57 (Rain Stage VIII — Apex Trails en EXPLORE)  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -25,7 +25,7 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` ont été supprimés lors du nettoyage V1.6.52 : plus aucun instantané de jeu n'est hébergé ni publié par GAME-DOCK.
 
-Le cache courant est `game-dock-v1.6.56`, avec marqueur `offline-ready-v1656`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
+Le cache courant est `game-dock-v1.6.57`, avec marqueur `offline-ready-v1657`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
@@ -63,7 +63,7 @@ Le workflow QA ajoute les tests Chromium. Le test `services.test.cjs` vérifie l
 
 ## 6bis. EXPLORE et fiches externes
 
-EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) BLAZE ZERO (V1.6.55, Chapter01, page publique https://chapter01.itch.io/blaze-zero ; ne jamais publier de lien personnel de type email2game) et Mud Wheels (V1.6.56, alibaisuak, https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée). Le test doit afficher le marqueur V1.6.56 et la fiche Mud Wheels en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
+EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) BLAZE ZERO (V1.6.55, Chapter01, page publique https://chapter01.itch.io/blaze-zero ; ne jamais publier de lien personnel de type email2game) Mud Wheels (V1.6.56, alibaisuak, https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée) et Rain Stage VIII — Apex Trails (V1.6.57, https://rain.dhruvsaroha.space, aucune licence de réutilisation identifiée ; adresse de secours consignée au Vivier sources jeux uniquement, pas dans le portail). Le test doit afficher le marqueur V1.6.57 et la fiche Rain Stage VIII en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
 
 ## 7. Licences et sécurité
 

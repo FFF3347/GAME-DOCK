@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.56
+# GAME-DOCK — V1.6.57
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -43,7 +43,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Services du portail
 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
-- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55) et Mud Wheels (V1.6.56). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus ; pages publiques BLAZE ZERO et Mud Wheels vérifiées le même jour.
+- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
@@ -128,3 +128,7 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 ## V1.6.56
 
 - EXPLORE : ajout de Mud Wheels (alibaisuak), conduite tout-terrain 4x4 dans la forêt d'Alder Ridge, boue, rivières, treuil, météo en direct, solo ou entre amis ; lien externe uniquement vers https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée, aucun asset copié.
+
+## V1.6.57
+
+- EXPLORE : ajout de Rain Stage VIII — Apex Trails, spéciale forestière sous la pluie (SS 08) jouable dans le navigateur ; lien externe uniquement vers https://rain.dhruvsaroha.space, aucune licence de réutilisation identifiée, aucun asset copié. PR brouillon empilée sur la PR n°22 (Mud Wheels), fusion dans cet ordre seulement après validation iPhone.
