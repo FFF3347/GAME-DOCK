@@ -1,27 +1,20 @@
 name: GAME-DOCK smoke and captures
-# Changes to this QA workflow trigger a fresh portal smoke and browser capture run.
-# Re-run requested after importing the latest PAU OVERDRIVE source.
-# Run browser smoke after local OSM data assets are repackaged into GAME-DOCK.
+# Portal-only QA: first-party games are direct links to their own sites,
+# so no game distribution is synced or tested here anymore.
 on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, qa/v1.4.1]
+    branches: [main]
     paths:
       - index.html
       - brand.html
-      - assets/brand/**
-      - assets/captures/**
-      - assets/app.js
-      - assets/jazz.js
-      - assets/style.css
+      - credits.html
+      - assets/**
       - data/games.js
       - scripts/**
-      - assets/services*.js
-      - assets/profiles*.js
       - manifest.webmanifest
       - sw.js
-      - games/**
       - .github/workflows/qa.yml
   workflow_dispatch:
 permissions:
@@ -35,41 +28,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Checkout PAU OVERDRIVE source
-        uses: actions/checkout@v4
-        with:
-          repository: FFF3347/PAU-OVERDRIVE
-          ref: main
-          path: _sources/pau-overdrive
-          persist-credentials: false
-      - name: Prepare PAU OVERDRIVE distribution for portal smoke
-        run: python3 scripts/sync-pau-source.py _sources/pau-overdrive "$(git -C _sources/pau-overdrive rev-parse HEAD)"
-      - name: Checkout AZURE RUSH source
-        uses: actions/checkout@v4
-        with:
-          repository: FFF3347/AZURE-RUSH
-          ref: main
-          path: _sources/azure-rush
-          persist-credentials: false
-      - name: Build AZURE RUSH for integration smoke
-        working-directory: _sources/azure-rush
-        run: |
-          npm install --no-audit --no-fund
-          npm run check
-          npm run build -- --base=./
-      - name: Prepare AZURE RUSH distribution for portal smoke
-        run: python3 scripts/sync-azure-rush.py _sources/azure-rush "$(git -C _sources/azure-rush rev-parse HEAD)"
       - run: node scripts/services.test.cjs
       - run: node scripts/profiles.test.cjs
-      - run: node scripts/touch.test.cjs
-      - run: node scripts/pau-model.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8080 > /tmp/gamedock-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
-          node scripts/pau-browser.cjs
-          node scripts/touch-browser.cjs
           node scripts/smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()

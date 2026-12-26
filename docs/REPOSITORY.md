@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 23 décembre 2026 — V1.6.46  
+Dernière révision : 24 décembre 2026 — V1.6.52  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -23,13 +23,13 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 ## 3. Cache et anciennes distributions
 
-Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` sont conservés provisoirement dans le dépôt comme instantanés historiques et fixtures QA, mais ils ne sont plus référencés par les fiches PLAY, ne sont plus synchronisés et ne sont plus mis en cache. Ils pourront être supprimés lors d'un nettoyage distinct après vérification des éventuels liens historiques.
+Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` ont été supprimés lors du nettoyage V1.6.52 : plus aucun instantané de jeu n'est hébergé ni publié par GAME-DOCK.
 
-Le cache courant est `game-dock-v1.6.46`, avec marqueur `offline-ready-v1646`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
+Le cache courant est `game-dock-v1.6.52`, avec marqueur `offline-ready-v1652`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
-Les workflows de synchronisation qui recopiaient les productions personnelles dans GAME-DOCK ont été supprimés. Chaque dépôt source gère désormais son propre build et son propre déploiement GitHub Pages. GAME-DOCK conserve uniquement les workflows nécessaires à ses contrôles et à sa publication. Deux scripts de staging (`sync-pau-source.py` et `sync-azure-rush.py`) restent utilisés par le workflow QA pour préparer des fichiers temporaires de test ; ils ne modifient plus le catalogue, le Service Worker ou les fichiers de publication.
+Les workflows de synchronisation qui recopiaient les productions personnelles dans GAME-DOCK ont été supprimés. Chaque dépôt source gère désormais son propre build et son propre déploiement GitHub Pages. GAME-DOCK conserve uniquement les workflows nécessaires à ses contrôles et à sa publication. Le workflow QA ne teste plus que le portail (modèles, profils, smoke Chromium) ; un workflow hebdomadaire contrôle les liens externes du catalogue.
 
 ## 5. Fichiers importants
 
@@ -53,12 +53,10 @@ Depuis la racine du dépôt :
 ```bash
 node scripts/services.test.cjs
 node scripts/profiles.test.cjs
-node scripts/touch.test.cjs
-node scripts/pau-model.cjs
 ```
 
 Le workflow QA ajoute les tests Chromium. Le test `services.test.cjs` vérifie la délégation WebGPU historique du lecteur générique, la présence des six liens directs, l'ouverture en nouvel onglet et l'absence de précache des productions personnelles.
 
 ## 7. Licences et sécurité
 
-Les licences et crédits restent dans les dépôts sources de chaque jeu. Ne jamais intégrer de clé API, token ou donnée personnelle dans le portail public. PAU OVERDRIVE conserve ses attributions cartographiques OpenStreetMap sur son site source.
+Le portail GAME-DOCK est sous licence MIT (`LICENSE` à la racine). Les licences et crédits des jeux restent dans leurs dépôts sources respectifs. Ne jamais intégrer de clé API, token ou donnée personnelle dans le portail public. PAU OVERDRIVE conserve ses attributions cartographiques OpenStreetMap sur son site source.

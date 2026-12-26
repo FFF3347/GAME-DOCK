@@ -1,0 +1,15 @@
+name: GAME-DOCK external link check
+# Weekly check of the PLAY/EXPLORE destinations: third-party links rot silently.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-links.py
