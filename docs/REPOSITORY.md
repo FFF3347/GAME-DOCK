@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 24 décembre 2026 — V1.6.53  
+Dernière révision : 26 décembre 2026 — V1.6.54 (PR brouillon n°20, non fusionnée)  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -25,18 +25,19 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` ont été supprimés lors du nettoyage V1.6.52 : plus aucun instantané de jeu n'est hébergé ni publié par GAME-DOCK.
 
-Le cache courant est `game-dock-v1.6.53`, avec marqueur `offline-ready-v1653`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
+Le cache courant est `game-dock-v1.6.54`, avec marqueur `offline-ready-v1654`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
-Les workflows de synchronisation qui recopiaient les productions personnelles dans GAME-DOCK ont été supprimés. Chaque dépôt source gère désormais son propre build et son propre déploiement GitHub Pages. GAME-DOCK conserve uniquement les workflows nécessaires à ses contrôles et à sa publication. Le workflow QA ne teste plus que le portail (modèles, profils, smoke Chromium) ; un workflow hebdomadaire contrôle les liens externes du catalogue.
+Les workflows de synchronisation qui recopiaient les productions personnelles dans GAME-DOCK ont été supprimés. Chaque dépôt source gère désormais son propre build et son propre déploiement GitHub Pages. GAME-DOCK conserve uniquement les workflows nécessaires à ses contrôles et à sa publication. Le workflow QA ne teste plus que le portail (modèles, profils, smoke Chromium) ; le workflow hebdomadaire `.github/workflows/link-check.yml` contrôle les liens externes du catalogue via `scripts/check-links.py`.
 
 ## 5. Fichiers importants
 
 | Chemin | Responsabilité |
 |---|---|
 | `index.html` | Shell, navigation, lecteur générique et version |
-| `data/games.js` | Catalogue PLAY et liens directs |
+| `data/games.js` | Catalogue PLAY et EXPLORE, liens directs `play`/`repo` |
+| `scripts/check-links.py` | Contrôle HTTP des URL externes du catalogue |
 | `assets/app.js` | Rendu des cartes et ouverture des liens externes |
 | `assets/services.js` | Espaces PLAY, EXPLORE, LAB, KIDS, ARENA, OFFLINE et STUDIO |
 | `assets/profiles*.js` | Profils, favoris et préférences locales |
@@ -53,10 +54,19 @@ Depuis la racine du dépôt :
 ```bash
 node scripts/services.test.cjs
 node scripts/profiles.test.cjs
+python3 scripts/check-links.py
 ```
 
 Le workflow QA ajoute les tests Chromium. Le test `services.test.cjs` vérifie la délégation WebGPU historique du lecteur générique, la présence des six liens directs, l'ouverture en nouvel onglet et l'absence de précache des productions personnelles.
 
+`scripts/check-links.py` contrôle chaque URL `play`/`repo` de `data/games.js` (PLAY et EXPLORE) : 404/410, erreur DNS/TLS ou timeout = échec ; 401/403/429 = avertissement (mur anti-bot possible, à vérifier manuellement). À relancer après chaque ajout ou correction de fiche EXPLORE, et avant toute fusion de branche catalogue. Dernier contrôle : 26 décembre 2026, 41 URL externes, toutes en HTTP 200, aucun lien mort ni avertissement ; les liens Super Dario (jeu https://chetaslua.github.io/super-mario-realism/ et dépôt https://github.com/ChetasLua/super-mario-realism) répondent.
+
+## 6bis. EXPLORE et fiches externes
+
+EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53, PR brouillon n°19) et Super Dario — The Crown Conduit (V1.6.54, PR brouillon n°20, branche `feat/explore-super-dario` empilée sur la PR n°19). Ordre de fusion après validation iPhone de Fred : PR n°18, puis n°19, puis n°20 ; aucun merge sans cette validation. Le test épinglé de la PR n°20 doit afficher le marqueur V1.6.54 et la fiche Super Dario en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
+
 ## 7. Licences et sécurité
 
 Le portail GAME-DOCK est sous licence MIT (`LICENSE` à la racine). Les licences et crédits des jeux restent dans leurs dépôts sources respectifs. Ne jamais intégrer de clé API, token ou donnée personnelle dans le portail public. PAU OVERDRIVE conserve ses attributions cartographiques OpenStreetMap sur son site source.
+
+Cas particulier EXPLORE : Super Dario — The Crown Conduit (ChetasLua) est un fan game non officiel et non commercial, sans aucune licence de réutilisation accordée (`LEGAL.md` du dépôt source) et avec une propriété intellectuelle tierce non autorisée. GAME-DOCK ne fait que lier vers le site d'origine : ne jamais copier son code, ses visuels, ses sons, ses captures ni son nom d'univers, et retirer la fiche si le lien meurt ou si un ayant droit le demande. Même règle pour toute fiche EXPLORE dont la licence est « non identifiée » ou absente : lien uniquement, revérifier la licence à la source avant tout réemploi.

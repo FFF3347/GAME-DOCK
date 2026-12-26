@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.53
+# GAME-DOCK — V1.6.54
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -43,7 +43,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Services du portail
 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
-- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; destinations revues, avec correction du lien BLACK RAIN / REQUIEM.
+- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53) et Super Dario — The Crown Conduit (V1.6.54, PR brouillon n°20). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
@@ -60,11 +60,19 @@ Profils, favoris, historique et préférences restent stockés dans le navigateu
 
 Les tests unitaires et scénarios navigateur sont dans `scripts/`. Le workflow QA contrôle notamment le catalogue, les modèles de services, profils et interactions tactiles, puis exécute des tests Chromium.
 
+Contrôle des liens externes du catalogue (PLAY et EXPLORE), à relancer après chaque ajout de fiche :
+
+```bash
+python3 scripts/check-links.py
+```
+
+Le script vérifie chaque URL `play`/`repo` de `data/games.js` ; un 404/410, une erreur DNS/TLS ou un timeout fait échouer le contrôle, les murs anti-bot (401/403/429) sont signalés en avertissement. Dernier contrôle : 26 décembre 2026, 41 URL, toutes en HTTP 200.
+
 Le déploiement public est assuré par GitHub Pages depuis `main` (racine).
 
 ## Projets externes
 
-EXPLORE regroupe les productions tierces, dont SORPASSO (ordinateur de bureau uniquement) et RINGS OF CRONUS (clavier, tactile et manette). Elles sont proposées par liens vers leurs sites d’origine, sans copie, intégration dans le lecteur GAME-DOCK ni mise en cache hors connexion. Le catalogue PLAY présente les six productions personnelles par liens directs ; EXPLORE reste réservé aux projets tiers.
+EXPLORE regroupe les productions tierces, dont SORPASSO (ordinateur de bureau uniquement), RINGS OF CRONUS (clavier, tactile et manette), Amsterdam Schaatsen et Super Dario — The Crown Conduit. Elles sont proposées par liens vers leurs sites d’origine, sans copie, intégration dans le lecteur GAME-DOCK ni mise en cache hors connexion. Le catalogue PLAY présente les six productions personnelles par liens directs ; EXPLORE reste réservé aux projets tiers. Super Dario est un fan game non officiel sans licence de réutilisation : lien externe uniquement, aucun code, visuel, son ou élément d’univers tiers copié.
 
 ## Licence et attribution
 
@@ -107,3 +115,8 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 ## V1.6.53
 
 - EXPLORE : ajout d'Amsterdam Schaatsen (Gijs Ooijen), patinage 3D sur les canaux gelés du centre d'Amsterdam reconstruit depuis 3DBAG, Kadaster/PDOK et OpenStreetMap ; lien externe uniquement, ordinateur portable recommandé par le créateur.
+
+## V1.6.54
+
+- EXPLORE : ajout de Super Dario — The Crown Conduit (ChetasLua), plateformer 3D complet en un seul fichier HTML sans ressource externe, promu comme « Super Mario 3D par 6.3 Astra » ; fan game non officiel, lien externe uniquement, aucune licence de réutilisation, aucun asset copié.
+- QA : contrôle des liens du catalogue le 26 décembre 2026 (`python3 scripts/check-links.py`) : 41 URL externes, toutes en HTTP 200, dont le jeu et le dépôt Super Dario ; aucun lien mort. PR brouillon n°20 empilée sur les PR n°18 et n°19, fusion dans cet ordre seulement après validation iPhone.
