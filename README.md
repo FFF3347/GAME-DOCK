@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.53
+# GAME-DOCK — V1.6.54
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -107,3 +107,7 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 ## V1.6.53
 
 - EXPLORE : ajout d'Amsterdam Schaatsen (Gijs Ooijen), patinage 3D sur les canaux gelés du centre d'Amsterdam reconstruit depuis 3DBAG, Kadaster/PDOK et OpenStreetMap ; lien externe uniquement, ordinateur portable recommandé par le créateur.
+
+## V1.6.54
+
+- EXPLORE : ajout de Super Dario — The Crown Conduit (ChetasLua), plateformer 3D complet en un seul fichier HTML sans ressource externe, promu comme « Super Mario 3D par 6.3 Astra » ; fan game non officiel, lien externe uniquement, aucune licence de réutilisation, aucun asset copié.
