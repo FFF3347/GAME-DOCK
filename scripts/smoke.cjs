@@ -20,7 +20,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(await page.locator('button[data-play]').count(),0);
   assert.equal(await page.locator('button[data-fav="azure-rush"]').count(),1);
   await page.locator('#ambience-toggle').click();assert.equal(await page.locator('#ambience-toggle').getAttribute('aria-pressed'),'true');await page.locator('#ambience-toggle').click();
-  assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);assert.match(await page.locator('footer').innerText(),/V1\.6\.54/);
+  assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);assert.match(await page.locator('footer').innerText(),/V1\.6\.55/);
   await page.locator('[data-fav="azure-rush"]').click();await page.locator('[data-fav="tailfin"]').click();await page.locator('[data-view=favorites]').click();assert.equal(await page.locator('.external-play-card').count(),2);await page.locator('[data-fav="tailfin"]').click();assert.equal(await page.locator('.external-play-card').count(),1);await page.locator('[data-view=all]').click();await page.locator('#search').fill('asteroid');assert.equal(await page.locator('.external-play-card').count(),1);await page.locator('#search').fill('');
   await page.locator('#tv').click();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('tv')),true);await page.locator('#tv').click();
   await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

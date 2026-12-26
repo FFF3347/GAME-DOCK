@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 26 décembre 2026 — V1.6.54 (PR brouillon n°20, non fusionnée)  
+Dernière révision : 26 décembre 2026 — V1.6.55 (BLAZE ZERO en EXPLORE)  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -25,7 +25,7 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` ont été supprimés lors du nettoyage V1.6.52 : plus aucun instantané de jeu n'est hébergé ni publié par GAME-DOCK.
 
-Le cache courant est `game-dock-v1.6.54`, avec marqueur `offline-ready-v1654`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
+Le cache courant est `game-dock-v1.6.55`, avec marqueur `offline-ready-v1655`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
@@ -63,7 +63,7 @@ Le workflow QA ajoute les tests Chromium. Le test `services.test.cjs` vérifie l
 
 ## 6bis. EXPLORE et fiches externes
 
-EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53, PR brouillon n°19) et Super Dario — The Crown Conduit (V1.6.54, PR brouillon n°20, branche `feat/explore-super-dario` empilée sur la PR n°19). Ordre de fusion après validation iPhone de Fred : PR n°18, puis n°19, puis n°20 ; aucun merge sans cette validation. Le test épinglé de la PR n°20 doit afficher le marqueur V1.6.54 et la fiche Super Dario en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
+EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) et BLAZE ZERO (V1.6.55, Chapter01, page publique https://chapter01.itch.io/blaze-zero ; ne jamais publier de lien personnel de type email2game). Le test doit afficher le marqueur V1.6.55 et la fiche BLAZE ZERO en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
 
 ## 7. Licences et sécurité
 
