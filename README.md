@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.55
+# GAME-DOCK — V1.6.56
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -43,7 +43,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Services du portail
 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
-- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) et BLAZE ZERO (V1.6.55). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus ; page publique BLAZE ZERO vérifiée le même jour.
+- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55) et Mud Wheels (V1.6.56). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus ; pages publiques BLAZE ZERO et Mud Wheels vérifiées le même jour.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
@@ -124,3 +124,7 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 ## V1.6.55
 
 - EXPLORE : ajout de BLAZE ZERO (Chapter01), course arcade 3D en machines hover, 5 circuits et 49 machines, boost de sortie de virage, fantôme du meilleur tour et pratique par segments ; lien externe uniquement vers la page publique itch.io, aucune licence de réutilisation identifiée, aucun asset copié.
+
+## V1.6.56
+
+- EXPLORE : ajout de Mud Wheels (alibaisuak), conduite tout-terrain 4x4 dans la forêt d'Alder Ridge, boue, rivières, treuil, météo en direct, solo ou entre amis ; lien externe uniquement vers https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée, aucun asset copié.
