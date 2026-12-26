@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.52
+# GAME-DOCK — V1.6.53
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -103,3 +103,7 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 - Version : source unique via `python3 scripts/release.py X.Y.Z` (index, Service Worker, marqueur offline, README, documentation).
 - QA : contrôle hebdomadaire des liens externes EXPLORE/PLAY.
 - Licence : portail sous MIT ; retrait du lien EXPLORE ERS — REQUIEM, destination morte.
+
+## V1.6.53
+
+- EXPLORE : ajout d'Amsterdam Schaatsen (Gijs Ooijen), patinage 3D sur les canaux gelés du centre d'Amsterdam reconstruit depuis 3DBAG, Kadaster/PDOK et OpenStreetMap ; lien externe uniquement, ordinateur portable recommandé par le créateur.
