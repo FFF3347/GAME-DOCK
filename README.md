@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.57
+# GAME-DOCK — V1.6.58
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -43,7 +43,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Services du portail
 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
-- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 26 décembre 2026 : 41 URL externes vérifiées, toutes répondent (HTTP 200), liens de jeu et de dépôt Super Dario inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
+- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 26 décembre 2026 : 47 URL externes vérifiées, toutes répondent (HTTP 200), liens Swingverse (clés JSON entre guillemets) et fork Living Trees inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
@@ -66,7 +66,7 @@ Contrôle des liens externes du catalogue (PLAY et EXPLORE), à relancer après 
 python3 scripts/check-links.py
 ```
 
-Le script vérifie chaque URL `play`/`repo` de `data/games.js` ; un 404/410, une erreur DNS/TLS ou un timeout fait échouer le contrôle, les murs anti-bot (401/403/429) sont signalés en avertissement. Dernier contrôle : 26 décembre 2026, 41 URL, toutes en HTTP 200.
+Le script vérifie chaque URL `play`/`repo`/`fork` de `data/games.js`, clés nues (`play:`) ou JSON entre guillemets (`"play":`) ; un 404/410, une erreur DNS/TLS ou un timeout fait échouer le contrôle, les murs anti-bot (401/403/429) sont signalés en avertissement. Dernier contrôle : 26 décembre 2026, 47 URL, toutes en HTTP 200, aucun lien mort.
 
 Le déploiement public est assuré par GitHub Pages depuis `main` (racine).
 
@@ -132,3 +132,9 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 ## V1.6.57
 
 - EXPLORE : ajout de Rain Stage VIII — Apex Trails, spéciale forestière sous la pluie (SS 08) jouable dans le navigateur ; lien externe uniquement vers https://rain.dhruvsaroha.space, aucune licence de réutilisation identifiée, aucun asset copié. PR brouillon empilée sur la PR n°22 (Mud Wheels), fusion dans cet ordre seulement après validation iPhone.
+
+## V1.6.58
+
+- PLAY : versions des fiches personnelles remises à jour — AZURE RUSH v0.5.0, SQUADRON V3.8, LOWLIGHT Worlds V2.2.1.
+- QA : `scripts/check-links.py` couvre désormais les clés JSON entre guillemets (`"play":`, `"repo":`, fiche Swingverse) et le champ `fork:` (Living Trees) ; contrôle du 26 décembre 2026 : 47 URL, toutes en HTTP 200, aucun lien mort.
+- Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.58).

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check every external play/repo URL in data/games.js still answers.
+"""Check every external play/repo/fork URL in data/games.js still answers.
+
+Keys may be bare (play:) or JSON-quoted ("play":); both forms are matched.
 
 A destination that times out, fails DNS/TLS, or returns 404/410 fails the
 run. Bot walls (401/403/429) are reported as warnings, not failures.
@@ -12,7 +14,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 catalog = (ROOT / "data" / "games.js").read_text(encoding="utf-8")
-urls = sorted(set(re.findall(r'(?:play|repo):"(https://[^"]+)"', catalog)))
+urls = sorted(set(re.findall(r'"?(?:play|repo|fork)"?\s*:\s*"(https://[^"]+)"', catalog)))
 print(f"{len(urls)} external URLs to check")
 dead, warned = [], []
 for url in urls:
