@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.58
+# GAME-DOCK — V1.6.59
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -138,3 +138,9 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 - PLAY : versions des fiches personnelles remises à jour — AZURE RUSH v0.5.0, SQUADRON V3.8, LOWLIGHT Worlds V2.2.1.
 - QA : `scripts/check-links.py` couvre désormais les clés JSON entre guillemets (`"play":`, `"repo":`, fiche Swingverse) et le champ `fork:` (Living Trees) ; contrôle du 26 décembre 2026 : 47 URL, toutes en HTTP 200, aucun lien mort.
 - Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.58).
+
+## V1.6.59
+
+- Trailers façon Batocera : aperçu vidéo au focus de chaque production (WORLD OVERDRIVE, AZURE-RUSH, SQUADRON, LOWLIGHT, Tailfin, GAME-DOCK), rail de vignettes tactiles, trailer muet en boucle, bouton Son, bouton JOUER, pause hors écran, badge V1.6.59 visible.
+- Vidéos web mobile compressées (720×900) avec posters, dans `assets/trailers/`.
+- Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.59).
