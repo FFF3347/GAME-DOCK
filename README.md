@@ -152,3 +152,7 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 - Partage OG : pages `share/` et images `assets/og/` 1200×630 par production personnelle (WORLD OVERDRIVE, AZURE-RUSH, SQUADRON, LOWLIGHT, Tailfin, GAME-DOCK), générées par code (`scripts/generate-og.py`), métadonnées Open Graph/Twitter alignées sur le portail et chaque page de partage ; bouton « 📤 Partager » dans les Trailers (carte postale PNG 1200×630 générée sur l’appareil, partage natif ou téléchargement + lien copié).
 - EXPLORE : notice honnête généralisée à toutes les fiches (lien uniquement, aucun fichier copié ni mis en cache, auteur et licence indiqués quand identifiés, sinon signalés non précisés/non identifiés).
 - Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.60) ; marqueur offline de `assets/services.js` réaligné (était resté V1.6.56) et assertion smoke réalignée (était restée V1.6.55).
+
+## Autres projets de FFF3347
+
+- [Parrainages & Bons Plans](https://parrainages-bons-plans.fr/) : codes et liens de parrainage vérifiés, primes, conditions et échéances.
