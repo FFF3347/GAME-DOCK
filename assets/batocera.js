@@ -2,12 +2,12 @@
 /* Aperçu vidéo façon Batocera : le jeu sélectionné joue son trailer. */
 (function () {
   var ITEMS = [
+    { id: 'game-dock', title: 'GAME-DOCK', genre: 'Le portail · tes jeux, un seul dock', trailer: 'game-dock', play: null },
     { id: 'pau-overdrive', title: 'WORLD OVERDRIVE', genre: 'Conduite arcade · cartes réelles', trailer: 'world-overdrive', play: 'https://fff3347.github.io/PAU-OVERDRIVE/' },
     { id: 'azure-rush', title: 'AZURE-RUSH', genre: 'Course arcade · piste jouet', trailer: 'azure-rush', play: 'https://fff3347.github.io/AZURE-RUSH/' },
     { id: 'squadron-mission-mars', title: 'SQUADRON', genre: 'Shoot-em-up · Mission Mars', trailer: 'squadron', play: 'https://fff3347.github.io/SQUADRON-Mission-Mars/' },
     { id: 'lowlight-worlds', title: 'LOWLIGHT Worlds', genre: 'Exploration · constellations réelles', trailer: 'lowlight', play: 'https://fff3347.github.io/lowlight-worlds/' },
-    { id: 'tailfin', title: 'Tailfin', genre: 'Simulateur de vol · Pau et Pyrénées', trailer: 'tailfin', play: 'https://fff3347.github.io/tailfin/' },
-    { id: 'game-dock', title: 'GAME-DOCK', genre: 'Le portail · tes jeux, un seul dock', trailer: 'game-dock', play: null }
+    { id: 'tailfin', title: 'Tailfin', genre: 'Simulateur de vol · Pau et Pyrénées', trailer: 'tailfin', play: 'https://fff3347.github.io/tailfin/' }
   ];
   var root = document.getElementById('batocera');
   if (!root) return;
