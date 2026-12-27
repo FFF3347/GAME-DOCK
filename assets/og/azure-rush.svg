@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#07263d"/><stop offset="1" stop-color="#0d5a86"/>
+</linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<path d="M120 520 C 300 300, 520 560, 700 380 S 1020 180, 1120 300" fill="none" stroke="#ff8a2a" stroke-width="64" stroke-linecap="round"/><path d="M120 520 C 300 300, 520 560, 700 380 S 1020 180, 1120 300" fill="none" stroke="#fff3e0" stroke-width="6" stroke-dasharray="26 30"/><g fill="none" stroke="#ffd166" stroke-width="14"><circle cx="330" cy="330" r="44"/><circle cx="640" cy="250" r="36"/><circle cx="920" cy="360" r="50"/></g><circle cx="150" cy="130" r="52" fill="#c9f3ff"/>
+<rect x="64" y="52" width="440" height="44" rx="22" fill="#ff8a2a"/>
+<text x="284" y="82" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold" fill="#0b1220">JOUABLE DANS LE NAVIGATEUR</text>
+<text x="64" y="210" font-family="DejaVu Sans, sans-serif" font-size="92" font-weight="bold" fill="#f4f8ff">AZURE-RUSH</text>
+<text x="68" y="272" font-family="DejaVu Sans, sans-serif" font-size="40" fill="#ff8a2a">Course arcade · piste jouet</text>
+<text x="64" y="586" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#f4f8ff" opacity=".92">GAME-DOCK · fff3347.github.io/GAME-DOCK</text>
+</svg>

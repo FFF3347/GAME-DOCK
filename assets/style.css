@@ -101,3 +101,8 @@ body.christmas-theme header:after{content:"";position:absolute;left:0;right:0;bo
 .bato-thumb span{display:block;padding:.35rem .1rem;font-size:.82rem;font-weight:700}
 .bato-thumb.selected{border-color:#f59e0b}
 .bato-thumb:focus-visible{outline:3px solid #38bce8;outline-offset:2px}
+
+/* V1.6.60 PARTAGE OG */
+.bato-actions{flex-wrap:wrap}
+.bato-share-status{min-height:1.4em;margin:.5rem .2rem 0;font-size:.92rem;opacity:.92}
+.bato-share-status:empty{margin:0;min-height:0}

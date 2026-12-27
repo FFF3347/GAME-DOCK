@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 27 décembre 2026 — V1.6.59 (trailers façon Batocera, contrôle des liens du jour)  
+Dernière révision : 27 décembre 2026 — V1.6.60 (partage OG par production, notice EXPLORE généralisée)  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -25,7 +25,7 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` ont été supprimés lors du nettoyage V1.6.52 : plus aucun instantané de jeu n'est hébergé ni publié par GAME-DOCK.
 
-Le cache courant est `game-dock-v1.6.59`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
+Le cache courant est `game-dock-v1.6.60`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
@@ -41,6 +41,8 @@ Les workflows de synchronisation qui recopiaient les productions personnelles da
 | `assets/app.js` | Rendu des cartes et ouverture des liens externes |
 | `assets/batocera.js` | Section Trailers façon Batocera : aperçu vidéo au focus, vignettes, son, JOUER |
 | `assets/trailers/` | 6 trailers web mobile (720×900, ~6,8 Mo au total) et leurs posters |
+| `share/` + `assets/og/` | Pages de partage et images OG 1200×630 (SVG texte) par production, générées par `scripts/generate-og.py` |
+| `assets/share.js` | Carte postale PNG 1200×630 générée sur l’appareil (canvas) + partage natif/repli téléchargement |
 | `assets/services.js` | Espaces PLAY, EXPLORE, LAB, KIDS, ARENA, OFFLINE et STUDIO |
 | `assets/profiles*.js` | Profils, favoris et préférences locales |
 | `sw.js` | Cache hors connexion des seules ressources du portail |
@@ -65,7 +67,7 @@ Le workflow QA ajoute les tests Chromium. Le test `services.test.cjs` vérifie l
 
 ## 6bis. EXPLORE et fiches externes
 
-EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) BLAZE ZERO (V1.6.55, Chapter01, page publique https://chapter01.itch.io/blaze-zero ; ne jamais publier de lien personnel de type email2game) Mud Wheels (V1.6.56, alibaisuak, https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée) et Rain Stage VIII — Apex Trails (V1.6.57, https://rain.dhruvsaroha.space, aucune licence de réutilisation identifiée ; adresse de secours consignée au Vivier sources jeux uniquement, pas dans le portail). Le test doit afficher le badge V1.6.59 · TRAILERS, la section Trailers façon Batocera, les versions PLAY à jour (AZURE RUSH 0.5.0, SQUADRON 3.8, LOWLIGHT Worlds 2.2.1) et la fiche Rain Stage VIII en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
+EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) BLAZE ZERO (V1.6.55, Chapter01, page publique https://chapter01.itch.io/blaze-zero ; ne jamais publier de lien personnel de type email2game) Mud Wheels (V1.6.56, alibaisuak, https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée) et Rain Stage VIII — Apex Trails (V1.6.57, https://rain.dhruvsaroha.space, aucune licence de réutilisation identifiée ; adresse de secours consignée au Vivier sources jeux uniquement, pas dans le portail). Chaque fiche EXPLORE affiche la notice honnête généralisée (lien uniquement, aucun fichier copié ni mis en cache, auteur/licence identifiés ou signalés non précisés/non identifiés) en plus de sa notice spécifique éventuelle. Le test doit afficher le badge V1.6.60 · PARTAGE OG, la section Trailers façon Batocera, les versions PLAY à jour (AZURE RUSH 0.5.0, SQUADRON 3.8, LOWLIGHT Worlds 2.2.1) et la fiche Rain Stage VIII en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
 
 ## 7. Licences et sécurité
 
@@ -76,3 +78,7 @@ Cas particulier EXPLORE : Super Dario — The Crown Conduit (ChetasLua) est un f
 ## 8. Trailers Batocera (V1.6.59)
 
 Section « Trailers » au-dessus de « À la une » : grande vidéo du jeu sélectionné, rail de 6 vignettes tactiles (WORLD OVERDRIVE, AZURE-RUSH, SQUADRON, LOWLIGHT, Tailfin, GAME-DOCK), sélection au tap et au focus, flèches et navigation clavier, bouton JOUER vers le jeu (masqué pour GAME-DOCK), muet par défaut avec bouton Son, boucle, pause hors écran et onglet masqué. Vidéos originales de Fred, musique 32 bits PlayStation, compressées pour le web mobile (720×900, posters JPG) dans `assets/trailers/`. Badge orange V1.6.59 · TRAILERS dans l'en-tête. Validé par Fred le 27 décembre 2026 (« C'est parfait »), fusionné et publié le même jour (PR n°25).
+
+## 9. Partage OG (V1.6.60)
+
+Une page de partage par production personnelle (`share/world-overdrive.html`, `share/azure-rush.html`, `share/squadron.html`, `share/lowlight.html`, `share/tailfin.html`, `share/game-dock.html`) : métadonnées Open Graph et Twitter Card complètes (titre, description, URL canonique, image 1200×630 avec type et texte alternatif), grande carte, bouton JOUER vers le site source et retour au portail. Les images `assets/og/<production>.svg` sont du SVG texte 1200×630 dessiné par code (`scripts/generate-og.py`, aucun asset copié) : régénérer avec ce script après tout changement de titre ou d'accroche, ne pas éditer les SVG à la main. Limite honnête : certains réseaux sociaux n'affichent pas les `og:image` en SVG ; le bouton « 📤 Partager » de la section Trailers génère donc sur l'appareil une vraie carte postale PNG 1200×630 (`assets/share.js`, canvas, mêmes motifs) partagée avec le lien de la page `share/` via le partage natif, ou téléchargée avec lien copié en repli. Aucun fichier binaire n'est ajouté au dépôt pour cette fonction. Badge orange V1.6.60 · PARTAGE OG dans l'en-tête et la section Trailers. Le marqueur offline de `assets/services.js` (resté V1.6.56) et l'assertion de version de `scripts/smoke.cjs` (restée V1.6.55) sont réalignés sur V1.6.60 dans ce lot.
