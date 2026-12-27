@@ -80,3 +80,24 @@ body.christmas-theme header:after{content:"";position:absolute;left:0;right:0;bo
 #ambience-toggle:before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#7d8996;vertical-align:1px}
 #ambience-toggle[aria-pressed=true]:before{background:#e8bc73;box-shadow:0 0 8px #e8bc73}
 @media(max-width:680px){header .account-tools{gap:5px}#ambience-toggle{order:3;margin-left:auto}}
+
+/* Trailers façon Batocera V1.6.59 */
+#batocera{margin:1.2rem 0}
+.bato-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.bato-head h2{margin:.4rem 0}
+.bato-badge{background:#f59e0b;color:#111827;font-weight:800;border-radius:999px;padding:.25rem .7rem;font-size:.85rem;letter-spacing:.04em}
+.bato-stage{position:relative;border-radius:18px;overflow:hidden;background:#0b1220;border:1px solid rgba(255,255,255,.14)}
+.bato-stage video{display:block;width:100%;aspect-ratio:4/5;max-height:72vh;object-fit:cover;background:#0b1220}
+@media(min-width:760px){.bato-stage video{aspect-ratio:16/10}}
+.bato-meta{position:absolute;left:0;right:0;bottom:4.6rem;padding:.8rem 1rem;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;display:flex;flex-direction:column;pointer-events:none}
+.bato-meta strong{font-size:clamp(1.4rem,5vw,2.4rem);line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.bato-meta span{opacity:.92}
+.bato-actions{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.7rem;background:rgba(4,8,16,.72);backdrop-filter:blur(6px)}
+.bato-actions button,.bato-actions a{min-height:48px;min-width:48px;border-radius:12px;font-size:1rem}
+.bato-rail{display:flex;gap:.7rem;overflow-x:auto;padding:.8rem .1rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.bato-thumb{flex:0 0 31%;max-width:180px;scroll-snap-align:start;background:none;border:3px solid transparent;border-radius:14px;padding:0;color:inherit;cursor:pointer;text-align:center}
+@media(min-width:760px){.bato-thumb{flex-basis:15%}}
+.bato-thumb img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:11px;display:block}
+.bato-thumb span{display:block;padding:.35rem .1rem;font-size:.82rem;font-weight:700}
+.bato-thumb.selected{border-color:#f59e0b}
+.bato-thumb:focus-visible{outline:3px solid #38bce8;outline-offset:2px}
