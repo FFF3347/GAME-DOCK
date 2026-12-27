@@ -34,7 +34,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Structure du dépôt
 
 - `index.html` : coque du portail.
-- `assets/` : styles, scripts, identité visuelle et captures validées.
+- `assets/` : styles, scripts, identité visuelle, captures validées et trailers Batocera (`assets/trailers/`, vidéos web mobile + posters).
 - `data/games.js` : catalogue PLAY et projets externes.
 - `scripts/` : tests, scénarios navigateur et script de release (`release.py`).
 - `.github/workflows/` : contrôles qualité et publication du portail.
@@ -43,7 +43,8 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 ## Services du portail
 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
-- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 26 décembre 2026 : 47 URL externes vérifiées, toutes répondent (HTTP 200), liens Swingverse (clés JSON entre guillemets) et fork Living Trees inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
+- **Trailers Batocera** (V1.6.59) : aperçu vidéo au focus de chaque production, rail de vignettes tactiles, lecture muette en boucle, bouton Son, bouton JOUER, pause hors écran.
+- **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 27 décembre 2026 : 47 URL externes vérifiées, toutes répondent (HTTP 200), liens Swingverse (clés JSON entre guillemets) et fork Living Trees inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
@@ -66,7 +67,7 @@ Contrôle des liens externes du catalogue (PLAY et EXPLORE), à relancer après 
 python3 scripts/check-links.py
 ```
 
-Le script vérifie chaque URL `play`/`repo`/`fork` de `data/games.js`, clés nues (`play:`) ou JSON entre guillemets (`"play":`) ; un 404/410, une erreur DNS/TLS ou un timeout fait échouer le contrôle, les murs anti-bot (401/403/429) sont signalés en avertissement. Dernier contrôle : 26 décembre 2026, 47 URL, toutes en HTTP 200, aucun lien mort.
+Le script vérifie chaque URL `play`/`repo`/`fork` de `data/games.js`, clés nues (`play:`) ou JSON entre guillemets (`"play":`) ; un 404/410, une erreur DNS/TLS ou un timeout fait échouer le contrôle, les murs anti-bot (401/403/429) sont signalés en avertissement. Dernier contrôle : 27 décembre 2026, 47 URL, toutes en HTTP 200, aucun lien mort.
 
 Le déploiement public est assuré par GitHub Pages depuis `main` (racine).
 
