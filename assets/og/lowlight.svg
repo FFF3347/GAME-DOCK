@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#050a1c"/><stop offset="1" stop-color="#16283f"/>
+</linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<path d="M140 140 L260 210" stroke="#7ed2f7" stroke-width="2" opacity=".65"/><path d="M260 210 L380 130" stroke="#7ed2f7" stroke-width="2" opacity=".65"/><path d="M380 130 L520 220" stroke="#7ed2f7" stroke-width="2" opacity=".65"/><path d="M520 220 L660 140" stroke="#7ed2f7" stroke-width="2" opacity=".65"/><path d="M660 140 L800 230" stroke="#7ed2f7" stroke-width="2" opacity=".65"/><path d="M800 230 L950 150" stroke="#7ed2f7" stroke-width="2" opacity=".65"/><circle cx="140" cy="140" r="6" fill="#f4f8ff"/><circle cx="260" cy="210" r="6" fill="#f4f8ff"/><circle cx="380" cy="130" r="6" fill="#f4f8ff"/><circle cx="520" cy="220" r="6" fill="#f4f8ff"/><circle cx="660" cy="140" r="6" fill="#f4f8ff"/><circle cx="800" cy="230" r="6" fill="#f4f8ff"/><circle cx="950" cy="150" r="6" fill="#f4f8ff"/><circle cx="1040" cy="130" r="46" fill="#eaf6ff"/><circle cx="1022" cy="118" r="40" fill="#0a1830"/><polygon points="0,630 260,430 470,630" fill="#0d1c2e"/><polygon points="380,630 700,400 1020,630" fill="#10253c"/><polygon points="820,630 1060,470 1200,630" fill="#0d1c2e"/>
+<rect x="64" y="52" width="440" height="44" rx="22" fill="#7ed2f7"/>
+<text x="284" y="82" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="bold" fill="#0b1220">JOUABLE DANS LE NAVIGATEUR</text>
+<text x="64" y="210" font-family="DejaVu Sans, sans-serif" font-size="92" font-weight="bold" fill="#f4f8ff">LOWLIGHT Worlds</text>
+<text x="68" y="272" font-family="DejaVu Sans, sans-serif" font-size="40" fill="#7ed2f7">Exploration · constellations réelles</text>
+<text x="64" y="586" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#f4f8ff" opacity=".92">GAME-DOCK · fff3347.github.io/GAME-DOCK</text>
+</svg>
