@@ -1,6 +1,6 @@
 # GAME-DOCK — architecture et maintenance
 
-Dernière révision : 26 décembre 2026 — V1.6.58 (versions PLAY à jour, contrôle des liens sans angle mort)  
+Dernière révision : 27 décembre 2026 — V1.6.59 (trailers façon Batocera, contrôle des liens du jour)  
 Portail : https://fff3347.github.io/GAME-DOCK/  
 Dépôt : https://github.com/FFF3347/GAME-DOCK
 
@@ -25,7 +25,7 @@ Les fiches sont définies dans `data/games.js`. Les cinq entrées de `window.GAM
 
 Le Service Worker (`sw.js`) ne met en cache que les ressources de GAME-DOCK. Il ne précharge plus les répertoires de jeux, les manifestes TAILFIN/AZURE RUSH ni les données PAU OVERDRIVE. Les anciens dossiers `games/*` ont été supprimés lors du nettoyage V1.6.52 : plus aucun instantané de jeu n'est hébergé ni publié par GAME-DOCK.
 
-Le cache courant est `game-dock-v1.6.58`, avec marqueur `offline-ready-v1658`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
+Le cache courant est `game-dock-v1.6.59`. Le bump de version se fait en une fois avec `python3 scripts/release.py X.Y.Z`. Les ressources versionnées du shell doivent rester alignées avec la version affichée dans `index.html`.
 
 ## 4. Workflows
 
@@ -39,6 +39,8 @@ Les workflows de synchronisation qui recopiaient les productions personnelles da
 | `data/games.js` | Catalogue PLAY et EXPLORE, liens directs `play`/`repo` |
 | `scripts/check-links.py` | Contrôle HTTP des URL externes du catalogue |
 | `assets/app.js` | Rendu des cartes et ouverture des liens externes |
+| `assets/batocera.js` | Section Trailers façon Batocera : aperçu vidéo au focus, vignettes, son, JOUER |
+| `assets/trailers/` | 6 trailers web mobile (720×900, ~6,8 Mo au total) et leurs posters |
 | `assets/services.js` | Espaces PLAY, EXPLORE, LAB, KIDS, ARENA, OFFLINE et STUDIO |
 | `assets/profiles*.js` | Profils, favoris et préférences locales |
 | `sw.js` | Cache hors connexion des seules ressources du portail |
@@ -59,14 +61,18 @@ python3 scripts/check-links.py
 
 Le workflow QA ajoute les tests Chromium. Le test `services.test.cjs` vérifie la délégation WebGPU historique du lecteur générique, la présence des six liens directs, l'ouverture en nouvel onglet et l'absence de précache des productions personnelles.
 
-`scripts/check-links.py` contrôle chaque URL `play`/`repo`/`fork` de `data/games.js` (PLAY et EXPLORE), clés nues (`play:`) ou JSON entre guillemets (`"play":`, fiche Swingverse) : 404/410, erreur DNS/TLS ou timeout = échec ; 401/403/429 = avertissement (mur anti-bot possible, à vérifier manuellement). À relancer après chaque ajout ou correction de fiche EXPLORE, et avant toute fusion de branche catalogue. Dernier contrôle : 26 décembre 2026, 47 URL externes, toutes en HTTP 200, aucun lien mort ni avertissement, liens Swingverse et fork Living Trees inclus.
+`scripts/check-links.py` contrôle chaque URL `play`/`repo`/`fork` de `data/games.js` (PLAY et EXPLORE), clés nues (`play:`) ou JSON entre guillemets (`"play":`, fiche Swingverse) : 404/410, erreur DNS/TLS ou timeout = échec ; 401/403/429 = avertissement (mur anti-bot possible, à vérifier manuellement). À relancer après chaque ajout ou correction de fiche EXPLORE, et avant toute fusion de branche catalogue. Dernier contrôle : 27 décembre 2026, 47 URL externes, toutes en HTTP 200, aucun lien mort ni avertissement, liens Swingverse et fork Living Trees inclus.
 
 ## 6bis. EXPLORE et fiches externes
 
-EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) BLAZE ZERO (V1.6.55, Chapter01, page publique https://chapter01.itch.io/blaze-zero ; ne jamais publier de lien personnel de type email2game) Mud Wheels (V1.6.56, alibaisuak, https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée) et Rain Stage VIII — Apex Trails (V1.6.57, https://rain.dhruvsaroha.space, aucune licence de réutilisation identifiée ; adresse de secours consignée au Vivier sources jeux uniquement, pas dans le portail). Le test doit afficher le marqueur V1.6.58, les versions PLAY à jour (AZURE RUSH 0.5.0, SQUADRON 3.8, LOWLIGHT Worlds 2.2.1) et la fiche Rain Stage VIII en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
+EXPLORE ne contient que des liens vers les sites d'origine : aucune copie, aucune intégration dans le lecteur, aucune mise en cache hors connexion des jeux tiers. Derniers ajouts : Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54) BLAZE ZERO (V1.6.55, Chapter01, page publique https://chapter01.itch.io/blaze-zero ; ne jamais publier de lien personnel de type email2game) Mud Wheels (V1.6.56, alibaisuak, https://mud-wheels.mindblown.ai/, aucune licence de réutilisation identifiée) et Rain Stage VIII — Apex Trails (V1.6.57, https://rain.dhruvsaroha.space, aucune licence de réutilisation identifiée ; adresse de secours consignée au Vivier sources jeux uniquement, pas dans le portail). Le test doit afficher le badge V1.6.59 · TRAILERS, la section Trailers façon Batocera, les versions PLAY à jour (AZURE RUSH 0.5.0, SQUADRON 3.8, LOWLIGHT Worlds 2.2.1) et la fiche Rain Stage VIII en dernière position d'EXPLORE (fermer l'ancien onglet si le Service Worker sert l'ancienne version).
 
 ## 7. Licences et sécurité
 
 Le portail GAME-DOCK est sous licence MIT (`LICENSE` à la racine). Les licences et crédits des jeux restent dans leurs dépôts sources respectifs. Ne jamais intégrer de clé API, token ou donnée personnelle dans le portail public. PAU OVERDRIVE conserve ses attributions cartographiques OpenStreetMap sur son site source.
 
 Cas particulier EXPLORE : Super Dario — The Crown Conduit (ChetasLua) est un fan game non officiel et non commercial, sans aucune licence de réutilisation accordée (`LEGAL.md` du dépôt source) et avec une propriété intellectuelle tierce non autorisée. GAME-DOCK ne fait que lier vers le site d'origine : ne jamais copier son code, ses visuels, ses sons, ses captures ni son nom d'univers, et retirer la fiche si le lien meurt ou si un ayant droit le demande. Même règle pour toute fiche EXPLORE dont la licence est « non identifiée » ou absente : lien uniquement, revérifier la licence à la source avant tout réemploi.
+
+## 8. Trailers Batocera (V1.6.59)
+
+Section « Trailers » au-dessus de « À la une » : grande vidéo du jeu sélectionné, rail de 6 vignettes tactiles (WORLD OVERDRIVE, AZURE-RUSH, SQUADRON, LOWLIGHT, Tailfin, GAME-DOCK), sélection au tap et au focus, flèches et navigation clavier, bouton JOUER vers le jeu (masqué pour GAME-DOCK), muet par défaut avec bouton Son, boucle, pause hors écran et onglet masqué. Vidéos originales de Fred, musique 32 bits PlayStation, compressées pour le web mobile (720×900, posters JPG) dans `assets/trailers/`. Badge orange V1.6.59 · TRAILERS dans l'en-tête. Validé par Fred le 27 décembre 2026 (« C'est parfait »), fusionné et publié le même jour (PR n°25).
