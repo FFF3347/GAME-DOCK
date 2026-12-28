@@ -20,9 +20,12 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(await page.locator('button[data-play]').count(),0);
   assert.equal(await page.locator('button[data-fav="azure-rush"]').count(),1);
   await page.locator('#ambience-toggle').click();assert.equal(await page.locator('#ambience-toggle').getAttribute('aria-pressed'),'true');await page.locator('#ambience-toggle').click();
-  assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);assert.match(await page.locator('footer').innerText(),/V1\.6\.63/);
+  assert(await page.locator('.brand img').evaluate(i=>i.complete&&i.naturalWidth>0));assert.match(await page.locator('h1').innerText(),/Des mondes à explorer/);assert.match(await page.locator('footer').innerText(),/V1\.6\.64/);
   await page.locator('#system-button').click();assert.equal(await page.locator('#system-panel').evaluate(e=>e.open),true);
   for(const tab of ['catalogue','controles','reglages','sortie']){await page.locator('#sys-tab-'+tab).click();assert.equal(await page.locator('#sys-panel-'+tab).isVisible(),true,tab)}
+  const support=page.locator('a.support-link, a.support-card');assert.equal(await support.count(),2);
+  for(let i=0;i<2;i++){assert.equal(await support.nth(i).getAttribute('href'),'https://www.paypal.com/qrcodes/managed/1e6bf19e-b7ea-45c5-89d6-62e0c1f92a93?utm_source=consweb_more');assert.equal(await support.nth(i).getAttribute('target'),'_blank');assert.equal(await support.nth(i).getAttribute('rel'),'noopener noreferrer');assert.match(await support.nth(i).innerText(),/Soutenir via PayPal/)}
+  assert.match(await page.locator('footer').innerText(),/Facultatif\. Le jeu reste gratuit\./);assert.match(await page.locator('#sys-panel-sortie').innerText(),/Facultatif\. Le jeu reste gratuit\./);
   await page.locator('#sys-tab-reglages').click();await page.locator('[data-sys-toggle=tv]').click();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('tv')),true);await page.locator('[data-sys-toggle=tv]').click();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('tv')),false);
   await page.locator('#sys-resume').click();assert.equal(await page.locator('#system-panel').evaluate(e=>e.open),false);
   await page.locator('#system-button').click();await page.locator('#sys-back').click();assert.equal(await page.locator('body').getAttribute('data-service'),'play');

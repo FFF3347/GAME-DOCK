@@ -24,7 +24,7 @@
   dialog.setAttribute('aria-labelledby','system-title');
   dialog.innerHTML=
   '<div class="sys-shell">'+
-   '<div class="sys-head"><p class="eyebrow">GAME-DOCK · V1.6.63</p><h2 id="system-title">Panneau système</h2><p class="sys-session" id="sys-session" role="status"></p></div>'+
+   '<div class="sys-head"><p class="eyebrow">GAME-DOCK · V1.6.64</p><h2 id="system-title">Panneau système</h2><p class="sys-session" id="sys-session" role="status"></p></div>'+
    '<div class="sys-tabs" role="tablist" aria-label="Sections du panneau système">'+
     TABS.map(([id,label])=>'<button type="button" role="tab" id="sys-tab-'+id+'" data-sys-tab="'+id+'" aria-controls="sys-panel-'+id+'" aria-selected="'+(id===active)+'">'+label+'</button>').join('')+
    '</div>'+
@@ -51,6 +51,7 @@
     '</div></section>'+
     '<section role="tabpanel" id="sys-panel-sortie" aria-labelledby="sys-tab-sortie" hidden>'+
      '<p class="hint">GAME-DOCK n’a ni compte ni session : rien à déconnecter, rien n’est envoyé. Tes profils restent dans ce navigateur. Pour quitter, ferme simplement l’onglet ou l’application installée.</p><div class="sys-grid">'+
+     '<a class="sys-card support-card" href="https://www.paypal.com/qrcodes/managed/1e6bf19e-b7ea-45c5-89d6-62e0c1f92a93?utm_source=consweb_more" target="_blank" rel="noopener noreferrer"><strong>♥ Soutenir via PayPal</strong><small>Facultatif. Le jeu reste gratuit.</small></a>'+
      '<a class="sys-card" href="credits.html"><strong>Crédits et licences</strong><small>Attributions du portail et des productions</small></a>'+
      '<a class="sys-card" href="brand.html"><strong>Identité visuelle</strong><small>Kit de marque GAME-DOCK</small></a>'+
      '<button type="button" class="sys-card" data-sys-go="play"><strong>← Retour au catalogue</strong><small>Revenir à PLAY</small></button>'+

@@ -144,3 +144,5 @@ body.christmas-theme header:after{content:"";position:absolute;left:0;right:0;bo
 
 /* V1.6.63 bouton lancement EXPLORE bien visible */
 .external-card .explore-play{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 18px;border-radius:12px;font-size:18px;font-weight:850;text-align:center}
+/* V1.6.64 — soutien PayPal discret (accueil + panneau système) */
+.support-home{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.support-link{color:#f2b8c6;font-weight:700}.support-link:hover,.support-link:focus-visible{color:#ffd3dd;text-decoration:underline}.support-home small{color:var(--muted)}.sys-card.support-card strong{color:#f2b8c6}
