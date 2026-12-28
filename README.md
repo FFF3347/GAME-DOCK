@@ -44,14 +44,15 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
 - **Trailers Batocera** (V1.6.59) : aperçu vidéo au focus de chaque production, rail de vignettes tactiles, lecture muette en boucle, bouton Son, bouton JOUER, pause hors écran.
-- **Partage OG** (V1.6.61) : une page de partage par production personnelle (`share/<production>.html`) avec métadonnées Open Graph/Twitter et image dédiée 1200×630 générée par code (`assets/og/<production>.svg`, `scripts/generate-og.py`, aucun asset copié) ; bouton « 📤 Partager » dans les Trailers qui génère sur l’appareil une carte postale PNG 1200×630 (canvas) et la partage avec le lien, ou la télécharge en repli. Limite honnête : certains réseaux n’affichent pas les `og:image` SVG, d’où la carte PNG générée à la demande ; aucun binaire n’est ajouté au dépôt.
+- **Partage OG** (V1.6.60) : une page de partage par production personnelle (`share/<production>.html`) avec métadonnées Open Graph/Twitter et image dédiée 1200×630 générée par code (`assets/og/<production>.svg`, `scripts/generate-og.py`, aucun asset copié) ; bouton « 📤 Partager » dans les Trailers qui génère sur l’appareil une carte postale PNG 1200×630 (canvas) et la partage avec le lien, ou la télécharge en repli. Limite honnête : certains réseaux n’affichent pas les `og:image` SVG, d’où la carte PNG générée à la demande ; aucun binaire n’est ajouté au dépôt.
 - **Panneau système** (V1.6.62) : bouton « ☰ Système » dans l’en-tête, menu plein écran original inspiré des menus pause (onglets Catalogue / Contrôles / Réglages / Sortie, actions permanentes « ▶ Reprendre » mis en avant et « ← Retour » en bas, résumé de session local). Les réglages pilotent les contrôles existants (musique d’ambiance, mode famille, mode TV, profils, installation, hors connexion) ; la Sortie est honnête : aucun compte ni session à fermer, crédits et licences accessibles. Aucun asset ni texte copié d’un autre jeu.
 - **Captures et visuels** (V1.6.63) : chaque fiche PLAY et EXPLORE affiche une image étiquetée. PLAY : 6/6 réelles (capture Squadron, posters des trailers WORLD OVERDRIVE, AZURE-RUSH, LOWLIGHT, Tailfin, capture ASTEROID BELT réalisée par GAME-DOCK). EXPLORE : 33/34 réelles — 4 images officielles MIT chargées depuis le dépôt d’origine épinglé (Rolling Start, SWINGVERSE, OPEN SHANSHUI, SPRITE STACKING) et 29 captures réalisées par GAME-DOCK le 28 décembre 2026 sur les sites d’origine, réduites en miniatures de présentation étiquetées avec leur source (`assets/shots-data.js`, chargé à la demande) ; aucun asset de jeu réutilisé dans le portail. DUCK SIMULATOR répondait 404 le 28 décembre 2026 : visuel procédural conservé et signalé. Quelques captures montrent l’écran d’accueil ou de chargement du jeu quand la partie ne démarrait pas dans le navigateur de capture.
-- **EXPLORE** (V1.6.63) : chaque fiche porte un grand bouton « ▶ Jouer / Ouvrir le jeu » bien visible sous son titre, ouvrant le site d’origine dans un nouvel onglet. Sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 27 décembre 2026 : 47 URL externes vérifiées, toutes répondent (HTTP 200), liens Swingverse (clés JSON entre guillemets) et fork Living Trees inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
+- **EXPLORE** (V1.6.63) : 34 fiches de projets externes, liens uniquement vers les sites d’origine, classées en 6 catégories filtrables avec recherche — Conduite & course (10), Exploration & mondes (6), Action & combat (7), Art & expériences (4), Simulation & vie (4), Réflexion & énigmes (3). Chaque fiche porte un grand bouton « ▶ Jouer / Ouvrir le jeu » bien visible sous son titre, ouvrant le site d’origine dans un nouvel onglet. Derniers ajouts : SHIFT RIOT — World Tour (V1.6.61), FREUDIX.GAMES et MIETTES (V1.6.63), après Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 28 décembre 2026 : 48 URL externes, 43 en HTTP 200, 2 pages itch.io en 403 anti-bot (BLAZE ZERO, BLAZE FORMULA) et 3 sans réponse au contrôleur automatisé (DUCK SIMULATOR, déjà signalé en 404 lors des captures du 28 décembre, MIETTES et AFTERSHOCK, dont la page a été vérifiée en ligne le même jour) ; aucun lien confirmé mort hors DUCK SIMULATOR.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
 - **OFFLINE** : mise en cache et téléchargement lorsque le navigateur le permet.
 - **Soutien** (V1.6.64) : bouton discret « ♥ Soutenir via PayPal » dans le pied de page d’accueil et dans l’onglet Sortie du panneau système, nouvel onglet. Facultatif. Le jeu reste gratuit.
 - **STUDIO** : informations de version, dépôts source, statistiques locales et sauvegarde JSON.
+- Navigation : PLAY, EXPLORE, ARENA, OFFLINE et STUDIO. Les anciennes sections LAB et KIDS ont été retirées en V1.6.63 (en-tête et panneau système) ; les anciens liens `#lab` et `#kids` retombent sur PLAY.
 
 ## PWA, données et confidentialité
 
@@ -69,13 +70,13 @@ Contrôle des liens externes du catalogue (PLAY et EXPLORE), à relancer après 
 python3 scripts/check-links.py
 ```
 
-Le script vérifie chaque URL `play`/`repo`/`fork` de `data/games.js`, clés nues (`play:`) ou JSON entre guillemets (`"play":`) ; un 404/410, une erreur DNS/TLS ou un timeout fait échouer le contrôle, les murs anti-bot (401/403/429) sont signalés en avertissement. Dernier contrôle : 27 décembre 2026, 47 URL, toutes en HTTP 200, aucun lien mort.
+Le script vérifie chaque URL `play`/`repo`/`fork` de `data/games.js`, clés nues (`play:`) ou JSON entre guillemets (`"play":`) ; un 404/410, une erreur DNS/TLS ou un timeout fait échouer le contrôle, les murs anti-bot (401/403/429) sont signalés en avertissement. Dernier contrôle : 28 décembre 2026, 48 URL, 43 en HTTP 200, 2 avertissements 403 anti-bot (pages itch.io BLAZE ZERO et BLAZE FORMULA) et 3 sans réponse au contrôleur automatisé (DUCK SIMULATOR, signalé en 404 lors des captures du 28 décembre ; MIETTES ; AFTERSHOCK, page vérifiée en ligne le même jour).
 
 Le déploiement public est assuré par GitHub Pages depuis `main` (racine).
 
 ## Projets externes
 
-EXPLORE regroupe les productions tierces, dont SORPASSO (ordinateur de bureau uniquement), RINGS OF CRONUS (clavier, tactile et manette), Amsterdam Schaatsen et Super Dario — The Crown Conduit. Elles sont proposées par liens vers leurs sites d’origine, sans copie, intégration dans le lecteur GAME-DOCK ni mise en cache hors connexion. Le catalogue PLAY présente les six productions personnelles par liens directs ; EXPLORE reste réservé aux projets tiers. Super Dario est un fan game non officiel sans licence de réutilisation : lien externe uniquement, aucun code, visuel, son ou élément d’univers tiers copié.
+EXPLORE regroupe 34 productions tierces, dont SORPASSO (ordinateur de bureau uniquement), RINGS OF CRONUS (clavier, tactile et manette), Amsterdam Schaatsen, Super Dario — The Crown Conduit, SHIFT RIOT — World Tour, FREUDIX.GAMES et MIETTES. Elles sont proposées par liens vers leurs sites d’origine, sans copie, intégration dans le lecteur GAME-DOCK ni mise en cache hors connexion. Le catalogue PLAY présente les six productions personnelles par liens directs ; EXPLORE reste réservé aux projets tiers. Super Dario est un fan game non officiel sans licence de réutilisation : lien externe uniquement, aucun code, visuel, son ou élément d’univers tiers copié.
 
 ## Licence et attribution
 
@@ -84,29 +85,28 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 
 
 ## V1.6.21
+
 - EXPLORE : ajout de Swingverse (earthtojake), lien vers le jeu original et son dépôt MIT.
 
-
 ## V1.6.28
+
 - Menus : ajout d'une ambiance Jazz lounge générative, sans fichier musical externe ni dépendance réseau. Activation volontaire via le bouton « Jazz » ; préférence conservée sur l'appareil. La musique s'interrompt pendant le lancement d'un jeu et reprend au retour au portail.
-
-
-
-## V1.6.46
-
-- PLAY : ajout et validation des favoris sur les six fiches externes.
-- Cache : renouvellement du Service Worker et des ressources versionnées.
-
-## V1.6.45
-
-- PLAY : correction du rendu des cartes externes et des favoris pour les six liens directs.
-- Cache : renouvellement du Service Worker et des ressources versionnées.
 
 ## V1.6.44
 
 - PLAY : les six productions personnelles ouvrent leur site GitHub Pages dans un nouvel onglet.
 - Cache : retrait des instantanés TAILFIN, AZURE RUSH et PAU OVERDRIVE du précache du portail ; aucune distribution personnelle n'est désormais chargée dans le lecteur.
 - Maintenance : suppression des workflows et scripts qui recopiaient automatiquement les productions dans GAME-DOCK.
+
+## V1.6.45
+
+- PLAY : correction du rendu des cartes externes et des favoris pour les six liens directs.
+- Cache : renouvellement du Service Worker et des ressources versionnées.
+
+## V1.6.46
+
+- PLAY : ajout et validation des favoris sur les six fiches externes.
+- Cache : renouvellement du Service Worker et des ressources versionnées.
 
 ## V1.6.52
 
@@ -148,11 +148,17 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 - Vidéos web mobile compressées (720×900) avec posters, dans `assets/trailers/`.
 - Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.59).
 
-## V1.6.61
+## V1.6.60
 
 - Partage OG : pages `share/` et images `assets/og/` 1200×630 par production personnelle (WORLD OVERDRIVE, AZURE-RUSH, SQUADRON, LOWLIGHT, Tailfin, GAME-DOCK), générées par code (`scripts/generate-og.py`), métadonnées Open Graph/Twitter alignées sur le portail et chaque page de partage ; bouton « 📤 Partager » dans les Trailers (carte postale PNG 1200×630 générée sur l’appareil, partage natif ou téléchargement + lien copié).
 - EXPLORE : notice honnête généralisée à toutes les fiches (lien uniquement, aucun fichier copié ni mis en cache, auteur et licence indiqués quand identifiés, sinon signalés non précisés/non identifiés).
-- Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.61) ; marqueur offline de `assets/services.js` réaligné (était resté V1.6.56) et assertion smoke réalignée (était restée V1.6.55).
+- Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.60) ; marqueur offline de `assets/services.js` réaligné (était resté V1.6.56) et assertion smoke réalignée (était restée V1.6.55).
+
+## V1.6.61
+
+- EXPLORE : ajout de SHIFT RIOT — World Tour (@CaffinatedAK), course néon sous la pluie ; lien externe uniquement, aucune licence de réutilisation identifiée, aucun asset copié.
+- EXPLORE : catégories et filtres sur l’ensemble des fiches (Conduite & course, Exploration & mondes, Action & combat, Art & expériences, Simulation & vie, Réflexion & énigmes) avec recherche.
+- Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.61) ; badge V1.6.61 visible.
 
 ## V1.6.62
 
@@ -165,7 +171,8 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 - EXPLORE : grand bouton « ▶ Jouer / Ouvrir le jeu » sur chaque fiche externe, sous le titre, nouvel onglet vers le site d’origine.
 - Captures réelles : 29 fiches EXPLORE capturées par GAME-DOCK sur les sites d’origine + ASTEROID BELT (PLAY), miniatures étiquetées source site d’origine, `assets/shots-data.js` chargé à la demande ; DUCK SIMULATOR en 404 le 28/12/2026, visuel procédural conservé.
 - Navigation : sections LAB et KIDS retirées (en-tête et panneau système) ; anciens liens #lab et #kids retombent sur PLAY.
-- MIETTES classée en Conduite & course, lien miettes.jeux ; mentions « En mobilité » à la place de « sur iPhone ».
+- EXPLORE : fiches FREUDIX.GAMES et MIETTES ; MIETTES classée en Conduite & course, lien miettes.jeux. État du catalogue : 34 fiches (Conduite & course 10, Exploration & mondes 6, Action & combat 7, Art & expériences 4, Simulation & vie 4, Réflexion & énigmes 3).
+- Mentions « En mobilité » à la place de « sur iPhone ».
 - Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.63) ; badge V1.6.63 visible.
 
 ## V1.6.64
