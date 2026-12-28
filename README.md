@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.63
+# GAME-DOCK — V1.6.64
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -50,6 +50,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 - **EXPLORE** (V1.6.63) : chaque fiche porte un grand bouton « ▶ Jouer / Ouvrir le jeu » bien visible sous son titre, ouvrant le site d’origine dans un nouvel onglet. Sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 27 décembre 2026 : 47 URL externes vérifiées, toutes répondent (HTTP 200), liens Swingverse (clés JSON entre guillemets) et fork Living Trees inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
 - **ARENA** : défis locaux et records saisis manuellement, sans classement mondial authentifié.
 - **OFFLINE** : mise en cache et téléchargement lorsque le navigateur le permet.
+- **Soutien** (V1.6.64) : bouton discret « ♥ Soutenir via PayPal » dans le pied de page d’accueil et dans l’onglet Sortie du panneau système, nouvel onglet. Facultatif. Le jeu reste gratuit.
 - **STUDIO** : informations de version, dépôts source, statistiques locales et sauvegarde JSON.
 
 ## PWA, données et confidentialité
@@ -166,6 +167,11 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 - Navigation : sections LAB et KIDS retirées (en-tête et panneau système) ; anciens liens #lab et #kids retombent sur PLAY.
 - MIETTES classée en Conduite & course, lien miettes.jeux ; mentions « En mobilité » à la place de « sur iPhone ».
 - Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.63) ; badge V1.6.63 visible.
+
+## V1.6.64
+
+- Soutien PayPal discret : « ♥ Soutenir via PayPal » en pied de page d’accueil et dans le panneau système (onglet Sortie), lien ouvert dans un nouvel onglet, mention « Facultatif. Le jeu reste gratuit. ».
+- Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.64) ; badge V1.6.64 visible.
 
 ## Autres projets de FFF3347
 
