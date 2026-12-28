@@ -106,3 +106,5 @@ body.christmas-theme header:after{content:"";position:absolute;left:0;right:0;bo
 .bato-actions{flex-wrap:wrap}
 .bato-share-status{min-height:1.4em;margin:.5rem .2rem 0;font-size:.92rem;opacity:.92}
 .bato-share-status:empty{margin:0;min-height:0}
+
+.explore-tools{margin:18px 0}.explore-search{display:block;margin-bottom:12px}.explore-search input{width:100%;max-width:560px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1521;color:var(--fg);font:inherit;font-size:16px}.explore-chips{display:flex;gap:8px;flex-wrap:wrap}.explore-chip{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-weight:700;cursor:pointer;min-height:44px}.explore-chip span{opacity:.75;font-weight:600}.explore-chip.selected{background:var(--service-accent,#61d9eb);color:#07141a;border-color:transparent}.explore-chip:focus-visible,.explore-search input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(max-width:640px){.explore-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}.explore-chip{flex:0 0 auto}}
