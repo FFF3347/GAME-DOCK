@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.61
+# GAME-DOCK — V1.6.62
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -45,6 +45,8 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 - **PLAY** : catalogue des six productions personnelles, filtres et liens directs ouverts dans un nouvel onglet ; aucun jeu personnel n'est chargé dans le lecteur intégré.
 - **Trailers Batocera** (V1.6.59) : aperçu vidéo au focus de chaque production, rail de vignettes tactiles, lecture muette en boucle, bouton Son, bouton JOUER, pause hors écran.
 - **Partage OG** (V1.6.61) : une page de partage par production personnelle (`share/<production>.html`) avec métadonnées Open Graph/Twitter et image dédiée 1200×630 générée par code (`assets/og/<production>.svg`, `scripts/generate-og.py`, aucun asset copié) ; bouton « 📤 Partager » dans les Trailers qui génère sur l’appareil une carte postale PNG 1200×630 (canvas) et la partage avec le lien, ou la télécharge en repli. Limite honnête : certains réseaux n’affichent pas les `og:image` SVG, d’où la carte PNG générée à la demande ; aucun binaire n’est ajouté au dépôt.
+- **Panneau système** (V1.6.62) : bouton « ☰ Système » dans l’en-tête, menu plein écran original inspiré des menus pause (onglets Catalogue / Contrôles / Réglages / Sortie, actions permanentes « ▶ Reprendre » mis en avant et « ← Retour » en bas, résumé de session local). Les réglages pilotent les contrôles existants (musique d’ambiance, mode famille, mode TV, profils, installation, hors connexion) ; la Sortie est honnête : aucun compte ni session à fermer, crédits et licences accessibles. Aucun asset ni texte copié d’un autre jeu.
+- **Captures et visuels** (V1.6.62) : chaque fiche PLAY et EXPLORE affiche une image étiquetée. Capture réelle uniquement quand les droits sont clairs — PLAY : 5/6 (capture Squadron, posters des trailers WORLD OVERDRIVE, AZURE-RUSH, LOWLIGHT, Tailfin ; ASTEROID BELT en visuel procédural) ; EXPLORE : 4/34 sous licence MIT vérifiée dans le dépôt d’origine le 28 décembre 2026 (Rolling Start, SWINGVERSE, OPEN SHANSHUI, SPRITE STACKING), images chargées depuis le dépôt d’origine épinglé sur un commit, aucun fichier copié. Les 30 autres fiches EXPLORE affichent un visuel procédural généré par GAME-DOCK, signalé « pas une capture du jeu ».
 - **EXPLORE** : sélection de projets externes, proposés par liens uniquement ; derniers ajouts Amsterdam Schaatsen (V1.6.53), Super Dario — The Crown Conduit (V1.6.54), BLAZE ZERO (V1.6.55), Mud Wheels (V1.6.56) et Rain Stage VIII — Apex Trails (V1.6.57). Contrôle des liens du catalogue le 27 décembre 2026 : 47 URL externes vérifiées, toutes répondent (HTTP 200), liens Swingverse (clés JSON entre guillemets) et fork Living Trees inclus ; pages publiques BLAZE ZERO, Mud Wheels et Rain Stage VIII vérifiées le même jour.
 - **LAB** : prototypes, journal et carnet de test local.
 - **KIDS** : sélection famille et commandes simplifiées ; ce n'est pas un contrôle parental.
@@ -152,6 +154,12 @@ Le portail GAME-DOCK est distribué sous licence MIT (voir `LICENSE`). Les licen
 - Partage OG : pages `share/` et images `assets/og/` 1200×630 par production personnelle (WORLD OVERDRIVE, AZURE-RUSH, SQUADRON, LOWLIGHT, Tailfin, GAME-DOCK), générées par code (`scripts/generate-og.py`), métadonnées Open Graph/Twitter alignées sur le portail et chaque page de partage ; bouton « 📤 Partager » dans les Trailers (carte postale PNG 1200×630 générée sur l’appareil, partage natif ou téléchargement + lien copié).
 - EXPLORE : notice honnête généralisée à toutes les fiches (lien uniquement, aucun fichier copié ni mis en cache, auteur et licence indiqués quand identifiés, sinon signalés non précisés/non identifiés).
 - Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.61) ; marqueur offline de `assets/services.js` réaligné (était resté V1.6.56) et assertion smoke réalignée (était restée V1.6.55).
+
+## V1.6.62
+
+- Captures/visuels étiquetés sur PLAY (5 réelles, 1 procédurale) et EXPLORE (4 réelles MIT depuis le dépôt d’origine, 30 procédurales signalées).
+- Panneau système plein écran depuis l’en-tête (Catalogue / Contrôles / Réglages / Sortie, Reprendre/Retour permanents), branché sur les réglages réels du portail ; badge V1.6.62 visible.
+- Cache : renouvellement du Service Worker et des ressources versionnées (V1.6.62), `assets/system-panel.js` ajouté au cache hors connexion.
 
 ## Autres projets de FFF3347
 

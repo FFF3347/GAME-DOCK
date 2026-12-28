@@ -108,3 +108,36 @@ body.christmas-theme header:after{content:"";position:absolute;left:0;right:0;bo
 .bato-share-status:empty{margin:0;min-height:0}
 
 .explore-tools{margin:18px 0}.explore-search{display:block;margin-bottom:12px}.explore-search input{width:100%;max-width:560px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0b1521;color:var(--fg);font:inherit;font-size:16px}.explore-chips{display:flex;gap:8px;flex-wrap:wrap}.explore-chip{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-weight:700;cursor:pointer;min-height:44px}.explore-chip span{opacity:.75;font-weight:600}.explore-chip.selected{background:var(--service-accent,#61d9eb);color:#07141a;border-color:transparent}.explore-chip:focus-visible,.explore-search input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(max-width:640px){.explore-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}.explore-chip{flex:0 0 auto}}
+
+/* Panneau système (V1.6.62) : plein écran translucide, onglets en haut,
+   actions Reprendre/Retour toujours visibles en bas. */
+.system-dialog{width:100dvw;height:100dvh;max-width:100dvw;max-height:100dvh;background:#070d16f2;color:var(--fg)}
+.system-dialog::backdrop{background:#04080fd9;backdrop-filter:blur(6px)}
+.sys-shell{display:flex;flex-direction:column;height:100%;max-width:920px;width:100%;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+.sys-head h2{margin:2px 0 4px;font-size:clamp(28px,5vw,42px);letter-spacing:-.03em}
+.sys-session{margin:0;color:var(--muted);font-size:14px}
+.sys-tabs{display:flex;gap:8px;margin:20px 0 14px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.sys-tabs button{flex:1 0 auto;min-height:52px;padding:12px 18px;border-radius:999px;font-weight:800;letter-spacing:.04em;color:var(--muted);background:#101a28}
+.sys-tabs button[aria-selected=true]{background:var(--accent);color:#07141a;border-color:transparent}
+.sys-body{flex:1;overflow-y:auto;min-height:0;padding-right:2px}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sys-card{display:grid;gap:4px;text-align:left;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--fg);min-height:76px}
+.sys-card strong{font-size:18px}.sys-card small{color:var(--muted);font-size:13px}
+.sys-list{display:grid;gap:10px}
+.sys-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--fg);min-height:64px}
+.sys-row span{display:grid;gap:2px}.sys-row small{color:var(--muted);font-size:13px}
+.sys-row .sys-state{font-weight:800;color:var(--muted);white-space:nowrap}
+.sys-row[aria-pressed=true]{border-color:var(--accent)}
+.sys-row[aria-pressed=true] .sys-state{color:var(--accent)}
+.sys-actions{display:flex;gap:12px;padding-top:16px}
+.sys-actions button{min-height:64px;border-radius:14px;font-size:19px;font-weight:850;padding:14px 22px}
+#sys-resume{flex:2}
+#sys-back{flex:1;background:#1a2938}
+.sys-foot{margin:10px 0 0;text-align:center;color:var(--muted);font-size:12px}
+#system-button{border-color:var(--accent);font-weight:800}
+@media(max-width:680px){.sys-shell{padding-left:14px;padding-right:14px}.sys-actions button{font-size:17px;min-height:60px}.sys-tabs button{padding:10px 14px;min-height:48px}}
+.shot{margin:0;position:relative;background:#0b1521}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{position:absolute;left:10px;bottom:10px;background:#0a111cd9;color:#dbe7f3;border:1px solid #53677a;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
+.shot-procedural figcaption{color:#ffcf97}
+.external-card .shot{border-bottom:1px solid var(--line)}
