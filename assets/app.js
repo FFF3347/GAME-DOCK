@@ -30,5 +30,5 @@ function gamepad(){let p;try{const pads=Array.from(navigator.getGamepads?.()||[]
 window.addEventListener('gamepadconnected',()=>{prior='';});
 window.addEventListener('gamepaddisconnected',()=>{prior='';});
 document.addEventListener('keydown',e=>{if($('#player').open||e.target.matches('input,select,textarea'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)}});
-render();requestAnimationFrame(gamepad);
+render();requestAnimationFrame(gamepad);window.DockShots?.ensure(()=>render());
 for(const g of games.filter(g=>(window.CAPTURES||[]).includes(g.id))){const img=new Image();img.onload=()=>{captured.add(g.id);render()};img.src=capturePath(g);}

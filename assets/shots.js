@@ -8,6 +8,7 @@
    - Partout ailleurs : visuel procédural généré ici, étiqueté comme tel.
      Ce n'est pas une capture du jeu et il ne prétend pas l'être. */
 (()=>{
+ const SELF=document.currentScript?document.currentScript.src:location.href;
  const raw=(owner,repo,sha,path)=>'https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+sha+'/'+path;
  const REAL={
   /* PLAY — nos productions */
@@ -60,11 +61,18 @@
    +'<text x="24" y="338" font-family="system-ui,sans-serif" font-size="21" font-weight="800" fill="'+light+'" opacity="0.9">'+esc(g.title)+'</text></svg>';
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
  }
+ let loading=null;
+ function ensure(cb){
+  if(window.DockShotData){cb&&cb();return}
+  if(!loading){loading=new Promise(res=>{const sc=document.createElement('script');sc.src=new URL('shots-data.js?v=1.6.63',SELF).href;sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.append(sc)})}
+  loading.then(ok=>{if(ok&&cb)cb()});
+ }
  function html(g){
-  const real=REAL[g.id];
+  const captured=(window.DockShotData||{})[g.id];
+  const real=REAL[g.id]||(captured?{src:captured,label:'Capture du site d’origine · miniature de présentation'}:null);
   const src=real?real.src:procedural(g);
   const label=real?real.label:'Visuel procédural · pas une capture du jeu';
   return '<figure class="shot'+(real?' shot-real':' shot-procedural')+'"><img loading="lazy" alt="'+esc(real?label+' — '+g.title:'Visuel procédural pour '+g.title)+'" src="'+esc(src)+'"><figcaption>'+esc(label)+'</figcaption></figure>';
  }
- window.DockShots={html,isReal:id=>!!REAL[id],realIds:Object.keys(REAL)};
+ window.DockShots={html,ensure,isReal:id=>!!REAL[id]||!!(window.DockShotData||{})[id],realIds:Object.keys(REAL)};
 })();
