@@ -24,14 +24,14 @@
   dialog.setAttribute('aria-labelledby','system-title');
   dialog.innerHTML=
   '<div class="sys-shell">'+
-   '<div class="sys-head"><p class="eyebrow">GAME-DOCK · V1.6.64</p><h2 id="system-title">Panneau système</h2><p class="sys-session" id="sys-session" role="status"></p></div>'+
+   '<div class="sys-head"><p class="eyebrow">GAME-DOCK · V1.6.65 · LAB REDLINE</p><h2 id="system-title">Panneau système</h2><p class="sys-session" id="sys-session" role="status"></p></div>'+
    '<div class="sys-tabs" role="tablist" aria-label="Sections du panneau système">'+
     TABS.map(([id,label])=>'<button type="button" role="tab" id="sys-tab-'+id+'" data-sys-tab="'+id+'" aria-controls="sys-panel-'+id+'" aria-selected="'+(id===active)+'">'+label+'</button>').join('')+
    '</div>'+
    '<div class="sys-body">'+
     '<section role="tabpanel" id="sys-panel-catalogue" aria-labelledby="sys-tab-catalogue">'+
      '<p class="hint">Reprends là où tu étais, ou file vers une autre section du portail.</p><div class="sys-grid">'+
-     [['play','▶ PLAY','Les six productions, en liens directs'],['discover','EXPLORE','Productions externes, par lien uniquement'],['offline','OFFLINE','Portail hors connexion'],['arena','ARENA','Défis et records locaux'],['studio','STUDIO','Dépôts, profils et sauvegarde']].map(([id,label,hint])=>'<button type="button" class="sys-card" data-sys-go="'+id+'"><strong>'+label+'</strong><small>'+hint+'</small></button>').join('')+
+     [['play','▶ PLAY','Les six productions, en liens directs'],['discover','EXPLORE','Productions externes, par lien uniquement'],['lab','LAB','Prototypes en test : REDLINE DESCENT'],['offline','OFFLINE','Portail hors connexion'],['arena','ARENA','Défis et records locaux'],['studio','STUDIO','Dépôts, profils et sauvegarde']].map(([id,label,hint])=>'<button type="button" class="sys-card" data-sys-go="'+id+'"><strong>'+label+'</strong><small>'+hint+'</small></button>').join('')+
      '</div></section>'+
     '<section role="tabpanel" id="sys-panel-controles" aria-labelledby="sys-tab-controles" hidden>'+
      '<div class="sys-list">'+

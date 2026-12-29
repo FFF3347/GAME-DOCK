@@ -52,3 +52,8 @@ window.EXTERNAL_GAMES = [
 window.PLAY_EXTERNAL_GAMES = [
  {id:"tailfin",title:"TAILFIN — FLIGHT SIMULATOR",author:"Felix Yang",category:"Simulation · Aviation",description:"Simulateur de vol accessible sur son site d’origine. GAME-DOCK propose uniquement un lien externe : le jeu n’est ni intégré au lecteur ni mis en cache par le portail.",features:["Simulation de vol","WebGPU","4 avions","Météo dynamique"],repo:"tailfin",play:"https://fff3347.github.io/tailfin/"},
 ];
+
+// LAB : prototypes personnels en test, lien direct vers la preview épinglée, aucun jeu intégré au lecteur ni mis en cache.
+window.LAB_GAMES = [
+ {id:"redline-descent",title:"REDLINE DESCENT",subtitle:"V0.4.0 · AVION GLB CC0",category:"Wingsuit · Prototype",group:"Exploration & mondes",description:"Prototype wingsuit : départ porte latérale d’un avion de largage GLB CC0, sac parachute rouge à rattraper en vol, ouverture la plus basse possible. Six défis — fjord, train canyon, tempête en mer, ville sous la pluie, glace bleue, gouffre forestier — avec instructeurs, certifications et cible d’atterrissage.",features:["6 défis","Départ avion","Sac rouge à rattraper","En mobilité · Tactile · manette"],controls:"Clavier · tactile · manette",repo:"redline-descent",play:"https://raw.githack.com/FFF3347/redline-descent/ac2fe5100796086916f39d09f2d2114c90eed9ef/index.html"},
+];
