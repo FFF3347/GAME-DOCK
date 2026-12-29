@@ -52,7 +52,8 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 - **OFFLINE** : mise en cache et téléchargement lorsque le navigateur le permet.
 - **Soutien** (V1.6.64) : bouton discret « ♥ Soutenir via PayPal » dans le pied de page d’accueil et dans l’onglet Sortie du panneau système, nouvel onglet. Facultatif. Le jeu reste gratuit.
 - **STUDIO** : informations de version, dépôts source, statistiques locales et sauvegarde JSON.
-- Navigation : PLAY, EXPLORE, ARENA, OFFLINE et STUDIO. Les anciennes sections LAB et KIDS ont été retirées en V1.6.63 (en-tête et panneau système) ; les anciens liens `#lab` et `#kids` retombent sur PLAY.
+- **LAB** (V1.6.65) : section recréée (en-tête et panneau système) pour les prototypes personnels en test. Première fiche : REDLINE DESCENT V0.3.0 SIX DEFIS, bouton « ▶ Jouer » vers la preview épinglée, nouvel onglet, visuel étiqueté ; aucun prototype intégré au lecteur ni mis en cache. KIDS reste retirée ; l’ancien lien `#kids` retombe sur PLAY.
+- Navigation : PLAY, EXPLORE, LAB, ARENA, OFFLINE et STUDIO.
 
 ## PWA, données et confidentialité
 
