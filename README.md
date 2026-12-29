@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.64
+# GAME-DOCK — V1.6.65
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -52,7 +52,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 - **OFFLINE** : mise en cache et téléchargement lorsque le navigateur le permet.
 - **Soutien** (V1.6.64) : bouton discret « ♥ Soutenir via PayPal » dans le pied de page d’accueil et dans l’onglet Sortie du panneau système, nouvel onglet. Facultatif. Le jeu reste gratuit.
 - **STUDIO** : informations de version, dépôts source, statistiques locales et sauvegarde JSON.
-- **LAB** (V1.6.65) : section recréée (en-tête et panneau système) pour les prototypes personnels en test. Première fiche : REDLINE DESCENT V0.3.0 SIX DEFIS, bouton « ▶ Jouer » vers la preview épinglée, nouvel onglet, visuel étiqueté ; aucun prototype intégré au lecteur ni mis en cache. KIDS reste retirée ; l’ancien lien `#kids` retombe sur PLAY.
+- **LAB** (V1.6.65) : section recréée (en-tête et panneau système) pour les prototypes personnels en test. Première fiche : REDLINE DESCENT V0.4.0 AVION GLB CC0 (six défis), bouton « ▶ Jouer » vers la version fusionnée épinglée au SHA de main, nouvel onglet, visuel étiqueté ; aucun prototype intégré au lecteur ni mis en cache. KIDS reste retirée ; l’ancien lien `#kids` retombe sur PLAY.
 - Navigation : PLAY, EXPLORE, LAB, ARENA, OFFLINE et STUDIO.
 
 ## PWA, données et confidentialité
