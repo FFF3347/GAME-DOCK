@@ -22,13 +22,33 @@
   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='game-dock-donnees.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
  }
  function open(){form();clearRestore();status('');$p('profile-dialog').showModal();$p('profile-select').focus()}
+ const DOCK_MANIFEST='https://fff3347.github.io/GAME-DOCK/manifest.webmanifest';
+ const webInstall=()=>typeof navigator.install==='function';
+ // navigator.install() doit être appelé directement dans le geste utilisateur,
+ // sans await avant, sinon l'activation transitoire est perdue. Sans manifestId,
+ // le navigateur lit l'id du manifeste ; un manifestId non correspondant
+ // provoque une DataError. L'id actuel du manifeste GAME-DOCK ("./") est
+ // conservé : le changer créerait une nouvelle identité d'application.
+ function installWeb(manifest,manifestId){return navigator.install(manifestId?{manifest,manifestId}:{manifest})}
  function installText(){if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return 'GAME-DOCK fonctionne déjà comme application.';
-  if(installPrompt)return 'Installation disponible sur cet appareil.';
+  if(webInstall()||installPrompt)return 'Installation disponible sur cet appareil.';
   if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))return 'Sur Safari : Partager → Sur l’écran d’accueil → Ajouter.';
   return 'Sur Chrome ou Edge, utilise Installer GAME-DOCK dans le menu du navigateur (si proposé). Sur Android, utilise Ajouter à l’écran d’accueil.'
  }
- function showInstall(){const dialog=$p('install-dialog');$p('install-help').textContent=installText();$p('install-native').hidden=!installPrompt;dialog.showModal()}
- async function install(){if(!installPrompt)return;const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();await prompt.userChoice}catch{}$p('install-help').textContent=installText();$p('install-native').hidden=true}
+ function showInstall(){const dialog=$p('install-dialog');$p('install-help').textContent=installText();$p('install-native').hidden=!(webInstall()||installPrompt);dialog.showModal()}
+ function install(){if(webInstall()){installWeb(DOCK_MANIFEST).then(()=>{$p('install-help').textContent='Installation terminée.';$p('install-native').hidden=true},err=>{$p('install-help').textContent=err?.name==='AbortError'?'Installation annulée.':installText()});return}
+  if(!installPrompt)return;const prompt=installPrompt;installPrompt=null;(async()=>{try{await prompt.prompt();await prompt.userChoice}catch{}$p('install-help').textContent=installText();$p('install-native').hidden=true})()}
+ // En-tête : appel direct si l'API est là, dialogue de repli sinon. AbortError
+ // = annulation par l'utilisateur : aucune pop-up de relance.
+ function installHeader(){if(!webInstall()){showInstall();return}installWeb(DOCK_MANIFEST).catch(err=>{if(err?.name!=='AbortError')showInstall()})}
+ // Fiches PLAY et LAB : bouton rendu uniquement si la fiche déclare un
+ // manifeste vérifié (install:{manifest,manifestId?} dans data/games.js) ET
+ // navigator.install est disponible. Aucune production propre ne déclare de
+ // manifeste aujourd'hui, donc aucun bouton de fiche n'est visible.
+ const escInstall=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function installButton(g){return g?.install?.manifest&&webInstall()?'<button type="button" class="action install-card" data-install-card="'+escInstall(g.id)+'">⬇ Installer</button>':''}
+ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-install-card]');if(!b)return;const g=[...(window.GAMES||[]),...(window.PLAY_EXTERNAL_GAMES||[]),...(window.LAB_GAMES||[])].find(x=>x.id===b.dataset.installCard);if(!g?.install?.manifest||!webInstall())return;installWeb(g.install.manifest,g.install.manifestId).catch(()=>{})});
+ window.DockInstall={buttonHtml:installButton,available:webInstall};
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if($p('install-dialog').open){$p('install-native').hidden=false;$p('install-help').textContent=installText()}});
  window.addEventListener('appinstalled',()=>{installPrompt=null;$p('install-help').textContent='Installation terminée.';$p('install-native').hidden=true});
  window.DockProfiles={current,persist,download,open};
@@ -45,7 +65,7 @@
    catch(err){if(input.files[0]!==file)return;$p('restore-preview').textContent='Sauvegarde refusée : '+err.message}
   };
   $p('restore-confirm').onclick=()=>{if(!pending)return;if(change(pending,'Sauvegarde restaurée.'))clearRestore()};
-  $p('install-button').onclick=showInstall;$p('install-close').onclick=()=>$p('install-dialog').close();$p('install-native').onclick=install;
+  $p('install-button').onclick=installHeader;$p('install-close').onclick=()=>$p('install-dialog').close();$p('install-native').onclick=install;
   if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
  });
  window.addEventListener('storage',e=>{if(e.key!==model.KEY||!e.newValue||$p('player')?.open)return;try{snapshot=model.validate(JSON.parse(e.newValue));apply();if($p('profile-dialog').open){form();clearRestore();status('Profils actualisés depuis un autre onglet.')}}catch{}});

@@ -24,7 +24,7 @@
   dialog.setAttribute('aria-labelledby','system-title');
   dialog.innerHTML=
   '<div class="sys-shell">'+
-   '<div class="sys-head"><p class="eyebrow">GAME-DOCK · V1.6.65 · LAB REDLINE</p><h2 id="system-title">Panneau système</h2><p class="sys-session" id="sys-session" role="status"></p></div>'+
+   '<div class="sys-head"><p class="eyebrow">GAME-DOCK · V1.6.66 · INSTALL WEB</p><h2 id="system-title">Panneau système</h2><p class="sys-session" id="sys-session" role="status"></p></div>'+
    '<div class="sys-tabs" role="tablist" aria-label="Sections du panneau système">'+
     TABS.map(([id,label])=>'<button type="button" role="tab" id="sys-tab-'+id+'" data-sys-tab="'+id+'" aria-controls="sys-panel-'+id+'" aria-selected="'+(id===active)+'">'+label+'</button>').join('')+
    '</div>'+
