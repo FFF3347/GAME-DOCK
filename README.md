@@ -1,4 +1,4 @@
-# GAME-DOCK — V1.6.65
+# GAME-DOCK — V1.6.66
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
@@ -53,6 +53,7 @@ Ouvrir ensuite http://localhost:8000. Un serveur HTTP local est préférable à 
 - **Soutien** (V1.6.64) : bouton discret « ♥ Soutenir via PayPal » dans le pied de page d’accueil et dans l’onglet Sortie du panneau système, nouvel onglet. Facultatif. Le jeu reste gratuit.
 - **STUDIO** : informations de version, dépôts source, statistiques locales et sauvegarde JSON.
 - **LAB** (V1.6.65) : section recréée (en-tête et panneau système) pour les prototypes personnels en test. Première fiche : REDLINE DESCENT V0.4.0 AVION GLB CC0 (six défis), bouton « ▶ Jouer » vers la version fusionnée épinglée au SHA de main, nouvel onglet, visuel étiqueté ; aucun prototype intégré au lecteur ni mis en cache. KIDS reste retirée ; l’ancien lien `#kids` retombe sur PLAY.
+- **INSTALL WEB** (V1.6.66) : le bouton « Installer » de l'en-tête appelle directement `navigator.install({manifest})` quand l'API est disponible, sans `manifestId` (le navigateur lit l'id du manifeste ; un id non correspondant provoque une `DataError`). Limite honnête : `navigator.install` n'existe pour l'instant que sur ordinateur, Chrome/Edge 158+ ; ailleurs, repli inchangé — `beforeinstallprompt` sur Android, aide Safari « Partager → Sur l'écran d'accueil » en mobilité tactile. Une annulation (`AbortError`) ne relance aucune pop-up. Les fiches PLAY et LAB portent un mécanisme data-driven `install:{manifest,manifestId?}` (`data/games.js`) : le bouton « Installer » d'une fiche n'apparaît que si un manifeste vérifié est déclaré ET si l'API est disponible ; aucune production propre n'a de manifeste installable aujourd'hui (404 vérifié), donc aucun bouton de fiche n'est visible. Quand une production aura son manifeste, lui donner un `id` distinct du type `/NOM-DU-REPO/` pour éviter les collisions entre applications sous la même origine GitHub Pages ; l'id actuel de GAME-DOCK (`./`) est conservé tel quel, le changer créerait une nouvelle identité d'application.
 - Navigation : PLAY, EXPLORE, LAB, ARENA, OFFLINE et STUDIO.
 
 ## PWA, données et confidentialité

@@ -1,3 +1,10 @@
+// Installation web (V1.6.66) : une fiche PLAY ou LAB peut déclarer
+// install:{manifest:"https://…/manifest.webmanifest",manifestId:"https://…/"}.
+// Le bouton « Installer » n'apparaît que si ce manifeste est vérifié installable
+// ET si navigator.install est disponible (ordinateur Chrome/Edge 158+).
+// manifestId est optionnel : sans lui, le navigateur lit l'id du manifeste.
+// Aucune production propre n'a de manifeste installable aujourd'hui (404
+// vérifié), donc aucune fiche ne déclare install pour l'instant.
 window.GAMES = [
 {id:"squadron-mission-mars",title:"SQUADRON",subtitle:"Mission Mars",version:"3.8",category:"Combat",desc:"Six missions à travers le système solaire : Mars, Europa, la Lune, Titan, Io et Encelade. Affronte les ennemis et leurs boss pour remporter la campagne.",status:"beta",family:true,webgl:1,features:["6 missions","Mode enfant","Musique générative"],controls:"Clavier · joystick tactile Orbital · manette physique",repo:"SQUADRON-Mission-Mars",color:"#e88358",externalPlay:true,play:"https://fff3347.github.io/SQUADRON-Mission-Mars/"},
 {id:"lowlight-worlds",title:"LOWLIGHT",subtitle:"Worlds",version:"2.2.1",category:"Exploration",desc:"Treize univers de vol, des paysages procéduraux et quatre modes de jeu.",status:"beta",family:true,webgl:2,features:["13 univers","4 modes","Exploration libre"],controls:"Clavier · joystick tactile Orbital · manette physique",repo:"lowlight-worlds",color:"#7ed2f7",externalPlay:true,play:"https://fff3347.github.io/lowlight-worlds/"},
