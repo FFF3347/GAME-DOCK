@@ -1,6 +1,6 @@
 # GAME-DOCK — V1.7.0
 
-## V1.7.0 MAGAZINE (lots A+B+C, local, en attente de relecture et validation)
+## V1.7.0 MAGAZINE (lots A+B+C, en production)
 
 - **A — Fiches éditoriales** (`data/editorial.js`, `assets/magazine.js`) : chaque production PLAY (6) et REDLINE en Lab a une fiche pleine largeur — capture ou poster validé en hero (ASTEROID BELT : capture du site d’origine en miniature de présentation étiquetée ; REDLINE : visuel procédural étiqueté « pas une capture du jeu », sans capture validée), accroche, bouton Jouer direct nouvel onglet, contrôles, nouveautés, galerie de captures/visuels étiquetés, Soutenir via PayPal (lien QR de Fred relu depuis le pied de page, facultatif, le jeu reste gratuit) et bouton Installer conditionnel Install Web inchangé.
 - **B — Accueil magazine** : vedette WORLD OVERDRIVE pleine largeur du contenu (poster du trailer, accroche, Jouer / Lire la fiche), grandes cartes PLAY avec accroche et badge de dernière note, cartes EXPLORE / Lab / Soutenir plus bas, navigation mobile basse fixe 6 services avec zone sûre (`env(safe-area-inset-bottom)`), en-tête collant.
