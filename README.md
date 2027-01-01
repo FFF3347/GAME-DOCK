@@ -1,4 +1,13 @@
-# GAME-DOCK — V1.6.66
+# GAME-DOCK — V1.7.0
+
+## V1.7.0 MAGAZINE (lots A+B+C, local, en attente de relecture et validation)
+
+- **A — Fiches éditoriales** (`data/editorial.js`, `assets/magazine.js`) : chaque production PLAY (6) et REDLINE en Lab a une fiche pleine largeur — capture ou poster validé en hero (ASTEROID BELT : capture du site d’origine en miniature de présentation étiquetée ; REDLINE : visuel procédural étiqueté « pas une capture du jeu », sans capture validée), accroche, bouton Jouer direct nouvel onglet, contrôles, nouveautés, galerie de captures/visuels étiquetés, Soutenir via PayPal (lien QR de Fred relu depuis le pied de page, facultatif, le jeu reste gratuit) et bouton Installer conditionnel Install Web inchangé.
+- **B — Accueil magazine** : vedette WORLD OVERDRIVE pleine largeur du contenu (poster du trailer, accroche, Jouer / Lire la fiche), grandes cartes PLAY avec accroche et badge de dernière note, cartes EXPLORE / Lab / Soutenir plus bas, navigation mobile basse fixe 6 services avec zone sûre (`env(safe-area-inset-bottom)`), en-tête collant.
+- **C — Notes de version** : par jeu, relevés datés (1er janvier 2027 fiche magazine ; 30 décembre 2026 menu pause / Soutenir / correctifs connus) avec badges Nouveau / Corrigé / Changé, affichés dans la fiche et en résumé sur la carte.
+- Préservés : PLAY / EXPLORE / LAB (REDLINE) / ARENA / OFFLINE / STUDIO, Install Web (`navigator.install`, bouton fiche conditionnel), manifest `id: "./"`, Soutenir pied de page et panneau système. Principes génériques de magazine seulement : aucun texte, visuel ni élément d'identité d'un tiers.
+- Tests : `node scripts/magazine.test.cjs` (fiches, dates, badges, visuels présents, manifest id), smoke Playwright mis à jour (hero, fiche, navigation mobile, services, offline).
+
 
 Portail de jeux web statique, installable et utilisable hors connexion. Aucun serveur applicatif, compte utilisateur ou service backend n'est requis.
 
