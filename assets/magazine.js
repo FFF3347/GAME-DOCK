@@ -42,7 +42,7 @@
     const hero = captures.length
       ? '<figure class="fiche-hero"><img id="fiche-hero-img" src="' + esc(captures[0].src) + '" alt="' + esc(captures[0].label + ' — ' + title) + '">' +
         '<figcaption id="fiche-hero-label">' + esc(captures[0].label) + '</figcaption></figure>'
-      : '<div class="fiche-hero fiche-hero-procedural">' + (window.DockShots ? window.DockShots.html(g) : '') + '</div>';
+      : '<div class="fiche-hero fiche-hero-procedural">' + (window.DockShots ? window.DockShots.html(g).replace('<figcaption>', '<figcaption id="fiche-hero-label">') : '') + '</div>';
     const gallery = captures.length > 1
       ? '<div class="fiche-gallery" role="group" aria-label="Captures et visuels">' + captures.map((c, i) =>
           '<button type="button" class="fiche-thumb' + (i === 0 ? ' selected' : '') + '" data-capture="' + esc(c.src) + '" data-label="' + esc(c.label) + '" aria-pressed="' + (i === 0) + '">' +

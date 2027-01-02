@@ -28,7 +28,20 @@
  }
  function lab(){const list=window.LAB_GAMES||[];return head('Le laboratoire','Prototypes personnels en test, avant validation. Lien direct vers la preview épinglée, nouvel onglet ; aucun prototype n’est intégré au lecteur ni mis en cache par GAME-DOCK.')+'<div class="service-grid external-grid">'+list.map(g=>'<article class="service-tile external-card" data-lab="'+esc(g.id)+'">'+(window.DockShots?window.DockShots.html(g):'')+'<div class="tile-body"><span class="service-tag">LAB · '+esc(g.category)+' · '+esc(g.subtitle||'')+'</span><h2>'+esc(g.title)+'</h2><a class="action primary explore-play" target="_blank" rel="noopener noreferrer" href="'+esc(g.play)+'">▶ Jouer ↗</a><p>'+esc(g.description)+'</p><div class="features">'+g.features.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div><p class="external-notice">Prototype en cours de test : la preview épinglée peut changer à chaque itération. '+(g.controls?esc(g.controls)+'.':'')+'</p><div class="row"><a class="action" target="_blank" rel="noopener noreferrer" href="https://github.com/FFF3347/'+esc(g.repo)+'">Dépôt source ↗</a>'+(window.DockInstall?window.DockInstall.buttonHtml(g):'')+'</div></div></article>').join('')+'</div>'}
  const renderers={arena,offline,studio,discover,lab};
- function refresh(){if(current!=='play')$('#service-content').innerHTML=renderers[current]();if(current==='discover'&&window.DockShots)window.DockShots.ensure(()=>{if(current==='discover')$('#service-content').innerHTML=renderers[current]()}) /* shots-data EXPLORE seulement */}
+ function rerenderPreservingFocus(){
+  /* Le re-rendu async (arrivée des miniatures EXPLORE) ne doit pas voler le
+     focus ni la sélection en cours dans la recherche ou les catégories. */
+  const active=document.activeElement;
+  const box=$('#service-content');
+  let restore=null;
+  if(active&&box&&box.contains(active)){
+   if(active.id==='explore-search')restore=()=>{const el=document.getElementById('explore-search');if(el){el.focus();try{el.setSelectionRange(active.selectionStart,active.selectionEnd)}catch{}}};
+   else if(active.dataset&&active.dataset.exploreCat!==undefined)restore=()=>document.querySelector('[data-explore-cat="'+CSS.escape(active.dataset.exploreCat)+'"]')?.focus();
+  }
+  box.innerHTML=renderers[current]();
+  if(restore)restore();
+ }
+ function refresh(){if(current!=='play')$('#service-content').innerHTML=renderers[current]();if(current==='discover'&&window.DockShots)window.DockShots.ensure(()=>{if(current==='discover')rerenderPreservingFocus()}) /* shots-data EXPLORE seulement, retry au prochain passage si échec */}
  function navigate(name,hash=true){if(!Object.hasOwn(labels,name))name='play';current=name;document.body.dataset.service=name;$('#play-area').hidden=name!=='play';$('#service-area').hidden=name==='play';document.querySelectorAll('button[data-service]').forEach(x=>{if(x.dataset.service===name)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(hash&&location.hash!=='#'+name)location.hash=name;refresh();if(name==='offline')checkOffline()}
  async function offlineReady(){const cache=await caches.open('game-dock-v1.7.1');return !!await cache.match(new URL('assets/offline-ready-v171',location.href).href)}
  function showOffline(text){offlineStatus=text;message('offline-status',text)}

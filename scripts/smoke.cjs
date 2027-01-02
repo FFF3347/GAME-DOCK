@@ -5,7 +5,14 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
  try{
   const page=await browser.newPage({viewport:{width:1280,height:720}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base);await page.locator('.external-play-card').first().waitFor();
+  const playRequests=[];page.on('request',r=>playRequests.push(r.url()));
+  await page.goto(base);await page.locator('.external-play-card').first().waitFor();await page.waitForTimeout(700);
+  /* Régression trailers/shots PLAY : hors écran, aucun MP4 ni shots-data
+     EXPLORE téléchargé sur PLAY, pas d'autoplay, poster seul. */
+  assert.equal(playRequests.some(u=>u.includes('.mp4')),false,'aucun trailer téléchargé hors écran');
+  assert.equal(playRequests.some(u=>u.includes('shots-data.js')),false,'shots-data EXPLORE absent sur PLAY');
+  assert.equal(await page.locator('#bato-video').getAttribute('autoplay'),null,'pas d\'attribut autoplay');
+  assert.equal(await page.locator('#bato-video').evaluate(v=>v.paused&&!v.getAttribute('src')&&/\.jpg$/.test(v.poster)),true,'poster seul avant arrivée à l\'écran');
   assert.equal(await page.locator('.external-play-card').count(),6);
   assert.equal(await page.locator('#featured').isVisible(),true);
   const expected={
@@ -26,6 +33,18 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.doesNotMatch(await page.locator('#cards').innerText(),/undefined/,'aucun undefined sur les cartes PLAY (subtitle TAILFIN)');
   assert.equal(await page.locator('.external-play-card').filter({has:page.locator('[data-fav="tailfin"]')}).locator('.game-title small').innerText(),'');
   assert.match(await page.locator('#magazine-more .magazine-more-explore h3').innerText(),new RegExp('^'+await page.evaluate(()=>window.EXTERNAL_GAMES.length)+' productions externes'));
+  /* Trailers automatiques à l'arrivée à l'écran, pause utilisateur durable. */
+  await page.locator('#batocera').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>{const v=document.getElementById('bato-video');return v&&!v.paused&&v.currentSrc.includes('.mp4')},{},{timeout:15000});
+  await page.locator('#bato-pause').click();
+  assert.equal(await page.locator('#bato-video').evaluate(v=>v.paused),true,'pause utilisateur');
+  assert.match(await page.locator('#bato-pause').innerText(),/Lecture/);
+  await page.locator('.bato-thumb').nth(2).click();await page.waitForTimeout(700);
+  assert.equal(await page.locator('#bato-video').evaluate(v=>v.paused&&!v.getAttribute('src')),true,'changer de trailer en pause reste en pause, sans charger la vidéo');
+  assert.match(await page.locator('#bato-title').innerText(),/AZURE-RUSH/);
+  assert.match(await page.locator('#bato-video').evaluate(v=>v.poster),/azure-rush\.jpg$/);
+  await page.locator('#bato-pause').click();
+  await page.waitForFunction(()=>{const v=document.getElementById('bato-video');return !v.paused&&v.currentSrc.includes('azure-rush.mp4')},{},{timeout:15000});
   await page.locator('[data-fiche="azure-rush"]').click();
   assert.equal(await page.locator('#details').evaluate(e=>e.open),true);
   assert.match(await page.locator('#detailcontent').innerText(),/AZURE RUSH/);
@@ -61,6 +80,18 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   await page.locator('#sys-resume').click();assert.equal(await page.locator('#system-panel').evaluate(e=>e.open),false);
   await page.locator('#system-button').click();await page.locator('#sys-back').click();assert.equal(await page.locator('body').getAttribute('data-service'),'play');
   await page.locator('[data-fav="azure-rush"]').click();await page.locator('[data-fav="tailfin"]').click();await page.locator('[data-view=favorites]').click();assert.equal(await page.locator('.external-play-card').count(),2);await page.locator('[data-fav="tailfin"]').click();assert.equal(await page.locator('.external-play-card').count(),1);await page.locator('[data-view=all]').click();await page.locator('#search').fill('asteroid');assert.equal(await page.locator('.external-play-card').count(),1);await page.locator('#search').fill('');
+  /* Régressions catalogue : recherche WORLD, filtre Simulation, Récents. */
+  await page.locator('#search').fill('WORLD');
+  assert.equal(await page.locator('.external-play-card').filter({has:page.locator('[data-fav="pau-overdrive"]')}).count(),1,'recherche WORLD trouve WORLD OVERDRIVE');
+  await page.locator('#search').fill('');await page.locator('#category').selectOption('Simulation');
+  assert.equal(await page.locator('.external-play-card').count(),1,'filtre Simulation');
+  assert.equal(await page.locator('.external-play-card').filter({has:page.locator('[data-fav="tailfin"]')}).count(),1,'Simulation inclut TAILFIN');
+  await page.locator('#category').selectOption('');
+  await page.evaluate(()=>{const a=document.querySelector('a[data-recent="azure-rush"]');a.addEventListener('click',e=>e.preventDefault(),{capture:true,once:true});a.click()});
+  await page.locator('[data-view=recent]').click();
+  assert.equal(await page.locator('.external-play-card').count(),1,'Récents après lancement PLAY');
+  assert.equal(await page.locator('.external-play-card').filter({has:page.locator('[data-fav="azure-rush"]')}).count(),1);
+  await page.locator('[data-view=all]').click();
   await page.locator('#tv').click();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('tv')),true);await page.locator('#tv').click();
   await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.equal(await page.locator('#mobile-nav').isVisible(),true);await page.locator('#mobile-nav button[data-service=lab]').click();assert.equal(await page.locator('body').getAttribute('data-service'),'lab');assert.equal(await page.locator('[data-lab=redline-descent] [data-fiche]').count(),1);await page.locator('[data-lab=redline-descent] [data-fiche]').click();assert.match(await page.locator('#detailcontent .eyebrow').innerText(),/V0\.4\.0/);assert.match(await page.locator('#detailcontent .fiche-hero figcaption').innerText(),/Visuel procédural · pas une capture du jeu/);assert.match(await page.locator('#detailcontent').innerText(),/Visuel procédural étiqueté « pas une capture du jeu »/);await page.locator('#detailclose').click();assert.equal(await page.locator('#details').evaluate(e=>e.open),false);await page.locator('#mobile-nav button[data-service=play]').click();assert.equal(await page.locator('body').getAttribute('data-service'),'play');
   const go=async name=>{await page.locator('header .service-nav button[data-service='+name+']').click();assert.equal(await page.locator('body').getAttribute('data-service'),name)};
@@ -68,12 +99,50 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   await go('discover');assert.equal(await page.locator('[data-external]').count(),34);await page.waitForFunction(()=>document.querySelectorAll('.external-card .shot-real').length>=30);assert.equal(await page.locator('.external-card .explore-play').count(),34);assert.equal(await page.locator('.external-card .explore-play[target="_blank"][rel="noopener noreferrer"]').count(),34);assert.equal(await page.locator('[data-external=tailfin]').count(),0);
   await go('lab');assert.equal(await page.locator('[data-lab=redline-descent]').count(),1);const labLink=page.locator('[data-lab=redline-descent] a.explore-play');assert.equal(await labLink.getAttribute('href'),'https://raw.githack.com/FFF3347/redline-descent/ac2fe5100796086916f39d09f2d2114c90eed9ef/index.html');assert.equal(await labLink.getAttribute('target'),'_blank');assert.equal(await labLink.getAttribute('rel'),'noopener noreferrer');assert.equal(await page.locator('[data-lab=redline-descent] .shot img').count(),1);
   await go('arena');assert.equal(await page.locator('.challenge').count(),0);assert.match(await page.locator('#service-content').innerText(),/ne collecte aucun score/);
+  assert.match(await page.locator('#service-content .service-stats').innerText(),/^[1-9]\d*\s*Lancements enregistrés/,'ARENA compte le lancement PLAY');
   await go('studio');assert.equal(await page.locator('#service-content a[href*="github.com/FFF3347/"]').count(),7);assert.equal(await page.locator('#service-content a[target="_blank"][rel="noopener noreferrer"]').count(),6);
   const exported=page.waitForEvent('download');await page.locator('#export-data').click();assert.equal((await exported).suggestedFilename(),'game-dock-donnees.json');
   await go('offline');assert.equal(await page.locator('#service-content a[download]').count(),0);await page.locator('#prepare-offline').click();await page.waitForFunction(()=>document.querySelector('#offline-status').textContent.includes('Portail préparé'),{},{timeout:190000});await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await page.context().setOffline(true);await page.reload();await page.locator('#service-title').waitFor();assert.match(await page.locator('#service-title').innerText(),/hors connexion/);await page.context().setOffline(false);
   for(const name of ['discover','lab','arena','offline','studio','play']){await go(name);await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' mobile overflow');await page.setViewportSize({width:1280,height:720})}
   assert.deepEqual(errors,[]);console.log('PASS six live PLAY links, new-tab isolation, favorites, six services, offline portal and responsive layouts');
+  /* reduced-motion : poster seul à l'écran, lecture manuelle ensuite. */
+  const reducedCtx=await browser.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'});
+  const reducedPage=await reducedCtx.newPage();reducedPage.on('pageerror',e=>errors.push(e.message));
+  const reducedRequests=[];reducedPage.on('request',r=>reducedRequests.push(r.url()));
+  await reducedPage.goto(base);await reducedPage.locator('#batocera').scrollIntoViewIfNeeded();await reducedPage.waitForTimeout(700);
+  assert.equal(await reducedPage.locator('#bato-video').evaluate(v=>v.paused&&!v.getAttribute('src')&&/\.jpg$/.test(v.poster)),true,'reduced-motion : poster seul');
+  assert.equal(reducedRequests.some(u=>u.includes('.mp4')),false,'reduced-motion : aucun MP4 téléchargé');
+  assert.match(await reducedPage.locator('#bato-pause').innerText(),/Lecture/);
+  await reducedPage.locator('#bato-pause').click();
+  await reducedPage.waitForFunction(()=>{const v=document.getElementById('bato-video');return !v.paused&&v.currentSrc.includes('.mp4')},{},{timeout:15000});
+  await reducedCtx.close();
+  /* Sans IntersectionObserver : repli visible, auto par défaut conservée. */
+  const noIoCtx=await browser.newContext({viewport:{width:1280,height:720}});
+  const noIoPage=await noIoCtx.newPage();noIoPage.on('pageerror',e=>errors.push(e.message));
+  await noIoPage.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{configurable:true,value:undefined})});
+  await noIoPage.goto(base);
+  await noIoPage.waitForFunction(()=>{const v=document.getElementById('bato-video');return v&&!v.paused&&v.currentSrc.includes('.mp4')},{},{timeout:15000});
+  await noIoCtx.close();
+  console.log('PASS trailers: hors écran sans téléchargement, auto à l\'écran, pause durable, reduced-motion poster + lecture manuelle, repli sans IntersectionObserver');
+  /* EXPLORE : échec shots-data réessayé au passage suivant, focus préservé. */
+  const exploreCtx=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'}); /* route Playwright ne voit pas les fetch du SW */
+  const explorePage=await exploreCtx.newPage();explorePage.on('pageerror',e=>errors.push(e.message));
+  let shotsAttempts=0;
+  await explorePage.route(/shots-data\.js/,async route=>{shotsAttempts++;if(shotsAttempts===1){await route.abort()}else{await new Promise(r=>setTimeout(r,900));await route.continue()}});
+  await explorePage.goto(base);await explorePage.locator('.external-play-card').first().waitFor();
+  await explorePage.locator('header .service-nav button[data-service=discover]').click();
+  await explorePage.waitForFunction(()=>document.querySelectorAll('[data-external]').length===34);
+  await explorePage.waitForTimeout(500);
+  assert.equal(shotsAttempts,1);
+  await explorePage.locator('header .service-nav button[data-service=play]').click();
+  await explorePage.locator('header .service-nav button[data-service=discover]').click();
+  await explorePage.locator('#explore-search').focus();
+  await explorePage.waitForFunction(()=>document.querySelectorAll('.external-card .shot-real').length>=30,{},{timeout:20000});
+  assert.equal(shotsAttempts,2,'shots-data réessayé après échec');
+  assert.equal(await explorePage.evaluate(()=>document.activeElement&&document.activeElement.id),'explore-search','focus préservé au re-rendu EXPLORE');
+  await exploreCtx.close();
+  console.log('PASS EXPLORE shots retry after failure and focus preserved; WORLD/Simulation/Récents/ARENA regressions');
   const installPage=await browser.newPage({viewport:{width:1280,height:720}});installPage.on('pageerror',e=>errors.push(e.message));
   await installPage.addInitScript(()=>{window.__installCalls=[];window.__installMode='ok';Object.defineProperty(navigator,'install',{configurable:true,value:opts=>{window.__installCalls.push(opts);return window.__installMode==='abort'?Promise.reject(Object.assign(new Error('annulé'),{name:'AbortError'})):Promise.resolve()}})});
   await installPage.goto(base);await installPage.locator('.external-play-card').first().waitFor();
