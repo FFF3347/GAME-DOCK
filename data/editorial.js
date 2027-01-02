@@ -125,7 +125,7 @@ window.EDITORIAL = {
   'redline-descent': {
     displayTitle: 'REDLINE DESCENT',
     versionLabel: 'V0.4.0',
-    hook: 'Wingsuit photoréaliste : saut depuis un avion, sac parachute rouge à rattraper, ouverture la plus basse possible.',
+    hook: 'Wingsuit photoréaliste : saut depuis un avion, sac parachute rouge à rattraper, ouverture du parachute à décider en vol.',
     nouveautes: ['Départ depuis un avion de largage', '6 défis, certifications et cible d’atterrissage', 'En Lab : preview épinglée en test'],
     captures: [],
     patchNotes: [

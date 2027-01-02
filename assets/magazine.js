@@ -25,7 +25,7 @@
     return g.controls || 'Commandes détaillées dans le jeu · En mobilité · Tactile';
   }
   function playLink(g, label) {
-    return '<a class="action primary magazine-play" target="_blank" rel="noopener noreferrer" href="' + esc(g.play) + '">▶ ' + esc(label || 'Jouer') + ' ↗</a>';
+    return '<a class="action primary magazine-play" data-recent="' + esc(g.id) + '" target="_blank" rel="noopener noreferrer" href="' + esc(g.play) + '">▶ ' + esc(label || 'Jouer') + ' ↗</a>';
   }
   function supportLink(extraClass) {
     const href = supportHref();
@@ -42,7 +42,7 @@
     const hero = captures.length
       ? '<figure class="fiche-hero"><img id="fiche-hero-img" src="' + esc(captures[0].src) + '" alt="' + esc(captures[0].label + ' — ' + title) + '">' +
         '<figcaption id="fiche-hero-label">' + esc(captures[0].label) + '</figcaption></figure>'
-      : '<div class="fiche-hero fiche-hero-procedural">' + (window.DockShots ? window.DockShots.html(g) : '') + '</div>';
+      : '<div class="fiche-hero fiche-hero-procedural">' + (window.DockShots ? window.DockShots.html(g).replace('<figcaption>', '<figcaption id="fiche-hero-label">') : '') + '</div>';
     const gallery = captures.length > 1
       ? '<div class="fiche-gallery" role="group" aria-label="Captures et visuels">' + captures.map((c, i) =>
           '<button type="button" class="fiche-thumb' + (i === 0 ? ' selected' : '') + '" data-capture="' + esc(c.src) + '" data-label="' + esc(c.label) + '" aria-pressed="' + (i === 0) + '">' +
@@ -91,10 +91,10 @@
     hero.className = 'magazine-hero';
     hero.setAttribute('aria-label', 'Production à la une');
     hero.innerHTML =
-      '<img class="magazine-hero-img" src="assets/trailers/world-overdrive.jpg" alt="Image du jeu · poster du trailer — WORLD OVERDRIVE">' +
+      '<img class="magazine-hero-img" src="assets/trailers/world-overdrive.jpg" width="540" height="675" fetchpriority="high" decoding="async" alt="Image du jeu · poster du trailer — WORLD OVERDRIVE">' +
       '<div class="magazine-hero-shade"></div>' +
       '<div class="magazine-hero-content">' +
-      '<p class="eyebrow">À LA UNE · V1.7.0 MAGAZINE</p>' +
+      '<p class="eyebrow">À LA UNE · V1.7.1 OPTIMISÉ</p>' +
       '<h2>' + esc(ed.displayTitle || g.title) + '</h2>' +
       '<p class="magazine-hero-hook">' + esc(ed.hook || g.desc || '') + '</p>' +
       (note ? '<p class="magazine-hero-note">' + badge(note.items[0].type) + ' ' + esc(note.items[0].text) + ' <time datetime="' + esc(note.date) + '">(' + esc(fmtDate(note.date)) + ')</time></p>' : '') +
@@ -102,7 +102,7 @@
       '<button type="button" class="magazine-fiche-btn" data-fiche="' + esc(g.id) + '">Lire la fiche</button></div>' +
       '<a class="magazine-scroll" href="#library-anchor">↓ Bibliothèque PLAY</a>' +
       '</div>';
-    area.prepend(hero);
+    const intro=area.querySelector('.intro');if(intro)intro.after(hero);else area.prepend(hero); /* h1 avant h2 dans le DOM, hero remonté visuellement en CSS */
     const library = area.querySelector('.library');
     if (library && !library.id) library.id = 'library-anchor';
   }
@@ -222,5 +222,5 @@
   const wanted = new URLSearchParams(location.search).get('fiche');
   if (wanted && editorial[wanted]) openFiche(wanted);
 
-  window.DockMagazine = { openFiche, version: '1.7.0' };
+  window.DockMagazine = { openFiche, version: '1.7.1' };
 })();

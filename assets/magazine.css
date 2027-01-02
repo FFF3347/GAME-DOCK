@@ -1,4 +1,4 @@
-/* GAME-DOCK V1.7.0 MAGAZINE — lots A/B/C. Couche additive sur style.css. */
+/* GAME-DOCK V1.7.1 OPTIMISÉ (base V1.7.0 MAGAZINE) — lots A/B/C. Couche additive sur style.css. */
 
 /* En-tête collant : navigation toujours atteignable, sans débordement mobile. */
 header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px)}
@@ -101,3 +101,9 @@ header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px)}
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* V1.7.1 : hero visuellement premier, h1 intro premier dans le DOM */
+#play-area{display:flex;flex-direction:column}
+#play-area .magazine-hero{order:-1}
+/* V1.7.1 : navigation mobile non doublée (barre basse seule sur petit écran) */
+@media(max-width:760px){header .service-nav{display:none}}

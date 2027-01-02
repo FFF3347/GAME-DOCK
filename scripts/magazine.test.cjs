@@ -70,7 +70,7 @@ assert.doesNotMatch(tailfinText, /bouton Soutenir via PayPal/);
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
 assert.equal(manifest.id, './');
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-assert.match(index, /V1\.7\.0 · MAGAZINE/);
+assert.match(index, /V1\.7\.1 · OPTIMISÉ/);
 const magazineJs = fs.readFileSync(path.join(root, 'assets/magazine.js'), 'utf8');
 const magazineCss = fs.readFileSync(path.join(root, 'assets/magazine.css'), 'utf8');
 const appJs = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fff3347.github.io/GAME-DOCK/sitemap.xml
