@@ -1,4 +1,12 @@
-# GAME-DOCK — V1.7.0
+# GAME-DOCK — V1.7.1
+
+## V1.7.1 OPTIMISÉ (branche, à valider — pas en production)
+
+- **Perf** : `assets/shots-data.js` (813 Ko gzip, miniatures EXPLORE) n’est plus chargé ni précaché sur PLAY ; seule la miniature ASTEROID BELT est découpée dans `assets/shots-play.js` (~31 Ko) pour garder 6/6 visuels réels PLAY. Le gros fichier se charge uniquement en ouvrant EXPLORE. Hero WORLD OVERDRIVE : poster préchargé (`preload` + `fetchpriority`), dimensions déclarées. Aucun asset WebP/AVIF existant dans le dépôt et la route de push texte ne transporte pas de binaire : pas de nouveau format d’image dans ce lot (limite documentée).
+- **Trailers automatiques conservés** : lecture auto muette en boucle par défaut, pause hors écran/onglet caché, nouveau bouton Pause/Lecture accessible, respect de `prefers-reduced-motion` (poster seul) sans désactiver l’auto par défaut.
+- **Vérité catalogue** : Récents et compteurs ARENA/STUDIO réparés (les lancements externes PLAY sont enfin enregistrés localement) ; filtre Simulation inclut TAILFIN ; recherche « WORLD » trouve PAU/WORLD OVERDRIVE ; badges de version périmés retirés (trailers, brand, share) ; BLAZE ZERO déchiffré (contenu exact renvoyé à la page auteur, aucun chiffre périmé) ; ASTEROID BELT étiqueté prototype/statut laboratoire dans PLAY ; REDLINE : libellé d’ouverture du parachute neutralisé (« à décider en vol »), sans trancher l’arbitrage.
+- **PWA/partage/SEO/a11y** : Service Worker en précache léger tolérant (un poster manquant ne casse plus tout), cache runtime, page `offline.html`, poster game-dock ajouté ; pages share : `og:image` JPEG poster existant (540×675) au lieu du SVG ignoré par plusieurs réseaux — limite : pas de PNG 1200×630 par production sans route binaire, l’accueil garde `social.png` 1200×630 et la carte PNG canvas à la demande ; canonical, `robots.txt`, `sitemap.xml`, JSON-LD ; navigation mobile non doublée ; un seul h1, hero après le h1 dans le DOM ; alt/dimensions d’images.
+- Préservés : 41 fiches jouables (PLAY 6, EXPLORE 34, Lab REDLINE 1), REDLINE en Lab pas en PLAY, Soutenir PayPal QR de Fred + mention « Facultatif. Le jeu reste gratuit. », manifest `id: "./"`, Install Web, sections PLAY/EXPLORE/ARENA/OFFLINE/STUDIO/Lab.
 
 ## V1.7.0 MAGAZINE (lots A+B+C, en production)
 

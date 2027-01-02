@@ -62,9 +62,10 @@
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
  }
  let loading=null;
+ let full=false; /* V1.7.1 : shots-play.js amorce DockShotData (ASTEROID) sans le gros fichier EXPLORE */
  function ensure(cb){
-  if(window.DockShotData){cb&&cb();return}
-  if(!loading){loading=new Promise(res=>{const sc=document.createElement('script');sc.src=new URL('shots-data.js?v=1.6.63',SELF).href;sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.append(sc)})}
+  if(full){cb&&cb();return}
+  if(!loading){loading=new Promise(res=>{const sc=document.createElement('script');sc.src=new URL('shots-data.js?v=1.7.1',SELF).href;sc.onload=()=>{full=true;res(true)};sc.onerror=()=>res(false);document.head.append(sc)})}
   loading.then(ok=>{if(ok&&cb)cb()});
  }
  function html(g){
