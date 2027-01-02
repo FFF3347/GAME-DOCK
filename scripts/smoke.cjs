@@ -1,6 +1,13 @@
 const { chromium }=require('playwright');
 const assert=require('node:assert/strict');
 const base=process.env.TEST_URL||'http://127.0.0.1:8080';
+/* Le Chromium headless-shell de la CI n'a pas le codec H.264 des trailers :
+   on y vérifie le déclenchement du chargement (src posé au bon moment),
+   et la lecture effective là où le codec existe (navigateurs réels). */
+async function waitTrailer(pg,part){
+ const h264=await pg.evaluate(()=>!!document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"'));
+ await pg.waitForFunction(({part,h264})=>{const v=document.getElementById('bato-video');return v&&v.currentSrc.includes(part)&&(!h264||!v.paused)},{part,h264},{timeout:15000});
+}
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
  try{
@@ -35,7 +42,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.match(await page.locator('#magazine-more .magazine-more-explore h3').innerText(),new RegExp('^'+await page.evaluate(()=>window.EXTERNAL_GAMES.length)+' productions externes'));
   /* Trailers automatiques à l'arrivée à l'écran, pause utilisateur durable. */
   await page.locator('#batocera').scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>{const v=document.getElementById('bato-video');return v&&!v.paused&&v.currentSrc.includes('.mp4')},{},{timeout:15000});
+  await waitTrailer(page,'.mp4');
   await page.locator('#bato-pause').click();
   assert.equal(await page.locator('#bato-video').evaluate(v=>v.paused),true,'pause utilisateur');
   assert.match(await page.locator('#bato-pause').innerText(),/Lecture/);
@@ -44,7 +51,7 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.match(await page.locator('#bato-title').innerText(),/AZURE-RUSH/);
   assert.match(await page.locator('#bato-video').evaluate(v=>v.poster),/azure-rush\.jpg$/);
   await page.locator('#bato-pause').click();
-  await page.waitForFunction(()=>{const v=document.getElementById('bato-video');return !v.paused&&v.currentSrc.includes('azure-rush.mp4')},{},{timeout:15000});
+  await waitTrailer(page,'azure-rush.mp4');
   await page.locator('[data-fiche="azure-rush"]').click();
   assert.equal(await page.locator('#details').evaluate(e=>e.open),true);
   assert.match(await page.locator('#detailcontent').innerText(),/AZURE RUSH/);
@@ -115,14 +122,14 @@ const base=process.env.TEST_URL||'http://127.0.0.1:8080';
   assert.equal(reducedRequests.some(u=>u.includes('.mp4')),false,'reduced-motion : aucun MP4 téléchargé');
   assert.match(await reducedPage.locator('#bato-pause').innerText(),/Lecture/);
   await reducedPage.locator('#bato-pause').click();
-  await reducedPage.waitForFunction(()=>{const v=document.getElementById('bato-video');return !v.paused&&v.currentSrc.includes('.mp4')},{},{timeout:15000});
+  await waitTrailer(reducedPage,'.mp4');
   await reducedCtx.close();
   /* Sans IntersectionObserver : repli visible, auto par défaut conservée. */
   const noIoCtx=await browser.newContext({viewport:{width:1280,height:720}});
   const noIoPage=await noIoCtx.newPage();noIoPage.on('pageerror',e=>errors.push(e.message));
   await noIoPage.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{configurable:true,value:undefined})});
   await noIoPage.goto(base);
-  await noIoPage.waitForFunction(()=>{const v=document.getElementById('bato-video');return v&&!v.paused&&v.currentSrc.includes('.mp4')},{},{timeout:15000});
+  await waitTrailer(noIoPage,'.mp4');
   await noIoCtx.close();
   console.log('PASS trailers: hors écran sans téléchargement, auto à l\'écran, pause durable, reduced-motion poster + lecture manuelle, repli sans IntersectionObserver');
   /* EXPLORE : échec shots-data réessayé au passage suivant, focus préservé. */
