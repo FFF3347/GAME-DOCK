@@ -1,6 +1,6 @@
 # GAME-DOCK — V1.7.1
 
-## V1.7.1 OPTIMISÉ (branche, à valider — pas en production)
+## V1.7.1 OPTIMISÉ (en production)
 
 - **Perf** : `assets/shots-data.js` (813 Ko gzip, miniatures EXPLORE) n’est plus chargé ni précaché sur PLAY ; seule la miniature ASTEROID BELT est découpée dans `assets/shots-play.js` (~31 Ko) pour garder 6/6 visuels réels PLAY. Le gros fichier se charge uniquement en ouvrant EXPLORE. Hero WORLD OVERDRIVE : poster préchargé (`preload` + `fetchpriority`), dimensions déclarées. Aucun asset WebP/AVIF existant dans le dépôt et la route de push texte ne transporte pas de binaire : pas de nouveau format d’image dans ce lot (limite documentée).
 - **Trailers automatiques conservés** : lecture auto muette en boucle par défaut, sans attribut `autoplay` — uniquement via `maybePlay()` quand la section arrive à l’écran (aucun fichier vidéo téléchargé hors écran, poster seul avant), pause hors écran/onglet caché, bouton Pause/Lecture accessible (changer de trailer en pause reste en pause sur le nouveau poster), respect de `prefers-reduced-motion` (poster seul, lecture manuelle possible) sans désactiver l’auto par défaut.
